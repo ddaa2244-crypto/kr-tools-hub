@@ -1,0 +1,80 @@
+# 생활도구함
+
+> 대한민국 생활 계산기·변환·체크 도구 31종을 모은 무료 웹도구 모음입니다. 가입·설치 없이 브라우저에서 바로 쓰고, 모든 계산과 변환은 방문자의 기기 안에서만 처리합니다. 입력한 값과 올린 파일은 서버로 보내지 않습니다. 기준일 2026-12-23.
+
+- 사이트: https://ddaa2244-crypto.github.io/kr-tools-hub/
+- 사이트맵: https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml (허브 + 도구 31종 = 32 URL)
+- 전체 상세 안내: https://ddaa2244-crypto.github.io/kr-tools-hub/llms-full.txt
+- 기준일: 2026-12-23 (대한민국)
+- 도구 수: 31종 전량 라이브 (31/31)
+- 가입·로그인·설치·결제: 없음 (무료)
+- 처리 방식: 100% 브라우저 로컬 처리 — 입력값·파일 서버 전송 없음
+- 방문 통계: Google Analytics 4(측정 ID G-HRHTVW77CN) 익명 집계만 사용, 입력값은 분석 데이터에 포함하지 않음
+
+## 정책
+
+- 입력한 숫자, 붙여 넣은 글, 올린 파일은 브라우저 안에서만 처리합니다. 서버 전송·저장이 없습니다.
+- 계산 결과는 참고용이고 세무·법률·노무·행정·여행 규정의 공식 판단이 아닙니다. 최종 확인은 공식 기관에서 하세요.
+- 기준일 이후에 바뀐 법령·요율·요금제는 반영되지 않았을 수 있습니다. 각 도구 페이지 아래에 기준일과 공식 출처를 적습니다.
+- 같은 목록을 [https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml](https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml)에서도 제공합니다.
+
+## 전체 도구 목록 (31종)
+
+### 돈·세금·급여
+
+- [부가세 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/vat-calculator/) — 공급가액과 부가세 포함 금액을 양방향 계산하고 간이과세 추정·신고 일정 표시
+- [종합소득세 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/income-tax-calculator/) — 프리랜서 사업소득을 단순경비율·기준경비율·장부 3방식으로 비교해 5월 환급·추납액 계산
+- [퇴직금 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-pay-calculator/) — 평균임금·통상임금을 비교해 법정 퇴직금을 계산하고 지급기한 14일·지연이자 20% 안내
+- [연봉 실수령액 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-after-tax-calculator/) — 2026년 4대보험 요율과 근로소득 간이세액표로 월 실수령액을 항목별로 계산
+- [주휴수당 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/weekly-holiday-pay-calculator/) — 시급과 주 근무시간으로 주휴수당·월 환산·실질 시급을 계산하고 최저임금 미달 여부 판정
+
+### 변환·압축·정리
+
+- [이미지 용량 줄이기](https://ddaa2244-crypto.github.io/kr-tools-hub/image-compressor/) — JPG·PNG·WebP를 브라우저 안에서 목표 KB·목표 픽셀에 맞춰 압축
+- [CSV 한글 깨짐 인코딩 변환](https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/) — 엑셀에서 깨지는 CSV를 EUC-KR(CP949)↔UTF-8(BOM·무BOM)로 변환하고 20행 미리보기
+- [HEIC → JPG 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/heic-to-jpg-converter/) — 아이폰 HEIC 사진을 브라우저 안에서 JPG·PNG로 일괄 변환, 품질·위치정보 제거 선택
+- [증명사진 규격·용량 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/id-photo-resizer/) — 여권·운전면허·수능·TOPIK 등 접수처별 픽셀·용량 상한에 맞춰 자동 크롭·압축
+- [평수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/pyeong-calculator/) — 제곱미터(㎡)와 평을 양방향 변환하고 전용률·평당가까지 계산
+
+### 직장·자영업 실무
+
+- [연차 발생일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/annual-leave-calculator/) — 입사일 기준·회계연도 기준 법정 연차 발생일수와 누적 연차·다음 발생일 계산
+- [이직 연봉 비교·인상률 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-increase-calculator/) — 현재·제안 연봉을 퇴직금 포함 여부까지 맞춰 실수령·시간당 실수령으로 비교
+- [쿠팡 판매가·마진 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/coupang-margin-calculator/) — 카테고리 수수료·배송비 수수료·부가세·서비스이용료·로켓그로스 비용을 반영해 순이익·손익분기 판매가 계산
+- [손익분기점(BEP) 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/break-even-calculator/) — 월 고정비·건당 변동비·판매가로 손익분기 매출·필요 수량·하루 평균 목표 계산
+- [상가 임대차 환산보증금·5% 상한 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/store-rent-cap-calculator/) — 환산보증금으로 상가임대차법 적용 여부를 판정하고 5% 인상 상한·월세 전환 상한 계산
+
+### 크리에이터
+
+- [유튜브 수익 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/youtube-earnings-calculator/) — 조회수와 RPM으로 롱폼·쇼츠 광고 수익을 계산하고 목표 수익에 필요한 조회수 역산
+- [쇼츠·릴스·틱톡 세이프존 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/) — 1080×1920 화면에서 자막·얼굴이 가려지는 영역을 겹쳐 보여 주고 가이드 PNG 제공
+- [SRT 자막 시간 이동·싱크 보정기](https://ddaa2244-crypto.github.io/kr-tools-hub/srt-time-shifter/) — SRT·VTT·ASS 자막의 모든 타임스탬프를 초·밀리초 단위로 일괄 이동하고 미리보기
+- [유튜브 썸네일 모바일 가독성 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/thumbnail-readability-checker/) — 썸네일을 실제 모바일 노출 크기로 줄여 글씨 높이·대비·시간 배지 겹침 측정
+- [무료 텔레프롬프터](https://ddaa2244-crypto.github.io/kr-tools-hub/teleprompter/) — 대본을 붙여 넣으면 한국어 문장 단위로 줄을 바꿔 자동 스크롤, 미러·전체 화면 지원
+- [카톡 이모티콘 작가 수익·정산 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/kakao-emoticon-earnings-calculator/) — 세트 판매가·판매량으로 앱스토어 수수료·카카오 수수료·원천세 3.3%를 빼 작가 몫 계산
+
+### 이사·주거·생활
+
+- [임대차 갱신·통지·신고 타임라인 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/) — 계약 만료일·이사일로 갱신거절 통지·계약갱신요구·전입신고·임대차신고·HUG 마감을 한 달력에 정리
+- [이사 후 주소·행정 신고 마감 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/) — 이사일을 넣으면 전입신고 14일·임대차 신고 30일·자동차 변경등록 30일 등 마감일을 체크리스트로 정리
+- [어린이집 중도 퇴원 환불 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/) — 어린이집 중도 퇴원·결석 시 보육료·특별활동비 환불액을 일할계산 기준으로 계산
+- [국가별 여권 잔여 유효기간 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/) — 여행 국가와 출발일·귀국일·여권 만료일로 6개월·3개월(솅겐)·체류기간 기준 충족 여부 판정
+
+### 계약·노무·정산
+
+- [프리랜서 계약서 조항 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/) — 12개 조항을 체크해 빠진·위험 조항을 점검하고 계약서 초안 생성·인쇄
+- [실업급여 알바 소득 감액·지급일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/unemployment-part-time-pay-cut/) — 실업급여 수급 중 알바 근로일·시간·소득으로 이번 실업인정 회차의 감액 일수·금액 계산
+- [와디즈·텀블벅 크라우드펀딩 정산 비교 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/) — 펀딩 성공 금액과 요금제로 플랫폼 수수료·PG·부가세를 뺀 정산액을 두 플랫폼으로 나란히 비교
+- [퇴직금 중간정산 사유 판정기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-mid-settlement-checker/) — 근로자퇴직급여 보장법 시행령 제3조의 9가지 사유 해당 여부를 판정하고 필요서류·신청 시기 안내
+- [하도급 대금 60일 지급기한·지연이자 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/) — 목적물 수령일 기준 법정 지급기한 60일과 초과 일수, 현행 연 15.5% 지연이자·어음 할인료 계산
+
+### 인코딩·암호화
+
+- [암호화·복호화 인코딩 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/crypto-encoder/) — AES·ChaCha20·RSA·Base64·JWT·해시·파일 암호화를 한 페이지에서 브라우저 로컬 처리
+
+## 사이트 구조
+
+- 허브: https://ddaa2244-crypto.github.io/kr-tools-hub/ — 31종 목록·검색·분류 필터
+- 각 도구: https://ddaa2244-crypto.github.io/kr-tools-hub/{slug}/index.html 단일 HTML (CSS·JS·JSON-LD 내장)
+- 사이트맵: https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml · 상세 안내: https://ddaa2244-crypto.github.io/kr-tools-hub/llms-full.txt
+- 구조화 데이터: 도구 페이지 WebApplication + FAQPage JSON-LD, 허브 WebSite + ItemList JSON-LD (지어낸 평점·후기 없음)
