@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와디즈·텀블벅 수수료 계산기 — 펀딩 성공금 실제 입금액 비교</title>
+<meta name="description" content="펀딩 성공 금액과 요금제를 넣으면 플랫폼 수수료·결제 대행 수수료·부가세를 뺀 예상 정산액을 텀블벅과 와디즈로 나란히 비교합니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/">
+<!-- Google tag (gtag.js) — GA4 방문 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="와디즈·텀블벅 수수료 계산기 — 펀딩 성공금 실제 입금액 비교">
+<meta property="og:description" content="펀딩 성공 금액과 요금제를 넣으면 플랫폼 수수료·결제 대행 수수료·부가세를 뺀 예상 정산액을 텀블벅과 와디즈로 나란히 비교합니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "WebApplication",
+  "SoftwareApplication"
+ ],
+ "name": "와디즈·텀블벅 크라우드펀딩 정산 비교 계산기",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "펀딩 성공 금액과 요금제를 넣으면 플랫폼 수수료·결제 대행 수수료·부가세를 뺀 예상 정산액을 텀블벅과 와디즈로 나란히 비교합니다.",
+ "featureList": [
+  "와디즈 2026 개편 요금제(12% + 3% + 99,000원)와 2027년 라이트 7% 선택 반영",
+  "텀블벅 Start 5%·Run 9%·Boost 15% + 결제 등 대행 3% 반영",
+  "부가세 10% 차감·컨설팅 수수료 선택·첫 이용/로컬/후원 할인 요금제",
+  "정산액·순수익·손익분기(BEP) 나란히 비교",
+  "모든 계산 브라우저 로컬 처리"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "1,000만 원을 달성하면 통장에 실제로 얼마가 들어오나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "예시(2026-12-23 기준, 부가세 포함)로 텀블벅 Run 9%는 플랫폼 90만 원 + 결제 등 대행 30만 원 + 부가세 12만 원을 빼고 868만 원이 정산됩니다. 와디즈 스탠다드 12%는 서비스 120만 원 + 결제·정산 30만 원 + 99,000원 + 부가세 159,900원을 빼고 8,241,100원이 정산됩니다. 화면의 ‘예시 값으로 해보기’로 바로 확인할 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "와디즈 2027년 요금제는 어떻게 달라지나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2026년 12월 21일 와디즈 안내에 따르면 2027년 1월 1일부터 ‘오픈 예약하기’를 누른 펀딩·프리오더 프로젝트는 한국 메이커가 라이트 7%와 스탠다드 12% 중 고를 수 있습니다. 결제·정산 처리 수수료는 3% + 99,000원으로 같습니다. 2026년 12월 31일까지 오픈 예약한 프로젝트에는 기존 12%가 적용됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "텀블벅 요금제 Start·Run·Boost는 무엇이 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "플랫폼 이용 수수료가 Start 5%, Run 9%, Boost 15%로 다르고, 결제 등 대행 수수료 3%는 공통입니다. Run부터 공개예정(알림신청)과 데이터 분석 Pro가 붙고, Boost는 노출 부스팅과 SNS 광고 대행 수수료 면제 등 혜택이 추가됩니다. 모든 수수료는 부가세 별도입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "펀딩에 실패하면 수수료를 내나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 와디즈와 텀블벅 모두 목표 금액을 달성한 성공 프로젝트에만 수수료를 부과합니다. 목표에 미달하면 결제가 진행되지 않고 수수료도 0원입니다. 다만 미리 지출한 마케팅비·광고비는 별도로 남을 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "부가세를 꼭 빼야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "두 플랫폼 요금제가 모두 ‘VAT 별도’이므로 정산 시 수수료의 10%가 함께 차감됩니다. 일반과세 사업자는 이 부가세를 매입세액으로 공제받을 수 있지만, 정산 단계에서는 먼저 빠지므로 현금 흐름 확인용으로는 차감 포함 금액을 보는 것이 안전합니다. 체크를 끄면 부가세 전 금액을 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 계산기 결과가 실제 정산액과 다를 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 할인·프로모션 적용 여부, 컨설팅 요율, 광고비, 결제 수수료 차이, 환불·미결제 금액에 따라 달라집니다. 이 계산기는 공식 요금표를 바탕으로 한 추정치이며, 최종 정산은 각 플랫폼의 모금액 명세서가 기준입니다."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 비교 카드 */
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cmp-card h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmp-card.best{border-color:#7fd0c3;background:#f3fbf9}
+.cmp-card.fail{border-color:#f0b4ae;background:#fdf6f5}
+.cmp-line{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0;flex-wrap:wrap}
+.cmp-line span:first-child{color:var(--muted)}
+.cmp-line span:last-child{font-weight:700;margin-left:auto;text-align:right}
+.cmp-line.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.cmp-line.total span:last-child{font-size:15px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 표(간단) */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checklist li{background:#f7f9fd;border-radius:10px;padding:8px 11px;font-size:14px;display:flex;gap:8px}
+.checklist li::before{content:"☐";font-weight:800;color:var(--brand);flex:0 0 auto}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{padding:8px 11px;border-radius:10px;font-size:14px;background:#f7f9fd}
+.checks li.ok{background:var(--ok-soft);color:#085c3d}
+.checks li.bad{background:var(--danger-soft);color:#8c1d16}
+.checks li.wait{background:var(--warn-soft);color:#6b4504}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>크라우드펀딩 정산 계산기</span>
+  </nav>
+  <h1>크라우드펀딩 정산 계산기 — 1,000만 원 달성했는데 통장에 얼마?</h1>
+  <p class="lead">펀딩 성공 금액과 요금제를 넣으면 플랫폼 수수료·결제 대행 수수료·부가세를 뺀 예상 정산액을 텀블벅과 와디즈로 나란히 비교합니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>목표 금액·달성 금액</b>과 <b>원가·배송·마케팅비</b>를 입력합니다. 달성 금액이 목표보다 작으면 펀딩 실패로 계산합니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">각 플랫폼의 <b>요금제</b>를 고르고(와디즈 2026 개편 12%·라이트 7% 등, 텀블벅 Start·Run·Boost) 부가세 차감 여부를 확인합니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>‘두 플랫폼 정산 비교하기’</b>를 누르면 수수료·부가세·정산액·순수익·손익분기(BEP)가 나란히 표시됩니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">펀딩 금액 · 비용 · 요금제 입력</h2>
+    <form id="fundingForm" novalidate>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="goalAmount">목표 펀딩액</label>
+          <div class="field-inline"><input id="goalAmount" type="number" inputmode="numeric" min="0" step="1000" value="10000000"><span class="unit">원</span></div>
+          <span class="hint">예: 10,000,000원</span>
+        </div>
+        <div class="field">
+          <label for="actualAmount">달성(결제 성공) 금액</label>
+          <div class="field-inline"><input id="actualAmount" type="number" inputmode="numeric" min="0" step="1000" value="10000000"><span class="unit">원</span></div>
+          <span class="hint">목표 이상이어야 펀딩 성공 · 성공 프로젝트에만 수수료 부과</span>
+        </div>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="costAmount">제작 원가 합계</label>
+          <div class="field-inline"><input id="costAmount" type="number" inputmode="numeric" min="0" step="1000" value="4000000"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="shippingCost">배송·포장비 합계</label>
+          <div class="field-inline"><input id="shippingCost" type="number" inputmode="numeric" min="0" step="1000" value="800000"><span class="unit">원</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="marketingCost">마케팅비</label>
+        <div class="field-inline"><input id="marketingCost" type="number" inputmode="numeric" min="0" step="1000" value="500000"><span class="unit">원</span></div>
+        <span class="hint">광고·홍보·샘플 제작 등 펀딩과 별도로 지출한 비용</span>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend>와디즈 요금제 (2026-12-23 기준)</legend>
+        <div class="field">
+          <label for="wadizPlan">적용 요금제</label>
+          <select id="wadizPlan">
+            <option value="standard" selected>스탠다드 12% — 2026년 프로젝트·2027년 선택</option>
+            <option value="light">라이트 7% — 2027-01-01 이후 ‘오픈 예약’ 프로젝트</option>
+            <option value="first">첫 이용 30% 할인 8.4% — 2026-12-31까지</option>
+            <option value="local">로컬 요금제 6% — 조건 충족 시(2026-12-31까지)</option>
+            <option value="social">후원·팬덤 요금제 1.2% — 개인(2026-12-31까지)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
+        <div class="field hidden" id="wadizCustomWrap">
+          <label for="wadizCustomRate">와디즈 서비스 이용 수수료율 직접 입력</label>
+          <div class="field-inline"><input id="wadizCustomRate" type="number" inputmode="decimal" min="0" max="40" step="0.1" value="12"><span class="unit">%</span></div>
+        </div>
+        <label class="check"><input type="checkbox" id="wadizConsulting"> 컨설팅 서비스 이용 (3천만 미만 10% · 3천만~1억 7% · 1억 이상 5%)</label>
+        <p class="hint">별도로 결제·정산 처리 수수료 3% + 99,000원(결제 완료 금액 100만 원 이상 시 프로젝트당 1회)이 붙습니다. 모든 수수료는 부가세 별도입니다.</p>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>텀블벅 요금제 (2026-10-01 개정)</legend>
+        <div class="field">
+          <label for="tumblbugPlan">적용 요금제</label>
+          <select id="tumblbugPlan">
+            <option value="start">Start — 플랫폼 이용 수수료 5%</option>
+            <option value="run" selected>Run — 플랫폼 이용 수수료 9%</option>
+            <option value="boost">Boost — 플랫폼 이용 수수료 15%</option>
+          </select>
+        </div>
+        <p class="hint">플랫폼 이용 수수료와 별도로 결제 등 대행 수수료 3%가 붙습니다(모두 부가세 별도).</p>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="vatIncluded" checked> 수수료 부가세 10%를 정산에서 차감 (사업자는 매입세액 공제 가능)</label>
+      <button type="submit" id="calcBtn" class="btn btn-primary btn-block">두 플랫폼 정산 비교하기</button>
+    </form>
+    <div class="notice notice-info" style="margin-top:12px">
+      <strong>기준일 2026-12-23:</strong> 와디즈는 2026-02-02부터 글로벌 표준 단일 요금제(서비스 12% + 결제·정산 3% + 99,000원)이고, 2027-01-01부터 ‘오픈 예약’한 프로젝트는 라이트 7%·스탠다드 12% 중 선택합니다. 텀블벅은 Start 5%·Run 9%·Boost 15% + 결제 등 대행 3%입니다. 두 플랫폼 모두 성공 프로젝트에만 수수료가 붙습니다.
+    </div>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">정산 비교 결과</h2>
+    <div id="fundingResult" aria-live="polite">
+      <p class="result-sub">금액을 입력하고 <b>‘두 플랫폼 정산 비교하기’</b>를 누르면 와디즈·텀블벅의 수수료, 정산액, 순수익, 손익분기(BEP)가 여기에 나란히 표시됩니다.</p>
+    </div>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>2026-12-23 기준 요금제 한눈에 보기</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>와디즈 (2026-02-02 개편)</th><th>텀블벅 (2026-10-01 개정)</th></tr></thead>
+        <tbody>
+          <tr><td>플랫폼 이용 수수료</td><td>스탠다드 12% · 라이트 7%(2027-01-01 오픈 예약부터 선택) · 첫 이용 8.4% · 로컬 6% · 후원·팬덤 1.2%</td><td>Start 5% · Run 9% · Boost 15%</td></tr>
+          <tr><td>결제·정산 수수료</td><td>3% + 99,000원 (결제 완료 금액 100만 원 이상 시 프로젝트당 1회)</td><td>결제 등 대행 수수료 3%</td></tr>
+          <tr><td>컨설팅(선택)</td><td>3천만 미만 10% · 3천만~1억 7% · 1억 이상 5% (2026-08-10 제출분부터)</td><td>없음(SNS 광고 대행 등은 별도)</td></tr>
+          <tr><td>부가세</td><td>모든 수수료 VAT 별도(10%)</td><td>모든 수수료 VAT 별도(10%)</td></tr>
+          <tr><td>성공 기준</td><td>목표 금액 이상 달성 시 결제·수수료 발생</td><td>목표 금액 이상 달성 시 결제·수수료 발생</td></tr>
+          <tr><td>정산 시점</td><td>프로젝트 종료 후 정산 절차에 따라 지급</td><td>결제 종료일부터 영업일 기준 7일 후(공휴일·주말 제외)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">출처: 와디즈 도움말센터·메이커센터 「와디즈 요금제(수수료) 안내」(2026-12-21 업데이트), 텀블벅 헬프센터 「수수료 정책」(개정 시행 2026-10-01). 할인 요금제는 조건이 있고 2026년 말까지 운영됩니다.</p>
+
+    <h3>계산 방식</h3>
+    <ul>
+      <li><strong>정산액</strong> = 결제 성공 금액 − (플랫폼 이용 수수료 + 결제·정산 수수료 + 컨설팅 수수료 + 부가세).</li>
+      <li><strong>순수익</strong> = 정산액 − 제작 원가 − 배송·포장비 − 마케팅비.</li>
+      <li><strong>손익분기(BEP)</strong> = 순수익이 0이 되는 펀딩 금액. 수수료율과 부가세를 반영해 계산합니다.</li>
+      <li><strong>와디즈 99,000원</strong>은 결제 완료 금액이 100만 원 이상일 때만 1회 붙으므로, BEP 계산에서도 이 조건을 반영합니다.</li>
+      <li><strong>부가세</strong>는 요금제가 ‘VAT 별도’이므로 정산 시 수수료의 10%가 함께 차감됩니다. 과세사업자는 매입세액 공제를 받을 수 있으나 정산 단계에서는 먼저 빠집니다.</li>
+    </ul>
+
+    <h3>꼭 확인할 점</h3>
+    <ul>
+      <li>와디즈 첫 이용 30% 할인·로컬 50%·후원·팬덤 90% 할인은 자격과 기간(2026-12-31까지)이 정해져 있고, 다른 프로모션과 중복되지 않습니다.</li>
+      <li>와디즈 컨설팅은 스탠다드 요금제 선택 시에만 신청할 수 있고, 요율은 프로젝트 조건에 따라 달라질 수 있습니다.</li>
+      <li>텀블벅 Boost·Run의 SNS 광고 대행 수수료(12% 또는 면제)와 광고비는 위 계산에 포함되지 않았습니다.</li>
+      <li>와디즈는 글로벌 프로젝트를 함께 오픈하면 2027-06-30까지 한국 외 결제분 서비스 이용 수수료 0% 프로모션이 있습니다(이 계산기는 국내 결제 통합 기준).</li>
+      <li>플랫폼 심사·정책에 따라 실제 차감액이 달라질 수 있으니 정산 전 모금액 명세서를 확인하세요.</li>
+    </ul>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 1,000만 원을 달성하면 통장에 실제로 얼마가 들어오나요?</summary><p>예시(2026-12-23 기준, 부가세 포함)로 텀블벅 Run 9%는 플랫폼 90만 원 + 결제 등 대행 30만 원 + 부가세 12만 원을 빼고 868만 원이 정산됩니다. 와디즈 스탠다드 12%는 서비스 120만 원 + 결제·정산 30만 원 + 99,000원 + 부가세 159,900원을 빼고 8,241,100원이 정산됩니다. 화면의 ‘예시 값으로 해보기’로 바로 확인할 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 와디즈 2027년 요금제는 어떻게 달라지나요?</summary><p>2026년 12월 21일 와디즈 안내에 따르면 2027년 1월 1일부터 ‘오픈 예약하기’를 누른 펀딩·프리오더 프로젝트는 한국 메이커가 라이트 7%와 스탠다드 12% 중 고를 수 있습니다. 결제·정산 처리 수수료는 3% + 99,000원으로 같습니다. 2026년 12월 31일까지 오픈 예약한 프로젝트에는 기존 12%가 적용됩니다.</p></details>
+    <details class="faq-item"><summary>Q. 텀블벅 요금제 Start·Run·Boost는 무엇이 다른가요?</summary><p>플랫폼 이용 수수료가 Start 5%, Run 9%, Boost 15%로 다르고, 결제 등 대행 수수료 3%는 공통입니다. Run부터 공개예정(알림신청)과 데이터 분석 Pro가 붙고, Boost는 노출 부스팅과 SNS 광고 대행 수수료 면제 등 혜택이 추가됩니다. 모든 수수료는 부가세 별도입니다.</p></details>
+    <details class="faq-item"><summary>Q. 펀딩에 실패하면 수수료를 내나요?</summary><p>아니요. 와디즈와 텀블벅 모두 목표 금액을 달성한 성공 프로젝트에만 수수료를 부과합니다. 목표에 미달하면 결제가 진행되지 않고 수수료도 0원입니다. 다만 미리 지출한 마케팅비·광고비는 별도로 남을 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 부가세를 꼭 빼야 하나요?</summary><p>두 플랫폼 요금제가 모두 ‘VAT 별도’이므로 정산 시 수수료의 10%가 함께 차감됩니다. 일반과세 사업자는 이 부가세를 매입세액으로 공제받을 수 있지만, 정산 단계에서는 먼저 빠지므로 현금 흐름 확인용으로는 차감 포함 금액을 보는 것이 안전합니다. 체크를 끄면 부가세 전 금액을 볼 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 이 계산기 결과가 실제 정산액과 다를 수 있나요?</summary><p>네. 할인·프로모션 적용 여부, 컨설팅 요율, 광고비, 결제 수수료 차이, 환불·미결제 금액에 따라 달라집니다. 이 계산기는 공식 요금표를 바탕으로 한 추정치이며, 최종 정산은 각 플랫폼의 모금액 명세서가 기준입니다.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 와디즈 도움말센터·메이커센터 「와디즈 요금제(수수료) 안내」(2026-12-21 업데이트), 텀블벅 헬프센터 「수수료 정책」(개정 시행 2026-10-01) — 2026-12-23 기준</p>
+    <p class="disclaimer"><strong>면책</strong> 할인·프로모션 적용 여부, 컨설팅 요율, 광고비, 환불·미결제 금액에 따라 실제 정산액과 달라질 수 있습니다. 최종 정산은 각 플랫폼의 모금액 명세서와 계약이 기준입니다. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 페이지 방문 통계는 Google Analytics(GA4)로만 익명 수집되며, 입력값은 분석 도구로 전송되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+var WADIZ_RATES = { standard: 0.12, light: 0.07, first: 0.084, local: 0.06, social: 0.012 };
+var TUMBLBUG_RATES = { start: 0.05, run: 0.09, boost: 0.15 };
+var WADIZ_PG_RATE = 0.03;
+var WADIZ_FIXED_FEE = 99000;
+var WADIZ_FIXED_THRESHOLD = 1000000;
+var TUMBLBUG_PG_RATE = 0.03;
+var FEE_VAT_RATE = 0.10;
+
+function toAmount(v) {
+  var n = Number(v);
+  if (!isFinite(n) || n < 0) return NaN;
+  return n;
+}
+
+/* 와디즈 컨설팅 서비스 수수료율 (2026-08-10 제출분부터) */
+function consultingRate(amount) {
+  if (amount < 30000000) return 0.10;
+  if (amount < 100000000) return 0.07;
+  return 0.05;
+}
+
+/* 와디즈 정산 계산 */
+function calcWadiz(actual, opts) {
+  var rate = opts.rate;
+  var service = actual * rate;
+  var consulting = opts.consulting ? actual * consultingRate(actual) : 0;
+  var pg = actual * WADIZ_PG_RATE;
+  var fixed = actual >= WADIZ_FIXED_THRESHOLD ? WADIZ_FIXED_FEE : 0;
+  var subtotal = service + consulting + pg + fixed;
+  var vat = opts.vat ? subtotal * FEE_VAT_RATE : 0;
+  var totalFee = subtotal + vat;
+  return {
+    rate: rate, service: service, consulting: consulting, pg: pg, fixed: fixed,
+    subtotal: subtotal, vat: vat, totalFee: totalFee, settlement: actual - totalFee
+  };
+}
+
+/* 텀블벅 정산 계산 */
+function calcTumblbug(actual, opts) {
+  var rate = opts.rate;
+  var platform = actual * rate;
+  var pg = actual * TUMBLBUG_PG_RATE;
+  var subtotal = platform + pg;
+  var vat = opts.vat ? subtotal * FEE_VAT_RATE : 0;
+  var totalFee = subtotal + vat;
+  return {
+    rate: rate, platform: platform, pg: pg, subtotal: subtotal, vat: vat,
+    totalFee: totalFee, settlement: actual - totalFee
+  };
+}
+
+/* 손익분기 펀딩액 (순수익 0이 되는 금액, 원 단위 올림) */
+function calcBEP(fixedCosts, varRate) {
+  if (!(varRate >= 0) || varRate >= 1) return null;
+  if (fixedCosts <= 0) return 0;
+  return Math.ceil(fixedCosts / (1 - varRate));
+}
+
+function wadizBEP(fixedCosts, opts) {
+  var cr = opts.consulting ? consultingRate(opts.actual) : 0;
+  var varRate = (opts.rate + WADIZ_PG_RATE + cr) * (opts.vat ? (1 + FEE_VAT_RATE) : 1);
+  var b = calcBEP(fixedCosts, varRate);
+  if (b === null) return null;
+  if (b < WADIZ_FIXED_THRESHOLD) return b;
+  return calcBEP(fixedCosts + WADIZ_FIXED_FEE, varRate);
+}
+
+function tumblbugBEP(fixedCosts, opts) {
+  var varRate = (opts.rate + TUMBLBUG_PG_RATE) * (opts.vat ? (1 + FEE_VAT_RATE) : 1);
+  return calcBEP(fixedCosts, varRate);
+}
+
+function computeComparison(input) {
+  var goal = toAmount(input.goal);
+  var actual = toAmount(input.actual);
+  var cost = toAmount(input.cost);
+  var shipping = toAmount(input.shipping);
+  var marketing = toAmount(input.marketing);
+  if (isNaN(goal) || isNaN(actual) || isNaN(cost) || isNaN(shipping) || isNaN(marketing)) {
+    return { error: '금액은 0 이상의 숫자로 입력해 주세요.' };
+  }
+  if (goal <= 0) return { error: '목표 펀딩액은 0보다 커야 합니다.' };
+  var wadizRate = WADIZ_RATES[input.wadizPlan];
+  if (input.wadizPlan === 'custom') {
+    var cr = Number(input.wadizCustomRate);
+    if (!isFinite(cr) || cr < 0 || cr > 40) return { error: '와디즈 수수료율은 0~40% 사이로 입력해 주세요.' };
+    wadizRate = cr / 100;
+  }
+  if (typeof wadizRate !== 'number') return { error: '와디즈 요금제를 선택해 주세요.' };
+  var tbRate = TUMBLBUG_RATES[input.tumblbugPlan];
+  if (typeof tbRate !== 'number') return { error: '텀블벅 요금제를 선택해 주세요.' };
+  var vat = !!input.vat;
+  var wadizOpts = { rate: wadizRate, consulting: !!input.consulting, vat: vat, actual: actual };
+  var tbOpts = { rate: tbRate, vat: vat };
+  var fixedCosts = cost + shipping + marketing;
+  var bep = {
+    wadiz: wadizBEP(fixedCosts, wadizOpts),
+    tumblbug: tumblbugBEP(fixedCosts, tbOpts)
+  };
+  var success = actual >= goal && actual > 0;
+  var res = {
+    goal: goal, actual: actual, cost: cost, shipping: shipping, marketing: marketing,
+    vat: vat, wadizRate: wadizRate, tbRate: tbRate,
+    achievement: actual / goal, success: success, fixedCosts: fixedCosts, bep: bep
+  };
+  if (!success) {
+    res.failed = true;
+    res.wadiz = { totalFee: 0, settlement: 0, net: -marketing };
+    res.tumblbug = { totalFee: 0, settlement: 0, net: -marketing };
+    res.winner = 'none';
+    res.diffSettlement = 0;
+    res.diffNet = 0;
+    return res;
+  }
+  res.failed = false;
+  res.wadiz = calcWadiz(actual, wadizOpts);
+  res.wadiz.net = res.wadiz.settlement - fixedCosts;
+  res.tumblbug = calcTumblbug(actual, tbOpts);
+  res.tumblbug.net = res.tumblbug.settlement - fixedCosts;
+  res.diffSettlement = res.wadiz.settlement - res.tumblbug.settlement;
+  res.diffNet = res.wadiz.net - res.tumblbug.net;
+  if (res.wadiz.net > res.tumblbug.net) res.winner = 'wadiz';
+  else if (res.tumblbug.net > res.wadiz.net) res.winner = 'tumblbug';
+  else res.winner = 'tie';
+  return res;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    WADIZ_RATES: WADIZ_RATES, TUMBLBUG_RATES: TUMBLBUG_RATES,
+    WADIZ_PG_RATE: WADIZ_PG_RATE, WADIZ_FIXED_FEE: WADIZ_FIXED_FEE,
+    TUMBLBUG_PG_RATE: TUMBLBUG_PG_RATE, FEE_VAT_RATE: FEE_VAT_RATE,
+    consultingRate: consultingRate, calcWadiz: calcWadiz, calcTumblbug: calcTumblbug,
+    calcBEP: calcBEP, wadizBEP: wadizBEP, tumblbugBEP: tumblbugBEP,
+    computeComparison: computeComparison
+  };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('fundingForm'), out = $('fundingResult');
+  var planSel = $('wadizPlan'), customWrap = $('wadizCustomWrap');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function won(n) {
+    var neg = n < 0;
+    var v = Math.round(Math.abs(n));
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s + '원';
+  }
+  function pct(r) {
+    var p = Math.round(r * 1000) / 10;
+    return p + '%';
+  }
+  function kv(k, v) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+  function line(k, v, cls) {
+    return '<div class="cmp-line' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><span>' + v + '</span></div>';
+  }
+  function planLabel(plan) {
+    var map = {
+      standard: '스탠다드 12%', light: '라이트 7%', first: '첫 이용 30% 할인 8.4%',
+      local: '로컬 요금제 6%', social: '후원·팬덤 1.2%', custom: '직접 입력'
+    };
+    return map[plan] || plan;
+  }
+  function tbLabel(plan) {
+    var map = { start: 'Start 5%', run: 'Run 9%', boost: 'Boost 15%' };
+    return map[plan] || plan;
+  }
+
+  function toggleCustom() {
+    if (planSel.value === 'custom') customWrap.classList.remove('hidden');
+    else customWrap.classList.add('hidden');
+  }
+  planSel.addEventListener('change', function () { toggleCustom(); render(); });
+
+  function readInput() {
+    return {
+      goal: $('goalAmount').value,
+      actual: $('actualAmount').value,
+      cost: $('costAmount').value,
+      shipping: $('shippingCost').value,
+      marketing: $('marketingCost').value,
+      wadizPlan: $('wadizPlan').value,
+      wadizCustomRate: $('wadizCustomRate').value,
+      consulting: $('wadizConsulting').checked,
+      tumblbugPlan: $('tumblbugPlan').value,
+      vat: $('vatIncluded').checked
+    };
+  }
+
+  var INITIAL = '<p class="result-sub">금액을 입력하고 <b>‘두 플랫폼 정산 비교하기’</b>를 누르면 와디즈·텀블벅의 수수료, 정산액, 순수익, 손익분기(BEP)가 여기에 나란히 표시됩니다.</p>';
+
+  function render() {
+    var r = computeComparison(readInput());
+    if (r.error) {
+      out.innerHTML = '<div class="notice notice-danger"><strong>' + esc(r.error) + '</strong></div>';
+      return;
+    }
+    var html = '';
+    var vatTxt = r.vat ? '부가세 10% 차감 포함' : '부가세 차감 안 함(참고용)';
+    if (r.failed) {
+      html += '<div class="big-result bad">펀딩 실패 <small>(목표 미달)</small></div>';
+      html += '<div class="result-sub">목표 ' + won(r.goal) + ' · 달성 ' + won(r.actual) + ' · 달성률 ' + (Math.round(r.achievement * 1000) / 10) + '%</div>';
+      html += '<div class="notice notice-danger" style="margin-top:12px"><strong>두 플랫폼 모두 수수료 0원:</strong> 목표 금액에 도달하지 못하면 결제가 진행되지 않고 수수료도 부과되지 않습니다. 미리 지출한 마케팅비 ' + won(r.marketing) + '은 손실로 남습니다.</div>';
+      html += '<div class="kv" style="margin-top:12px">';
+      html += kv('목표까지 부족한 금액', won(Math.max(0, r.goal - r.actual)));
+      html += kv('순수익(마케팅비만 반영)', won(-r.marketing));
+      if (r.bep.wadiz !== null) html += kv('와디즈 손익분기 펀딩액', won(r.bep.wadiz));
+      if (r.bep.tumblbug !== null) html += kv('텀블벅 손익분기 펀딩액', won(r.bep.tumblbug));
+      html += '</div>';
+      out.innerHTML = html;
+      return;
+    }
+
+    var winnerName = r.winner === 'wadiz' ? '와디즈' : (r.winner === 'tumblbug' ? '텀블벅' : '두 플랫폼 동일');
+    var diffAbs = Math.abs(r.diffNet);
+    var hero = '';
+    if (r.winner === 'tie') {
+      hero += '<div class="big-result">순수익 동일 <small>두 플랫폼 차이 0원</small></div>';
+    } else {
+      hero += '<div class="big-result ok">' + winnerName + '이 ' + won(diffAbs) + ' 더 남습니다</div>';
+    }
+    hero += '<div class="result-sub">달성 ' + won(r.actual) + ' · 달성률 ' + (Math.round(r.achievement * 1000) / 10) + '% · 제작·배송·마케팅 ' + won(r.fixedCosts) + ' 차감 전 정산액 비교 · ' + vatTxt + '</div>';
+    html += hero;
+
+    html += '<div class="compare-grid">';
+    var wBest = r.winner === 'wadiz' || r.winner === 'tie';
+    var wCls = 'cmp-card' + (wBest ? ' best' : '');
+    html += '<div class="' + wCls + '">';
+    html += '<h3>와디즈 · ' + esc(planLabel($('wadizPlan').value)) + (r.winner === 'wadiz' ? ' <span class="badge badge-ok">유리</span>' : '') + '</h3>';
+    html += line('서비스 이용 수수료 ' + pct(r.wadiz.rate), won(-r.wadiz.service));
+    if (r.wadiz.consulting > 0) html += line('컨설팅 수수료', won(-r.wadiz.consulting));
+    html += line('결제·정산 처리 3%', won(-r.wadiz.pg));
+    if (r.wadiz.fixed > 0) html += line('기본 서비스 이용료', won(-r.wadiz.fixed));
+    html += line('부가세 10%', won(-r.wadiz.vat));
+    html += line('총 수수료', won(-r.wadiz.totalFee), 'total');
+    html += line('<b>정산액</b>', '<b>' + won(r.wadiz.settlement) + '</b>');
+    html += line('순수익(원가·배송·마케팅 차감)', won(r.wadiz.net));
+    html += line('손익분기(BEP) 펀딩액', r.bep.wadiz === null ? '—' : won(r.bep.wadiz));
+    html += '</div>';
+
+    var tCls = 'cmp-card' + (r.winner === 'tumblbug' || r.winner === 'tie' ? ' best' : '');
+    html += '<div class="' + tCls + '">';
+    html += '<h3>텀블벅 · ' + esc(tbLabel($('tumblbugPlan').value)) + (r.winner === 'tumblbug' ? ' <span class="badge badge-ok">유리</span>' : '') + '</h3>';
+    html += line('플랫폼 이용 수수료 ' + pct(r.tumblbug.rate), won(-r.tumblbug.platform));
+    html += line('결제 등 대행 수수료 3%', won(-r.tumblbug.pg));
+    html += line('부가세 10%', won(-r.tumblbug.vat));
+    html += line('총 수수료', won(-r.tumblbug.totalFee), 'total');
+    html += line('<b>정산액</b>', '<b>' + won(r.tumblbug.settlement) + '</b>');
+    html += line('순수익(원가·배송·마케팅 차감)', won(r.tumblbug.net));
+    html += line('손익분기(BEP) 펀딩액', r.bep.tumblbug === null ? '—' : won(r.bep.tumblbug));
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="kv" style="margin-top:12px">';
+    html += kv('정산액 차이(와디즈 − 텀블벅)', (r.diffSettlement >= 0 ? '+' : '') + won(r.diffSettlement));
+    html += kv('순수익 차이(와디즈 − 텀블벅)', (r.diffNet >= 0 ? '+' : '') + won(r.diffNet));
+    html += kv('와디즈·텀블벅 공통 고정비', won(r.fixedCosts) + ' (원가 ' + won(r.cost) + ' · 배송 ' + won(r.shipping) + ' · 마케팅 ' + won(r.marketing) + ')');
+    html += '</div>';
+
+    html += '<div class="notice notice-warn" style="margin-top:12px"><strong>참고:</strong> 부가세는 사업자에게 매입세액 공제될 수 있지만 정산 단계에서는 먼저 차감됩니다. 와디즈 99,000원은 결제 완료 금액 100만 원 이상일 때만 1회 적용되며, 컨설팅 수수료율은 현재 달성 금액 구간 기준으로 BEP를 계산했습니다. 실제 정산은 각 플랫폼 모금액 명세서가 기준입니다.</div>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  ['goalAmount', 'actualAmount', 'costAmount', 'shippingCost', 'marketingCost', 'wadizCustomRate'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+  });
+  ['wadizConsulting', 'vatIncluded'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('tumblbugPlan').addEventListener('change', render);
+
+  $('exampleBtn').addEventListener('click', function () {
+    $('goalAmount').value = '10000000';
+    $('actualAmount').value = '10000000';
+    $('costAmount').value = '4000000';
+    $('shippingCost').value = '800000';
+    $('marketingCost').value = '500000';
+    $('wadizPlan').value = 'standard';
+    $('wadizCustomRate').value = '12';
+    $('wadizConsulting').checked = false;
+    $('tumblbugPlan').value = 'run';
+    $('vatIncluded').checked = true;
+    toggleCustom();
+    render();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  toggleCustom();
+  render();
+})();
+
+</script>
+</body>
+</html>

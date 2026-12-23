@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 세이프존 체커 — 자막·얼굴 가려지는 위치 미리보기</title>
+<meta name="description" content="쇼츠·릴스·틱톡 화면에 자막과 얼굴이 어디까지 가려지는지 영상이나 이미지 위에 겹쳐 보여 주고, 가이드 PNG도 내려받을 수 있습니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/">
+<!-- Google tag (gtag.js) GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="쇼츠 세이프존 체커 — 자막·얼굴 가려지는 위치 미리보기">
+<meta property="og:description" content="쇼츠·릴스·틱톡 화면에 자막과 얼굴이 어디까지 가려지는지 영상이나 이미지 위에 겹쳐 보여 주고, 가이드 PNG도 내려받을 수 있습니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "쇼츠·릴스·틱톡 세이프존 체커",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "쇼츠·릴스·틱톡 화면에 자막과 얼굴이 어디까지 가려지는지 영상이나 이미지 위에 겹쳐 보여 주고, 가이드 PNG도 내려받을 수 있습니다.",
+ "featureList": [
+  "1080×1920(9:16) 캔버스에 이미지·영상 프레임 그리기",
+  "YouTube Shorts·Instagram Reels·TikTok 가림 영역 토글 오버레이",
+  "공통 안전 박스 표시",
+  "드래그 가능한 확인 박스로 침범 비율 계산",
+  "미리보기 PNG 다운로드",
+  "100% 브라우저 Canvas 처리(업로드 없음)"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "세이프존 수치는 공식 수치인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "각 플랫폼이 공개한 광고용 세이프존 수치(Google Ads·Meta 광고 가이드·TikTok Ads)를 기준으로 한 보수적 가이드입니다. 일반 게시물에 대한 공식 픽셀 값은 공개되지 않아, 실제 앱 화면에서는 몇 px 차이가 날 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "9:16이 아닌 이미지를 올리면 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "1080×1920 캔버스에 가운데 기준으로 꽉 채워(cover) 크롭해 그립니다. 세로 영상이 아니면 좌우가 잘릴 수 있으니, 가능하면 9:16 프레임을 올려 주세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "영상 파일은 어떻게 프레임을 고르나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "영상을 올리면 위치 슬라이더가 나타납니다. 슬라이더를 움직이면 그 시점의 프레임을 1080×1920으로 그려 오버레이를 다시 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "확인 박스는 무엇인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "자막·얼굴·로고처럼 가려지면 안 되는 영역을 표시하는 사각형입니다. 캔버스에서 끌어 옮기거나 모서리를 끌어 크기를 바꾸면, 각 플랫폼의 가림 영역과 얼마나 겹치는지 비율로 알려 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "미리보기 PNG에는 무엇이 저장되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "현재 캔버스에 보이는 그대로—프레임 이미지, 켜 둔 플랫폼의 반투명 가림 영역, 공통 안전 박스, 확인 박스—가 1080×1920 PNG로 저장됩니다. 팀 공유·체크리스트용으로 쓰세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "파일이 서버로 올라가나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 이미지·영상은 브라우저 안에서만 읽고 그리며, 그리는 과정에서 기기 밖으로 전송되지 않습니다. 페이지 방문 통계(GA4)만 익명으로 집계됩니다."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 16px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(27px,5.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--brand);overflow-wrap:anywhere}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* 증명사진 크롭 */
+.crop-wrap{background:#eef2f9;border-radius:14px;padding:10px;display:flex;justify-content:center;margin:10px 0}
+.crop-canvas{display:block;width:100%;max-width:400px;height:auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#fff;touch-action:none;cursor:grab}
+.crop-canvas:active{cursor:grabbing}
+.result-thumb{max-width:170px;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin-top:10px}
+.zoom-row{display:flex;align-items:center;gap:10px}
+.zoom-row input[type=range]{flex:1 1 auto;min-width:0}
+.zoom-val{flex:0 0 auto;font-weight:800;font-size:14px;min-width:52px;text-align:right}
+
+/* 파일 드롭 */
+.file-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:104px;border:2px dashed #b9c7f7;border-radius:14px;padding:14px;background:var(--brand-soft);cursor:pointer;color:var(--ink);line-height:1.45}
+.file-drop:hover{border-color:var(--brand)}
+.drop-title{font-weight:800;font-size:15.5px}
+
+/* 결과 목록(HEIC) */
+.file-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.file-item{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;min-width:0}
+.file-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.file-name{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.file-meta{font-size:13px;color:var(--muted)}
+.file-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 타임라인 */
+.timeline{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tl-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.tl-item.future{border-style:dashed;background:#fbfcff}
+.tl-item.current{border-color:#9db7ff;background:#f6f9ff}
+.tl-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tl-year{font-weight:800;font-size:14.5px}
+.tl-days{font-weight:800;color:var(--brand);font-size:15px}
+.tl-meta{font-size:13px;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 비교 표 */
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cmp-card h3{margin:0 0 6px;font-size:14.5px}
+.cmp-card.offer{border-color:#9db7ff;background:#f8faff}
+.cmp-line{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0;flex-wrap:wrap}
+.cmp-line span:first-child{color:var(--muted)}
+.cmp-line span:last-child{font-weight:700;margin-left:auto;text-align:right}
+
+/* 표(간단) */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+.steps-4{grid-template-columns:1fr}
+@media(min-width:900px){.steps-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ===== batch3 추가 컴포넌트 ===== */
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-info{background:var(--brand-soft);color:var(--brand-dark)}
+.toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.toggle-row .chip{min-height:44px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+.switch .sw-label{font-weight:700;font-size:14.5px}
+.switch .sw-sub{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.switch input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;accent-color:var(--brand)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(min-width:560px){.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8faff;min-width:0}
+.stat .s-k{font-size:12px;color:var(--muted);font-weight:600;display:block}
+.stat .s-v{font-size:17px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere;display:block}
+.stat .s-sub{font-size:11.5px;color:var(--muted);display:block}
+.stat.risk{background:var(--danger-soft);border-color:#f3b8b2}
+.stat.safe{background:var(--ok-soft);border-color:#a9dfc2}
+.stat.warn{background:var(--warn-soft);border-color:#f0d48a}
+.row-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.row-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;min-width:0}
+.row-item.risk{border-color:#f3b8b2;background:#fff8f7}
+.row-item.warn{border-color:#f0d48a;background:#fffbf0}
+.row-item.safe{border-color:#a9dfc2;background:#f6fdf9}
+.row-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.row-title{font-weight:800;font-size:14.5px}
+.row-detail{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.tag-risk{background:var(--danger-soft);color:var(--danger)}
+.tag-warn{background:var(--warn-soft);color:var(--warn)}
+.tag-safe{background:var(--ok-soft);color:var(--ok)}
+.tag-info{background:var(--brand-soft);color:var(--brand-dark)}
+.canvas-wrap{background:#0f1420;border-radius:14px;padding:10px;display:flex;justify-content:center;margin:10px 0}
+canvas#stage{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#1b2233;touch-action:none;cursor:crosshair}
+@media(min-width:900px){canvas#stage{max-width:360px}}
+.canvas-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.lg-y{background:rgba(255,64,64,.55)}
+.legend i.lg-i{background:rgba(168,85,247,.55)}
+.legend i.lg-t{background:rgba(0,200,220,.55)}
+.cue-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.cue-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;min-width:0}
+.cue-item.bad{border-color:#f3b8b2;background:#fff8f7}
+.cue-item.overlap{border-color:#f0d48a;background:#fffbf0}
+.cue-head{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.cue-time{font-variant-numeric:tabular-nums}
+.cue-text{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+textarea{width:100%;min-height:150px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:14px;line-height:1.5;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--brand)}
+.preview-box{max-height:320px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fbfcff}
+.divider-soft{height:1px;background:var(--line);margin:10px 0}
+.nowrap-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.help-line{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">파일·입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>쇼츠 세이프존 체커</span>
+  </nav>
+  <h1>쇼츠·릴스 세이프존 체커 — 버튼이 가리는 곳에 자막 두지 마세요</h1>
+  <p class="lead">1080×1920(9:16) 영상 프레임 위에 YouTube Shorts·Instagram Reels·TikTok의 UI 가림 영역을 반투명으로 겹쳐 보여 주고, 자막·얼굴을 감싼 확인 박스가 가림 영역을 침범하는지 비율로 알려 드립니다. 미리보기는 PNG로 내려받을 수 있습니다.</p>
+
+  <section class="card guide" aria-label="쉬운 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text">9:16 영상 <b>프레임 이미지</b>나 영상을 올리거나, <b>예시 값으로 해보기</b>로 샘플 프레임을 만듭니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">확인할 <b>플랫폼(Shorts·Reels·TikTok)</b>을 켜면 1080×1920 위에 UI 가림 영역이 반투명으로 겹쳐 보입니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text">가릴 수 없는 <b>자막·얼굴·로고</b> 위로 파란 확인 박스를 옮겨 <b>침범 비율</b>을 확인하고, 미리보기 PNG로 저장합니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">프레임 준비 <small>이미지 · 영상 · 샘플</small></h2>
+
+    <label class="file-drop" for="fileInput" id="fileDrop">
+      <span class="drop-title">이미지(JPG·PNG·WebP) 또는 9:16 영상 올리기</span>
+      <span class="hint">파일은 서버로 전송되지 않고 브라우저 안에서만 그려집니다. 1080×1920(9:16)으로 가운데 크롭됩니다.</span>
+      <input id="fileInput" class="sr-only" type="file" accept="image/*,video/*">
+    </label>
+
+    <div class="field" id="videoSeekWrap" hidden style="margin-top:10px">
+      <label for="videoSeek">영상 프레임 위치 (초)</label>
+      <input id="videoSeek" type="range" min="0" max="0" step="0.1" value="0" aria-describedby="videoSeekHint">
+      <span class="hint" id="videoSeekHint">슬라이더를 움직이면 그 시점의 프레임을 다시 그립니다.</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="card-title">플랫폼 가림 영역 <small>토글해서 겹쳐 보기</small></h2>
+    <div class="toggle-row" id="platformToggles" role="group" aria-label="플랫폼 선택">
+      <button type="button" class="chip" data-platform="youtube" aria-pressed="true">YouTube Shorts</button>
+      <button type="button" class="chip" data-platform="reels" aria-pressed="false">Instagram Reels</button>
+      <button type="button" class="chip" data-platform="tiktok" aria-pressed="false">TikTok</button>
+    </div>
+    <div class="legend">
+      <span><i class="lg-y"></i>Shorts 가림 영역</span>
+      <span><i class="lg-i"></i>Reels 가림 영역</span>
+      <span><i class="lg-t"></i>TikTok 가림 영역</span>
+      <span><i style="background:rgba(34,197,94,.75)"></i>공통 안전 박스(점선)</span>
+      <span><i style="background:rgba(38,83,232,.75)"></i>확인 박스(드래그)</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="card-title">확인 박스 <small>자막·얼굴 위치로 드래그</small></h2>
+    <p class="hint" style="margin:0 0 8px">캔버스의 파란 박스를 끌어 옮기고, 오른쪽 아래 모서리를 끌면 크기가 바뀝니다.</p>
+    <div class="chips" id="boxPresets">
+      <button type="button" class="chip" data-box="subtitle">자막 영역 (하단 중앙)</button>
+      <button type="button" class="chip" data-box="face">얼굴 영역 (중앙)</button>
+      <button type="button" class="chip" data-box="title">제목 영역 (상단)</button>
+    </div>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">미리보기 <small>1080 × 1920</small></h2>
+    <div class="canvas-wrap">
+      <canvas id="stage" width="1080" height="1920" aria-label="세이프존 미리보기 캔버스"></canvas>
+    </div>
+    <div class="canvas-tools">
+      <button type="button" class="btn btn-primary btn-small" id="downloadBtn">미리보기 PNG 다운로드</button>
+      <button type="button" class="btn btn-ghost btn-small" id="resetBoxBtn">확인 박스 초기화</button>
+    </div>
+
+    <div class="big-result" id="mainResult" aria-live="polite" style="font-size:clamp(22px,4.6vw,30px)">프레임을 불러오세요</div>
+    <div class="result-sub" id="mainSub">박스가 가림 영역과 겹치지 않아야 안전합니다.</div>
+
+    <ul class="row-list" id="verdictList">
+      <li class="row-item"><span class="row-detail">예시 값으로 해보기를 누르거나 이미지를 올리면 플랫폼별 침범 비율이 표시됩니다.</span></li>
+    </ul>
+
+    <div class="notice notice-info" id="safeBoxNote" hidden></div>
+    <p class="help-line">가림 영역은 각 플랫폼이 공개한 <b>광고용 세이프존 수치</b>를 기준으로 한 보수적 가이드입니다. 일반 게시물의 공식 세이프존은 플랫폼이 따로 공개하지 않으며, 앱 버전·기기 비율에 따라 위치가 조금 달라질 수 있습니다.</p>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>세이프존 수치의 근거 (2026-12-23 기준)</h2>
+    <p>플랫폼들은 <strong>일반 게시물</strong>에 대한 공식 세이프존 픽셀 값을 공개하지 않습니다. 대신 <strong>세로형 광고</strong>의 세이프존은 공개하고 있고, 일반 게시물도 같은 플레이어·같은 버튼 위에 올라가므로 같은 여백을 두면 보수적으로 안전합니다. 이 도구는 그 공개 수치를 사용합니다.</p>
+
+    <h3>1080×1920 프레임 기준 가림 영역</h3>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>플랫폼</th><th>상단</th><th>하단</th><th>왼쪽</th><th>오른쪽</th><th>추가로 막히는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube Shorts</td><td class="num">288 px</td><td class="num">672 px</td><td class="num">48 px</td><td class="num">192 px</td><td>오른쪽 192px에 좋아요·댓글·공유 버튼이 자리</td></tr>
+          <tr><td>Instagram Reels</td><td class="num">269 px (14%)</td><td class="num">672 px (35%)</td><td class="num">65 px (6%)</td><td class="num">65 px (6%)</td><td>오른쪽 버튼 열 약 880~990px 구간, 970~1,670px 높이(앱 화면 측정 추정)</td></tr>
+          <tr><td>TikTok</td><td class="num">240 px (12.5%)</td><td class="num">660 px (34.375%)</td><td class="num">120 px</td><td class="num">120 px</td><td>높이 840px 아래부터 오른쪽 300px(버튼 열)</td></tr>
+          <tr><td>세 플랫폼 공통</td><td class="num">288 px</td><td class="num">672 px</td><td class="num">120 px</td><td class="num">192 px</td><td>버튼 열까지 피하면 더 안전</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="help-line">출처: Google Ads 고객센터(YouTube 세로형 동영상 광고 가이드, 2026-12-04 재확인), Meta 광고 가이드(Instagram Reels 9:16, 14%·35%·6%), TikTok Ads 고객센터 In-Feed 광고 표준 세이프존 템플릿(2026-10-23 기준). Reels 우측 버튼 열과 TikTok 버튼 열은 각 플랫폼 가이드 및 앱 화면 측정치를 종합한 추정 위치입니다.</p>
+
+    <h3>어떻게 쓰면 좋나요?</h3>
+    <ul>
+      <li><strong>자막</strong>은 하단 672px보다 위(권장 y 1,100~1,240px)에 두고, 길어도 좌우 120px 안쪽에 둡니다.</li>
+      <li><strong>얼굴·핵심 피사체</strong>는 화면 중앙의 공통 안전 박스 안에 둡니다.</li>
+      <li>제목·로고는 상단 288px 아래, 오른쪽 버튼 열(≈ x 780px 이상, y 840px 이하)을 피합니다.</li>
+      <li>업로드 직전에는 각 앱의 미리보기에서 실제로 확인하는 것이 가장 정확합니다.</li>
+    </ul>
+
+    <h3>이 도구의 처리 방식</h3>
+    <p>이미지·영상 파일은 <strong>어떤 서버로도 전송되지 않습니다.</strong> 브라우저가 파일을 직접 읽어 Canvas(1080×1920)에 그리는 방식이라 인터넷 연결 없이도 동작하며, 미리보기 PNG는 브라우저에서 생성해 바로 내려받습니다.</p>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 세이프존 수치는 공식 수치인가요?</summary><p>각 플랫폼이 공개한 광고용 세이프존 수치(Google Ads·Meta 광고 가이드·TikTok Ads)를 기준으로 한 보수적 가이드입니다. 일반 게시물에 대한 공식 픽셀 값은 공개되지 않아, 실제 앱 화면에서는 몇 px 차이가 날 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 9:16이 아닌 이미지를 올리면 어떻게 되나요?</summary><p>1080×1920 캔버스에 가운데 기준으로 꽉 채워(cover) 크롭해 그립니다. 세로 영상이 아니면 좌우가 잘릴 수 있으니, 가능하면 9:16 프레임을 올려 주세요.</p></details>
+    <details class="faq-item"><summary>Q. 영상 파일은 어떻게 프레임을 고르나요?</summary><p>영상을 올리면 위치 슬라이더가 나타납니다. 슬라이더를 움직이면 그 시점의 프레임을 1080×1920으로 그려 오버레이를 다시 계산합니다.</p></details>
+    <details class="faq-item"><summary>Q. 확인 박스는 무엇인가요?</summary><p>자막·얼굴·로고처럼 가려지면 안 되는 영역을 표시하는 사각형입니다. 캔버스에서 끌어 옮기거나 모서리를 끌어 크기를 바꾸면, 각 플랫폼의 가림 영역과 얼마나 겹치는지 비율로 알려 드립니다.</p></details>
+    <details class="faq-item"><summary>Q. 미리보기 PNG에는 무엇이 저장되나요?</summary><p>현재 캔버스에 보이는 그대로—프레임 이미지, 켜 둔 플랫폼의 반투명 가림 영역, 공통 안전 박스, 확인 박스—가 1080×1920 PNG로 저장됩니다. 팀 공유·체크리스트용으로 쓰세요.</p></details>
+    <details class="faq-item"><summary>Q. 파일이 서버로 올라가나요?</summary><p>아니요. 이미지·영상은 브라우저 안에서만 읽고 그리며, 그리는 과정에서 기기 밖으로 전송되지 않습니다. 페이지 방문 통계(GA4)만 익명으로 집계됩니다.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> Google Ads 고객센터 YouTube 세로형 동영상 광고 세이프존(상단 288·하단 672·좌 48·우 192px), Meta 광고 가이드 Instagram Reels 9:16(상단 14%·하단 35%·좌우 6%), TikTok Ads 고객센터 In-Feed 광고 표준 세이프존(상단 12.5%·하단 34.375%·좌우 120px·우측 300px 버튼 열). 2026-10~12월 공개 자료 기준 정리.</p>
+    <p class="disclaimer"><strong>면책</strong> 세이프존 수치는 각 플랫폼의 광고용 공개 기준을 적용한 보수적 가이드이며, 일반 게시물의 공식 수치가 아닙니다. 앱 업데이트·기기 화면비에 따라 실제 가려지는 위치가 달라질 수 있습니다. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값과 선택한 파일은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 방문 통계만 Google Analytics(GA4)로 익명 집계되며, 입력값·파일은 분석 데이터에 포함되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+var FRAME_W = 1080;
+var FRAME_H = 1920;
+
+/* 세이프존 수치: 각 플랫폼 공개(광고용) 가이드 기준 — 2026-12-23 정리 */
+var PLATFORMS = [
+  { key: 'youtube', label: 'YouTube Shorts', short: 'Shorts', color: '#ff4d4d',
+    top: 288, bottom: 672, left: 48, right: 192, extra: null },
+  { key: 'reels', label: 'Instagram Reels', short: 'Reels', color: '#a855f7',
+    top: 269, bottom: 672, left: 65, right: 65,
+    extra: { kind: 'rightButtons', label: '우측 버튼(측정 추정)', x: 880, y: 970, w: 110, h: 700 } },
+  { key: 'tiktok', label: 'TikTok', short: 'TikTok', color: '#00c8dc',
+    top: 240, bottom: 660, left: 120, right: 120,
+    extra: { kind: 'rightButtons', label: '우측 버튼 열', x: 780, y: 840, w: 300, h: 1080 } }
+];
+
+var BOX_PRESETS = {
+  subtitle: { x: 190, y: 1320, w: 700, h: 220 },
+  face: { x: 320, y: 620, w: 440, h: 440 },
+  title: { x: 140, y: 300, w: 800, h: 170 }
+};
+
+function getPlatform(key) {
+  for (var i = 0; i < PLATFORMS.length; i++) if (PLATFORMS[i].key === key) return PLATFORMS[i];
+  return null;
+}
+
+function baseRegions(p) {
+  return [
+    { kind: 'top', label: '상단 UI', x: 0, y: 0, w: FRAME_W, h: p.top },
+    { kind: 'bottom', label: '하단 UI(캡션·계정)', x: 0, y: FRAME_H - p.bottom, w: FRAME_W, h: p.bottom },
+    { kind: 'left', label: '왼쪽 여백', x: 0, y: p.top, w: p.left, h: FRAME_H - p.top - p.bottom },
+    { kind: 'right', label: '오른쪽 여백', x: FRAME_W - p.right, y: p.top, w: p.right, h: FRAME_H - p.top - p.bottom }
+  ];
+}
+
+function rectIntersect(a, b) {
+  var x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y);
+  var x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
+  if (x2 <= x1 || y2 <= y1) return null;
+  return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+}
+function rectArea(r) { return r && r.w > 0 && r.h > 0 ? r.w * r.h : 0; }
+function intersectionArea(a, b) { return rectArea(rectIntersect(a, b)); }
+
+/* rect에서 covers(겹칠 수 있음)를 뺀 나머지 사각형 조각들 */
+function subtractRects(rect, covers) {
+  var pieces = [{ x: rect.x, y: rect.y, w: rect.w, h: rect.h }];
+  for (var c = 0; c < covers.length; c++) {
+    var cv = covers[c];
+    var next = [];
+    for (var i = 0; i < pieces.length; i++) {
+      var r = pieces[i];
+      var it = rectIntersect(r, cv);
+      if (!it) { next.push(r); continue; }
+      /* 위 */
+      if (it.y > r.y) next.push({ x: r.x, y: r.y, w: r.w, h: it.y - r.y });
+      /* 아래 */
+      var rBottom = r.y + r.h, itBottom = it.y + it.h;
+      if (itBottom < rBottom) next.push({ x: r.x, y: itBottom, w: r.w, h: rBottom - itBottom });
+      /* 왼쪽 */
+      if (it.x > r.x) next.push({ x: r.x, y: it.y, w: it.x - r.x, h: it.h });
+      /* 오른쪽 */
+      var rRight = r.x + r.w, itRight = it.x + it.w;
+      if (itRight < rRight) next.push({ x: itRight, y: it.y, w: rRight - itRight, h: it.h });
+    }
+    pieces = next;
+  }
+  return pieces.filter(function (r) { return r.w > 0 && r.h > 0; });
+}
+
+/* 플랫폼의 가림 영역을 서로 겹치지 않는 조각으로 반환(그리기·면적 계산용) */
+function coverPieces(p) {
+  var base = baseRegions(p);
+  var pieces = base.slice();
+  if (p.extra) {
+    var rest = subtractRects(p.extra, base);
+    for (var i = 0; i < rest.length; i++) {
+      pieces.push({ kind: p.extra.kind, label: p.extra.label, x: rest[i].x, y: rest[i].y, w: rest[i].w, h: rest[i].h });
+    }
+  }
+  return pieces;
+}
+
+/* 안전 박스(가림 영역이 아닌 직사각형, 우측 버튼 열은 별도 표시) */
+function safeRect(p) {
+  return { x: p.left, y: p.top, w: FRAME_W - p.left - p.right, h: FRAME_H - p.top - p.bottom };
+}
+
+function commonSafeRect(keys) {
+  var ps = [];
+  for (var i = 0; i < keys.length; i++) { var p = getPlatform(keys[i]); if (p) ps.push(p); }
+  if (!ps.length) return null;
+  var left = 0, top = 0, right = 0, bottom = 0;
+  for (var j = 0; j < ps.length; j++) {
+    left = Math.max(left, ps[j].left); top = Math.max(top, ps[j].top);
+    right = Math.max(right, ps[j].right); bottom = Math.max(bottom, ps[j].bottom);
+  }
+  var w = FRAME_W - left - right, h = FRAME_H - top - bottom;
+  if (w <= 0 || h <= 0) return null;
+  return { x: left, y: top, w: w, h: h, left: left, top: top, right: right, bottom: bottom };
+}
+
+/* 여러 사각형의 합집합 면적 (y 스윕) */
+function unionArea(rects) {
+  var rs = [];
+  for (var i = 0; i < rects.length; i++) if (rects[i] && rects[i].w > 0 && rects[i].h > 0) rs.push(rects[i]);
+  if (!rs.length) return 0;
+  var ys = [];
+  for (var k = 0; k < rs.length; k++) { ys.push(rs[k].y); ys.push(rs[k].y + rs[k].h); }
+  ys.sort(function (a, b) { return a - b; });
+  var total = 0;
+  for (var a = 0; a < ys.length - 1; a++) {
+    var y1 = ys[a], y2 = ys[a + 1];
+    if (y2 <= y1) continue;
+    var intervals = [];
+    for (var r = 0; r < rs.length; r++) {
+      if (rs[r].y < y2 && rs[r].y + rs[r].h > y1) intervals.push([rs[r].x, rs[r].x + rs[r].w]);
+    }
+    if (!intervals.length) continue;
+    intervals.sort(function (p, q) { return p[0] - q[0]; });
+    var curS = intervals[0][0], curE = intervals[0][1], width = 0;
+    for (var m = 1; m < intervals.length; m++) {
+      if (intervals[m][0] > curE) { width += curE - curS; curS = intervals[m][0]; curE = intervals[m][1]; }
+      else if (intervals[m][1] > curE) curE = intervals[m][1];
+    }
+    width += curE - curS;
+    total += width * (y2 - y1);
+  }
+  return total;
+}
+
+function clampBox(box) {
+  var minSize = 40;
+  var w = Math.max(minSize, Math.min(FRAME_W, box.w));
+  var h = Math.max(minSize, Math.min(FRAME_H, box.h));
+  var x = Math.max(0, Math.min(FRAME_W - w, box.x));
+  var y = Math.max(0, Math.min(FRAME_H - h, box.y));
+  return { x: x, y: y, w: w, h: h };
+}
+
+/* 박스와 한 플랫폼의 겹침 분석 */
+function boxOverlap(box, p) {
+  var pieces = coverPieces(p);
+  var areas = {};
+  var total = 0;
+  var clipped = [];
+  for (var i = 0; i < pieces.length; i++) {
+    var it = rectIntersect(box, pieces[i]);
+    if (it) {
+      var ar = rectArea(it);
+      total += ar;
+      clipped.push(it);
+      areas[pieces[i].kind] = (areas[pieces[i].kind] || 0) + ar;
+    }
+  }
+  var worstKind = null, worstArea = 0;
+  for (var k in areas) if (Object.prototype.hasOwnProperty.call(areas, k) && areas[k] > worstArea) { worstArea = areas[k]; worstKind = k; }
+  var labelMap = { top: '상단 UI', bottom: '하단 UI(캡션·계정)', left: '왼쪽 여백', right: '오른쪽 여백', rightButtons: (p.extra && p.extra.label) || '우측 버튼 열' };
+  return {
+    platform: p.key, label: p.label,
+    boxArea: rectArea(box), overlapArea: total,
+    ratio: rectArea(box) > 0 ? total / rectArea(box) : 0,
+    worstKind: worstKind, worstLabel: worstKind ? labelMap[worstKind] : null, worstArea: worstArea,
+    byKind: areas, clipped: clipped
+  };
+}
+
+function checkBox(box, keys) {
+  var b = clampBox(box);
+  var per = [];
+  var allClipped = [];
+  for (var i = 0; i < keys.length; i++) {
+    var p = getPlatform(keys[i]);
+    if (!p) continue;
+    var r = boxOverlap(b, p);
+    per.push(r);
+    var pieces = coverPieces(p);
+    for (var j = 0; j < pieces.length; j++) {
+      var it = rectIntersect(b, pieces[j]);
+      if (it) allClipped.push(it);
+    }
+  }
+  var combinedArea = unionArea(allClipped);
+  var boxArea = rectArea(b);
+  return {
+    box: b, per: per,
+    combined: { overlapArea: combinedArea, boxArea: boxArea, ratio: boxArea > 0 ? combinedArea / boxArea : 0,
+      safe: combinedArea <= 0, worst: per.slice().sort(function (a, c) { return c.ratio - a.ratio; })[0] || null }
+  };
+}
+
+/* cover-fit (중앙 크롭) 계산: 소스 크기 → 1080×1920 */
+function coverFit(sw, sh, dw, dh) {
+  var s = Math.max(dw / sw, dh / sh);
+  var w = sw * s, h = sh * s;
+  return { sx: (w - dw) / 2 / s, sy: (h - dh) / 2 / s, sw: dw / s, sh: dh / s, scale: s };
+}
+
+function fmtPct(x, digits) { return (x * 100).toFixed(digits === undefined ? 1 : digits) + '%'; }
+function fmtPx(x) { return Math.round(x).toLocaleString('ko-KR') + 'px'; }
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { FRAME_W: FRAME_W, FRAME_H: FRAME_H, PLATFORMS: PLATFORMS, BOX_PRESETS: BOX_PRESETS,
+    getPlatform: getPlatform, baseRegions: baseRegions, rectIntersect: rectIntersect, rectArea: rectArea,
+    intersectionArea: intersectionArea, subtractRects: subtractRects, coverPieces: coverPieces,
+    safeRect: safeRect, commonSafeRect: commonSafeRect, unionArea: unionArea, clampBox: clampBox,
+    boxOverlap: boxOverlap, checkBox: checkBox, coverFit: coverFit, fmtPct: fmtPct, fmtPx: fmtPx };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), ctx = stage.getContext('2d');
+  var fileInput = $('fileInput'), videoSeekWrap = $('videoSeekWrap'), videoSeek = $('videoSeek');
+  var platformToggles = $('platformToggles'), boxPresets = $('boxPresets');
+  var mainResult = $('mainResult'), mainSub = $('mainSub'), verdictList = $('verdictList'), safeBoxNote = $('safeBoxNote');
+  var downloadBtn = $('downloadBtn'), resetBoxBtn = $('resetBoxBtn');
+
+  var sourceCanvas = document.createElement('canvas');
+  sourceCanvas.width = FRAME_W; sourceCanvas.height = FRAME_H;
+  var sctx = sourceCanvas.getContext('2d');
+
+  var state = {
+    hasFrame: false,
+    active: { youtube: true, reels: false, tiktok: false },
+    box: { x: BOX_PRESETS.subtitle.x, y: BOX_PRESETS.subtitle.y, w: BOX_PRESETS.subtitle.w, h: BOX_PRESETS.subtitle.h },
+    drag: null,
+    videoEl: null, videoUrl: null, videoDur: 0
+  };
+
+  function activeKeys() {
+    var keys = [];
+    for (var i = 0; i < PLATFORMS.length; i++) if (state.active[PLATFORMS[i].key]) keys.push(PLATFORMS[i].key);
+    return keys;
+  }
+
+  /* ---------- 샘플 프레임 그리기 ---------- */
+  function drawSampleFrame() {
+    var g = sctx.createLinearGradient(0, 0, 0, FRAME_H);
+    g.addColorStop(0, '#12204a'); g.addColorStop(0.45, '#2b4a8f'); g.addColorStop(1, '#f0a35e');
+    sctx.fillStyle = g; sctx.fillRect(0, 0, FRAME_W, FRAME_H);
+    /* 해 */
+    sctx.fillStyle = 'rgba(255,224,130,.9)';
+    sctx.beginPath(); sctx.arc(760, 1180, 170, 0, Math.PI * 2); sctx.fill();
+    /* 얼굴 자리(원) */
+    sctx.fillStyle = '#f5d5b8';
+    sctx.beginPath(); sctx.arc(540, 830, 235, 0, Math.PI * 2); sctx.fill();
+    sctx.fillStyle = '#1c2740';
+    sctx.beginPath(); sctx.arc(450, 790, 26, 0, Math.PI * 2); sctx.fill();
+    sctx.beginPath(); sctx.arc(630, 790, 26, 0, Math.PI * 2); sctx.fill();
+    sctx.strokeStyle = '#1c2740'; sctx.lineWidth = 14; sctx.lineCap = 'round';
+    sctx.beginPath(); sctx.arc(540, 880, 90, 0.15 * Math.PI, 0.85 * Math.PI); sctx.stroke();
+    /* 상단 제목 예시 */
+    sctx.fillStyle = '#ffffff';
+    sctx.font = '800 84px system-ui, "Apple SD Gothic Neo", sans-serif';
+    sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+    sctx.fillText('예시 프레임', 540, 120);
+    sctx.font = '700 64px system-ui, "Apple SD Gothic Neo", sans-serif';
+    sctx.fillText('제목은 상단 UI 아래에', 540, 380);
+    /* 하단 자막 예시 */
+    sctx.fillStyle = 'rgba(0,0,0,.55)';
+    sctx.fillRect(150, 1340, 780, 180);
+    sctx.fillStyle = '#ffffff';
+    sctx.font = '700 58px system-ui, "Apple SD Gothic Neo", sans-serif';
+    sctx.fillText('이 자막은 하단 UI에 가려질 수 있어요', 540, 1430);
+    sctx.font = '500 34px system-ui, "Apple SD Gothic Neo", sans-serif';
+    sctx.fillStyle = 'rgba(255,255,255,.85)';
+    sctx.fillText('1080 × 1920 · 예시 값으로 만든 샘플', 540, 1560);
+    state.hasFrame = true;
+  }
+
+  function drawImageCover(img) {
+    var sw = img.naturalWidth || img.videoWidth || img.width;
+    var sh = img.naturalHeight || img.videoHeight || img.height;
+    if (!sw || !sh) return;
+    var f = coverFit(sw, sh, FRAME_W, FRAME_H);
+    sctx.fillStyle = '#101627'; sctx.fillRect(0, 0, FRAME_W, FRAME_H);
+    sctx.drawImage(img, f.sx, f.sy, f.sw, f.sh, 0, 0, FRAME_W, FRAME_H);
+    state.hasFrame = true;
+    render();
+  }
+
+  /* ---------- 캔버스 렌더 ---------- */
+  function drawPlatformCover(p) {
+    var pieces = coverPieces(p);
+    ctx.fillStyle = hexToRgba(p.color, 0.30);
+    for (var i = 0; i < pieces.length; i++) {
+      var r = pieces[i];
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    }
+    /* 영역 경계선 */
+    ctx.strokeStyle = hexToRgba(p.color, 0.95);
+    ctx.lineWidth = 3;
+    ctx.setLineDash([14, 10]);
+    var base = baseRegions(p);
+    for (var j = 0; j < base.length; j++) {
+      var b = base[j];
+      ctx.strokeRect(b.x + 1.5, b.y + 1.5, b.w - 3, b.h - 3);
+    }
+    if (p.extra) {
+      ctx.strokeStyle = hexToRgba(p.color, 0.95);
+      ctx.strokeRect(p.extra.x + 1.5, p.extra.y + 1.5, p.extra.w - 3, p.extra.h - 3);
+    }
+    ctx.setLineDash([]);
+  }
+
+  function drawSafeBox() {
+    var keys = activeKeys();
+    var c = commonSafeRect(keys);
+    if (!c) return;
+    ctx.strokeStyle = 'rgba(34,197,94,.95)';
+    ctx.fillStyle = 'rgba(34,197,94,.10)';
+    ctx.lineWidth = 5;
+    ctx.setLineDash([18, 12]);
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.strokeRect(c.x + 2.5, c.y + 2.5, c.w - 5, c.h - 5);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.font = '700 30px system-ui, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('공통 안전 박스 ' + Math.round(c.w) + '×' + Math.round(c.h), c.x + 14, c.y + 14);
+  }
+
+  function drawConfirmBox(box) {
+    ctx.fillStyle = 'rgba(38,83,232,.18)';
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.strokeStyle = '#2653e8';
+    ctx.lineWidth = 7;
+    ctx.setLineDash([]);
+    ctx.strokeRect(box.x + 3.5, box.y + 3.5, box.w - 7, box.h - 7);
+    /* 모서리 핸들 */
+    var hs = 46;
+    ctx.fillStyle = '#2653e8';
+    ctx.fillRect(box.x + box.w - hs, box.y + box.h - hs, hs, hs);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 34px system-ui, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('확인 박스', box.x + 14, box.y + box.h - 14);
+  }
+
+  function hexToRgba(hex, a) {
+    var h = hex.replace('#', '');
+    var r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+
+  function renderVerdicts() {
+    var keys = activeKeys();
+    if (!state.hasFrame) {
+      mainResult.textContent = '프레임을 불러오세요';
+      mainSub.textContent = '박스가 가림 영역과 겹치지 않아야 안전합니다.';
+      verdictList.innerHTML = '<li class="row-item"><span class="row-detail">예시 값으로 해보기를 누르거나 이미지를 올리면 플랫폼별 침범 비율이 표시됩니다.</span></li>';
+      safeBoxNote.hidden = true;
+      return;
+    }
+    if (!keys.length) {
+      mainResult.textContent = '플랫폼을 하나 이상 선택하세요';
+      mainSub.textContent = '위의 플랫폼 토글을 눌러 가림 영역을 표시합니다.';
+      verdictList.innerHTML = '<li class="row-item"><span class="row-detail">선택된 플랫폼이 없습니다.</span></li>';
+      safeBoxNote.hidden = true;
+      return;
+    }
+    var res = checkBox(state.box, keys);
+    state.box = res.box;
+
+    var rows = '';
+    for (var i = 0; i < res.per.length; i++) {
+      var r = res.per[i];
+      var p = getPlatform(r.platform);
+      var safe = r.overlapArea <= 0;
+      var cls = safe ? 'safe' : (r.ratio >= 0.5 ? 'risk' : 'warn');
+      var tag = safe ? '<span class="tag tag-safe">안전</span>' : '<span class="tag ' + (r.ratio >= 0.5 ? 'tag-risk' : 'tag-warn') + '">침범 ' + fmtPct(r.ratio, 1) + '</span>';
+      rows += '<li class="row-item ' + cls + '"><div class="row-head"><span class="row-title">' + p.label + '</span>' + tag + '</div>' +
+        '<span class="row-detail">' + (safe ? '확인 박스가 이 플랫폼의 가림 영역과 겹치지 않습니다.' :
+          '박스 면적의 ' + fmtPct(r.ratio, 1) + '가 <b>' + r.worstLabel + '</b>과 겹칩니다 (가려지는 면적 ' + r.worstArea.toLocaleString('ko-KR') + 'px²).') + '</span></li>';
+    }
+
+    var comb = res.combined;
+    var combSafe = comb.overlapArea <= 0;
+    mainResult.textContent = combSafe ? '안전 — 가림 영역 침범 없음' : '위험 — 박스의 ' + fmtPct(comb.ratio, 1) + '가 가림 영역과 겹침';
+    mainResult.style.color = combSafe ? 'var(--ok)' : 'var(--danger)';
+    mainSub.textContent = '선택한 플랫폼 합집합 기준 (확인 박스 ' + Math.round(res.box.w) + '×' + Math.round(res.box.h) + ' · 겹침 ' + comb.overlapArea.toLocaleString('ko-KR') + 'px²)';
+    verdictList.innerHTML = rows;
+
+    var c = commonSafeRect(keys);
+    if (c) {
+      safeBoxNote.hidden = false;
+      safeBoxNote.innerHTML = '<strong>공통 안전 박스:</strong> ' + fmtPx(c.x) + ', ' + fmtPx(c.y) + '에서 ' +
+        fmtPx(c.w) + ' × ' + fmtPx(c.h) + ' (오른쪽 ' + fmtPx(c.right) + ', 아래 ' + fmtPx(c.bottom) + ' 여백 제외). ' +
+        '확인 박스가 이 안에 있고 우측 버튼 열까지 피하면 세 플랫폼 모두에서 안전합니다.';
+    } else {
+      safeBoxNote.hidden = true;
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, FRAME_W, FRAME_H);
+    if (state.hasFrame) ctx.drawImage(sourceCanvas, 0, 0);
+    else {
+      ctx.fillStyle = '#1b2233'; ctx.fillRect(0, 0, FRAME_W, FRAME_H);
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '700 46px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('예시 값으로 해보기 또는 이미지 업로드', 540, 960);
+    }
+    var keys = activeKeys();
+    for (var i = 0; i < keys.length; i++) drawPlatformCover(getPlatform(keys[i]));
+    if (keys.length) drawSafeBox();
+    if (state.hasFrame) drawConfirmBox(clampBox(state.box));
+    renderVerdicts();
+  }
+
+  /* ---------- 파일 처리 ---------- */
+  function loadFile(file) {
+    if (!file) return;
+    var isVideo = /^video\//.test(file.type) || /\.(mp4|mov|webm|m4v|mkv)$/i.test(file.name || '');
+    if (state.videoUrl) { URL.revokeObjectURL(state.videoUrl); state.videoUrl = null; }
+    state.videoEl = null; videoSeekWrap.hidden = true;
+
+    if (isVideo) {
+      var url = URL.createObjectURL(file);
+      state.videoUrl = url;
+      var v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.src = url;
+      state.videoEl = v;
+      v.addEventListener('loadedmetadata', function () {
+        state.videoDur = isFinite(v.duration) ? v.duration : 0;
+        videoSeek.max = String(Math.max(0.1, state.videoDur));
+        videoSeek.value = '0';
+        videoSeekWrap.hidden = false;
+        try { v.currentTime = Math.min(0.05, state.videoDur / 2); } catch (e) { drawImageCover(v); }
+      });
+      v.addEventListener('seeked', function () { drawImageCover(v); });
+      v.addEventListener('error', function () {
+        state.hasFrame = false; render();
+        mainResult.textContent = '이 영상은 브라우저가 읽지 못했습니다';
+        mainResult.style.color = 'var(--danger)';
+        mainSub.textContent = 'MP4(H.264)·WebM 등 브라우저가 지원하는 형식으로 다시 시도하거나, 프레임을 이미지로 캡처해 올려 주세요.';
+      });
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () { drawImageCover(img); };
+      img.onerror = function () {
+        state.hasFrame = false; render();
+        mainResult.textContent = '이미지를 읽지 못했습니다';
+        mainResult.style.color = 'var(--danger)';
+        mainSub.textContent = 'JPG·PNG·WebP 이미지로 다시 시도해 주세요.';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  fileInput.addEventListener('change', function () { loadFile(fileInput.files && fileInput.files[0]); });
+  var drop = $('fileDrop');
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  videoSeek.addEventListener('input', function () {
+    if (!state.videoEl) return;
+    try { state.videoEl.currentTime = Number(videoSeek.value); } catch (e) {}
+  });
+
+  /* ---------- 플랫폼 토글 ---------- */
+  platformToggles.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-platform');
+    state.active[key] = !state.active[key];
+    btn.setAttribute('aria-pressed', state.active[key] ? 'true' : 'false');
+    render();
+  });
+
+  /* ---------- 확인 박스 프리셋 ---------- */
+  boxPresets.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-box');
+    var b = BOX_PRESETS[key];
+    if (b) { state.box = { x: b.x, y: b.y, w: b.w, h: b.h }; render(); }
+  });
+  resetBoxBtn.addEventListener('click', function () {
+    state.box = { x: BOX_PRESETS.subtitle.x, y: BOX_PRESETS.subtitle.y, w: BOX_PRESETS.subtitle.w, h: BOX_PRESETS.subtitle.h };
+    render();
+  });
+
+  /* ---------- 포인터 드래그 / 크기 조절 ---------- */
+  function canvasPoint(ev) {
+    var r = stage.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) * (FRAME_W / r.width), y: (ev.clientY - r.top) * (FRAME_H / r.height) };
+  }
+  stage.addEventListener('pointerdown', function (ev) {
+    if (!state.hasFrame) return;
+    ev.preventDefault();
+    try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+    var pt = canvasPoint(ev);
+    var b = state.box;
+    var hs = 90; /* 손잡이 판정 여유(캔버스 px) */
+    var nearHandle = pt.x >= b.x + b.w - hs && pt.x <= b.x + b.w + hs && pt.y >= b.y + b.h - hs && pt.y <= b.y + b.h + hs;
+    var inside = pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h;
+    if (nearHandle) state.drag = { mode: 'resize', start: pt, box: { x: b.x, y: b.y, w: b.w, h: b.h } };
+    else if (inside) state.drag = { mode: 'move', start: pt, box: { x: b.x, y: b.y, w: b.w, h: b.h } };
+  });
+  stage.addEventListener('pointermove', function (ev) {
+    if (!state.drag) return;
+    ev.preventDefault();
+    var pt = canvasPoint(ev);
+    var d = state.drag;
+    if (d.mode === 'move') {
+      state.box = clampBox({ x: d.box.x + (pt.x - d.start.x), y: d.box.y + (pt.y - d.start.y), w: d.box.w, h: d.box.h });
+    } else {
+      state.box = clampBox({ x: d.box.x, y: d.box.y, w: d.box.w + (pt.x - d.start.x), h: d.box.h + (pt.y - d.start.y) });
+    }
+    render();
+  });
+  function endDrag() { state.drag = null; }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* ---------- PNG 다운로드 ---------- */
+  downloadBtn.addEventListener('click', function () {
+    if (!state.hasFrame) { mainSub.textContent = '먼저 예시 값으로 해보기나 이미지 업로드로 프레임을 준비해 주세요.'; return; }
+    render();
+    var doDownload = function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'safe-zone-preview.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    };
+    if (stage.toBlob) stage.toBlob(doDownload, 'image/png');
+    else {
+      var data = stage.toDataURL('image/png');
+      var bin = atob(data.split(',')[1]); var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      doDownload(new Blob([arr], { type: 'image/png' }));
+    }
+  });
+
+  /* ---------- 예시 값 ---------- */
+  function loadExample() {
+    state.active = { youtube: true, reels: true, tiktok: true };
+    var chips = platformToggles.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', state.active[chips[i].getAttribute('data-platform')] ? 'true' : 'false');
+    state.box = { x: BOX_PRESETS.subtitle.x, y: BOX_PRESETS.subtitle.y, w: BOX_PRESETS.subtitle.w, h: BOX_PRESETS.subtitle.h };
+    drawSampleFrame();
+    render();
+  }
+  $('exampleBtn').addEventListener('click', loadExample);
+
+  /* 샘플로 시작(빈 캔버스 안내 대신) — 사용자가 바로 예시 버튼을 누르도록 초기에는 빈 상태 */
+  render();
+})();
+
+</script>
+</body>
+</html>

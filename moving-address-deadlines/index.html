@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이사 후 신고 기한 체크리스트 — 전입 14일·임대차신고 30일</title>
+<meta name="description" content="이사한 날을 넣으면 전입신고 14일, 임대차 신고 30일, 자동차 변경등록 30일 등 마감일을 계산해 체크리스트로 보여 드립니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="이사 후 신고 기한 체크리스트 — 전입 14일·임대차신고 30일">
+<meta property="og:description" content="이사한 날을 넣으면 전입신고 14일, 임대차 신고 30일, 자동차 변경등록 30일 등 마감일을 계산해 체크리스트로 보여 드립니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<!-- Google tag (gtag.js) — GA4 G-HRHTVW77CN (방문 통계 전용, 입력값·파일은 전송하지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "이사 후 신고 마감 체크리스트 — 전입 14일·임대차 30일·자동차 30일",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "이사한 날을 넣으면 전입신고 14일, 임대차 신고 30일, 자동차 변경등록 30일 등 마감일을 계산해 체크리스트로 보여 드립니다.",
+ "featureList": [
+  "이사일·계약일 입력과 D-day 자동 계산",
+  "거주 유형(전세·월세·자가)과 상황별 맞춤 체크리스트",
+  "전입신고 14일·임대차 신고 30일·자동차 변경등록 30일·이전등록 15일 등 실제 법정 기한 반영",
+  "전입신고로 자동 처리되는 항목(건강보험·예비군·민방위·동물등록·개인 차량) 구분 표시",
+  "완료 체크 localStorage 저장과 진행률 바",
+  "인쇄와 목록 복사"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "전입신고는 이사한 날부터 며칠 안에 해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "신거주지에 전입한 날부터 14일 이내입니다(주민등록법 제16조 제1항). 정당한 사유 없이 늦으면 5만원 이하의 과태료가 부과됩니다(제40조). 이 계산기는 이사일 다음 날을 1일로 세어 '이사일 + 14일'을 마감일로 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "확정일자는 언제까지 받아야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "법정 기한은 없습니다. 다만 대항력은 전입신고 다음 날 0시부터 생기고, 우선변제권은 대항력과 임대차계약서 확정일자를 함께 갖춰야 하므로 이사 당일이나 계약 직후 바로 받는 것이 안전합니다. 주민센터·등기소·인터넷등기소에서 계약서 원본으로 받을 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "주택 임대차 신고는 누가 하나요? 계약일과 이사일이 다르면요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "임대인과 임차인 모두에게 신고 의무가 있고, 한쪽이 계약서를 제출하면 공동 신고로 봅니다. 임차인은 전입신고를 하면 신고한 것으로 간주됩니다(법 제6조의5). 다만 신고 기한은 계약 체결일부터 30일이라, 계약일 30일이 지나서 이사한다면 전입신고를 기다리지 말고 먼저 신고해야 과태료를 피합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "자동차 주소도 따로 바꿔야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "개인 명의 차량은 주민등록지가 차량의 사용본거지이면 전입신고로 변경등록을 한 것으로 봅니다(자동차등록령 제22조 제2항 제5호). 다만 법인·사업용 차량이거나 주민등록지가 아닌 곳에 차를 두는 경우에는 사유가 생긴 날부터 30일 안에 별도 변경등록을 해야 합니다. 이사하며 중고차를 샀다면 매수일부터 15일 안에 이전등록을 해야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "예비군·민방위·건강보험도 따로 신고해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 전입신고를 하면 병역법·민방위기본법·국민건강보험법에 따른 거주지 이동 신고를 한 것으로 봅니다(주민등록법 제17조). 직장가입자는 회사에 주소 변경을 알려야 하고, 민방위대 편성은 전입신고 시 즉시 처리됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "반려동물 등록 주소는 어떻게 바꾸나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "동물보호법상 소유자 주소가 바뀌면 30일 이내 변경신고 대상이지만, 전입신고를 하면 변경신고를 한 것으로 보아 동물등록 주소가 자동으로 정정됩니다(동물보호법 시행령 제11조 제4항). 국가동물보호정보시스템에서 주소가 바뀌었는지 확인해 보세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 계산 결과대로 신고하면 과태료가 확실히 없나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 이 도구는 법령에 적힌 기한을 날짜로 계산해 보여 주는 참고 도구입니다. 휴일·접수처 사정·개별 사안에 따라 판단이 달라질 수 있으니, 실제 신고는 주민센터·정부24·관할 관청 안내를 따르세요."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 16px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;line-height:1.55}
+input[type=number]{appearance:textfield}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(25px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--brand);overflow-wrap:anywhere}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* 파일 드롭 */
+.file-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:104px;border:2px dashed #b9c7f7;border-radius:14px;padding:14px;background:var(--brand-soft);cursor:pointer;color:var(--ink);line-height:1.45}
+.file-drop:hover{border-color:var(--brand)}
+.drop-title{font-weight:800;font-size:15.5px}
+
+/* 배지 */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 구분선·표·안내 */
+.divider{height:1px;background:var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+/* 진행률 바 */
+.progress-wrap{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.progress-bar{flex:1 1 auto;height:12px;background:#e7ecf7;border-radius:999px;overflow:hidden;min-width:0}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2653e8,#0f9d8a);border-radius:999px;transition:width .2s ease}
+.progress-text{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--brand)}
+
+/* 체크리스트 */
+.clist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cl-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;min-width:0}
+.cl-item.done{background:#f3fbf7;border-color:#b6e3cc}
+.cl-item.overdue{border-color:#f3b8b2;background:#fff8f7}
+.cl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cl-check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:15px;cursor:pointer;flex:1 1 200px;min-width:0}
+.cl-check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+.cl-dday{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.cl-dday.hot{background:var(--warn-soft);color:var(--warn)}
+.cl-dday.over{background:var(--danger-soft);color:var(--danger)}
+.cl-dday.none{background:#eef1f7;color:var(--muted)}
+.cl-meta{font-size:13px;color:var(--muted);line-height:1.5}
+.cl-meta strong{color:var(--ink)}
+
+@media print{
+  .topbar,.crumbs,.guide,.no-print,.footer{display:none !important}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .card{box-shadow:none;border:0;padding:0}
+  .workspace{display:block}
+  .card + .card{margin-top:10px}
+  .cl-item{break-inside:avoid}
+}
+
+.cl-reason{font-size:12.5px;color:var(--muted)}
+.cl-actions{margin:2px 0 0;font-size:13px;color:#33405a}
+.cl-actions b{color:var(--ink)}
+.cl-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.summary-line{font-size:14px;color:var(--muted);margin:4px 0 0}
+.sticky-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:520px){.sit-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">파일·입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>이사 신고 마감 체크리스트</span>
+  </nav>
+  <h1>이사 후 14일 안에 해야 하는 것 — 전입신고부터 자동차 주소까지</h1>
+  <p class="lead">이사한 날을 넣으면 전입신고 14일, 임대차 신고 30일, 자동차 변경등록 30일 등 마감일을 계산해 체크리스트로 보여 드립니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>이사일</b>(잔금·전입일)을 넣고 주거 유형(전세·월세·자가)과 해당 상황을 체크합니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">자동 계산된 <b>D-day 마감일</b>을 보고 급한 순서대로 처리합니다. 전입신고·자동차·동물 등은 '전입신고로 자동' 표시가 붙습니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text">처리한 항목을 <b>체크</b>하면 진행률이 오르고 이 브라우저에 저장됩니다. <b>인쇄·복사</b>로 가족과 나눠도 됩니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">1) 이사일과 집 유형</h2>
+    <div class="grid-2 stack-mobile">
+      <div class="field">
+        <label for="moveDate">이사일 (잔금일 · 전입일)</label>
+        <input id="moveDate" type="date">
+        <span class="hint">이 날부터 기한을 셉니다(첫날 불산입, 민법 제157조 해석).</span>
+      </div>
+      <div class="field">
+        <label for="contractDate">임대차 계약일 <small class="hint">(선택)</small></label>
+        <input id="contractDate" type="date">
+        <span class="hint">비우면 이사일을 계약일로 봅니다. 임대차 신고 30일은 계약일부터 셉니다.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">거주 유형</span>
+      <div class="chips" id="resChips">
+        <button type="button" class="chip" data-res="jeonse" aria-pressed="false">전세</button>
+        <button type="button" class="chip" data-res="wolse" aria-pressed="false">월세</button>
+        <button type="button" class="chip" data-res="own" aria-pressed="false">자가</button>
+      </div>
+    </div>
+
+    <fieldset class="fieldset" id="leaseFields" hidden>
+      <legend>임대차 금액 <small class="hint">(임대차 신고 대상 판정)</small></legend>
+      <div class="grid-2 stack-mobile">
+        <div class="field" style="margin-bottom:6px">
+          <label for="depositInput">보증금 (만원)</label>
+          <div class="field-inline">
+            <input id="depositInput" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 20000">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:6px">
+          <label for="monthlyInput">월세 (만원)</label>
+          <div class="field-inline">
+            <input id="monthlyInput" type="number" inputmode="numeric" min="0" step="5" placeholder="예: 0">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="leaseTargetHint" style="margin:0">보증금 6,000만원 초과 또는 월세 30만원 초과이면 주택 임대차 신고 대상입니다.</p>
+    </fieldset>
+
+    <div class="divider"></div>
+    <h2 class="card-title">2) 해당하는 상황 <small>체크하면 맞춤 항목이 추가됩니다</small></h2>
+    <div class="sit-grid" id="situation">
+      <label class="check"><input id="hasCar" type="checkbox"> 자동차가 있어요 (개인 명의)</label>
+      <label class="check"><input id="hasCorpCar" type="checkbox"> 법인·사업용 차량이에요</label>
+      <label class="check"><input id="boughtCar" type="checkbox"> 이사하며 중고차를 샀어요 (매매)</label>
+      <label class="check"><input id="schoolChild" type="checkbox"> 자녀가 학교에 다녀요 (초·중·고)</label>
+      <label class="check"><input id="hasDog" type="checkbox"> 반려견을 동물등록했어요</label>
+      <label class="check"><input id="hasBusiness" type="checkbox"> 사업장 주소도 함께 옮겨요</label>
+      <label class="check"><input id="isReserve" type="checkbox"> 예비군·민방위 대상이에요</label>
+    </div>
+    <p class="hint" style="margin:8px 0 0">모든 계산은 이 브라우저에서만 하며, 입력값은 서버로 전송되지 않습니다. 완료 체크만 localStorage에 저장됩니다.</p>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">마감 체크리스트 <small id="todayLabel">오늘 —</small></h2>
+    <div class="progress-wrap" aria-label="완료 진행률">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-text" id="progressText">완료 0 / 0 (0%)</span>
+    </div>
+    <p class="summary-line" id="summaryText">이사일을 입력하면 기한을 계산합니다.</p>
+    <div class="notice notice-warn" id="urgentNotice" hidden></div>
+    <div class="notice" id="leaseNotice" hidden></div>
+
+    <ul class="clist" id="checklist" aria-live="polite"></ul>
+
+    <div class="sticky-actions no-print">
+      <button type="button" id="printBtn" class="btn btn-ghost btn-small">🖨️ 인쇄</button>
+      <button type="button" id="copyBtn" class="btn btn-ghost btn-small">📋 목록 복사</button>
+      <button type="button" id="resetCheckBtn" class="btn btn-ghost btn-small">완료 표시 초기화</button>
+    </div>
+    <p class="hint" id="copyStatus" aria-live="polite" style="margin-top:6px"></p>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>이사 직후 기한이 서로 다른 이유 — 한눈에 보는 법정 기한</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>할 일</th><th>기한</th><th>근거</th><th>안 하면</th></tr></thead>
+        <tbody>
+          <tr><td>전입신고</td><td class="num">전입일 + 14일</td><td>주민등록법 제16조 제1항</td><td>5만원 이하 과태료</td></tr>
+          <tr><td>확정일자</td><td class="num">법정 기한 없음(빠를수록 좋음)</td><td>주택임대차보호법 제3조의6</td><td>우선변제 순위가 밀릴 수 있음</td></tr>
+          <tr><td>주택 임대차 신고</td><td class="num">계약일 + 30일</td><td>부동산 거래신고 등에 관한 법률 제6조의2</td><td>최대 30만원 과태료</td></tr>
+          <tr><td>자동차 변경등록</td><td class="num">사유 발생일 + 30일</td><td>자동차관리법 제11조·자동차등록령 제22조</td><td>2만~30만원 과태료</td></tr>
+          <tr><td>자동차 이전등록(매매)</td><td class="num">매수일 + 15일</td><td>자동차관리법 제12조·자동차등록령 제26조</td><td>형사처벌·과태료</td></tr>
+          <tr><td>반려동물 등록 변경</td><td class="num">변경사유 + 30일</td><td>동물보호법 제15조 제2항</td><td>50만원 이하 과태료</td></tr>
+          <tr><td>사업자등록 정정</td><td class="num">지체 없이</td><td>부가가치세법 시행령 제14조</td><td>가산세·과태료 위험</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>전입신고 하나로 함께 처리되는 것 (주민등록법 제17조)</h3>
+    <ul>
+      <li><strong>건강보험</strong> 가입자의 거주지 변경 신고 — 직장가입자는 회사에도 주소 변경을 알립니다.</li>
+      <li><strong>예비군·민방위</strong> 거주지 이동 신고 — 민방위대 편성은 전입신고 시 즉시(민방위기본법 시행령 제26조).</li>
+      <li><strong>동물등록 주소</strong> — 전입신고를 한 것으로 보아 등록 주소가 자동 정정됩니다(동물보호법 시행령 제11조 제4항).</li>
+      <li><strong>개인 명의 자동차</strong> — 주민등록지가 사용본거지이면 변경등록을 한 것으로 봅니다(자동차등록령 제22조 제2항 제5호). 법인·사업용 차량이나 주민등록지가 아닌 곳에 두는 차는 30일 내 별도 변경등록.</li>
+    </ul>
+    <h3>대항력과 우선변제권의 순서</h3>
+    <p>임차인은 <strong>주택의 인도 + 전입신고</strong>를 마치면 <strong>그 다음 날 0시</strong>부터 대항력이 생기고(주택임대차보호법 제3조), 여기에 <strong>임대차계약서의 확정일자</strong>를 갖추면 경매·공매에서 후순위 권리자보다 우선해 보증금을 받을 <strong>우선변제권</strong>이 생깁니다(제3조의2). 확정일자는 계약을 체결한 날 바로 받을 수 있으니, 이사 전에 받아 두는 것이 가장 안전합니다.</p>
+    <h3>주택 임대차 신고 — 임차인은 전입신고로 갈음</h3>
+    <p>보증금 6,000만원 초과 또는 월세 30만원 초과인 주택 임대차 계약(신규·갱신)은 계약 당사자가 계약 체결일부터 30일 이내에 신고해야 합니다. 임차인이 전입신고를 하면 임대차 신고를 한 것으로 보지만(법 제6조의5), 임대인은 별도 신고 의무가 있습니다. 또 계약일부터 30일이 지나서 이사한다면 전입신고를 기다리지 말고 계약일 30일 안에 따로 신고하세요.</p>
+    <p class="hint">기준일 2026-12-23, 국가법령정보센터 현행 조문과 법제처 찾기쉬운 생활법령정보를 대조해 정리했습니다. 지자체·학교·교육지원청 운영 기준은 다를 수 있으니 접수처 안내가 우선입니다.</p>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 전입신고는 이사한 날부터 며칠 안에 해야 하나요?</summary><p>신거주지에 전입한 날부터 14일 이내입니다(주민등록법 제16조 제1항). 정당한 사유 없이 늦으면 5만원 이하의 과태료가 부과됩니다(제40조). 이 계산기는 이사일 다음 날을 1일로 세어 &#x27;이사일 + 14일&#x27;을 마감일로 표시합니다.</p></details>
+    <details class="faq-item"><summary>Q. 확정일자는 언제까지 받아야 하나요?</summary><p>법정 기한은 없습니다. 다만 대항력은 전입신고 다음 날 0시부터 생기고, 우선변제권은 대항력과 임대차계약서 확정일자를 함께 갖춰야 하므로 이사 당일이나 계약 직후 바로 받는 것이 안전합니다. 주민센터·등기소·인터넷등기소에서 계약서 원본으로 받을 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 주택 임대차 신고는 누가 하나요? 계약일과 이사일이 다르면요?</summary><p>임대인과 임차인 모두에게 신고 의무가 있고, 한쪽이 계약서를 제출하면 공동 신고로 봅니다. 임차인은 전입신고를 하면 신고한 것으로 간주됩니다(법 제6조의5). 다만 신고 기한은 계약 체결일부터 30일이라, 계약일 30일이 지나서 이사한다면 전입신고를 기다리지 말고 먼저 신고해야 과태료를 피합니다.</p></details>
+    <details class="faq-item"><summary>Q. 자동차 주소도 따로 바꿔야 하나요?</summary><p>개인 명의 차량은 주민등록지가 차량의 사용본거지이면 전입신고로 변경등록을 한 것으로 봅니다(자동차등록령 제22조 제2항 제5호). 다만 법인·사업용 차량이거나 주민등록지가 아닌 곳에 차를 두는 경우에는 사유가 생긴 날부터 30일 안에 별도 변경등록을 해야 합니다. 이사하며 중고차를 샀다면 매수일부터 15일 안에 이전등록을 해야 합니다.</p></details>
+    <details class="faq-item"><summary>Q. 예비군·민방위·건강보험도 따로 신고해야 하나요?</summary><p>아니요. 전입신고를 하면 병역법·민방위기본법·국민건강보험법에 따른 거주지 이동 신고를 한 것으로 봅니다(주민등록법 제17조). 직장가입자는 회사에 주소 변경을 알려야 하고, 민방위대 편성은 전입신고 시 즉시 처리됩니다.</p></details>
+    <details class="faq-item"><summary>Q. 반려동물 등록 주소는 어떻게 바꾸나요?</summary><p>동물보호법상 소유자 주소가 바뀌면 30일 이내 변경신고 대상이지만, 전입신고를 하면 변경신고를 한 것으로 보아 동물등록 주소가 자동으로 정정됩니다(동물보호법 시행령 제11조 제4항). 국가동물보호정보시스템에서 주소가 바뀌었는지 확인해 보세요.</p></details>
+    <details class="faq-item"><summary>Q. 이 계산 결과대로 신고하면 과태료가 확실히 없나요?</summary><p>아니요. 이 도구는 법령에 적힌 기한을 날짜로 계산해 보여 주는 참고 도구입니다. 휴일·접수처 사정·개별 사안에 따라 판단이 달라질 수 있으니, 실제 신고는 주민센터·정부24·관할 관청 안내를 따르세요.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 국가법령정보센터 — 주민등록법 제16조·제17조·제40조, 주택임대차보호법 제3조·제3조의2·제3조의6, 부동산 거래신고 등에 관한 법률 제6조의2·제6조의5, 자동차관리법 제11조·제12조·제84조, 자동차등록령 제22조·제26조, 동물보호법 제15조·시행령 제11조, 부가가치세법 시행령 제14조, 우편법 시행규칙 제110조, 초·중등교육법 시행령 제21조·제73조·제89조, 민방위기본법 시행령 제26조 · 법제처 찾기쉬운 생활법령정보</p>
+    <p class="disclaimer"><strong>면책</strong> 법령에 적힌 기한을 날짜로 계산해 보여 주는 참고 도구입니다. 휴일·접수처 운영·개별 사안에 따라 처리가 달라질 수 있으므로, 실제 신고는 주민센터·정부24·관할 관청 안내를 따르세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값과 선택한 파일은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 방문 통계만 Google Analytics(GA4)로 집계하며 입력값·파일은 GA로도 보내지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function isValidISO(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return false;
+  var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+
+function isoToUtc(s) {
+  if (!isValidISO(s)) return NaN;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+}
+
+function utcToIso(ms) {
+  var dt = new Date(ms);
+  return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+}
+
+function addDays(iso, n) {
+  var ms = isoToUtc(iso);
+  if (isNaN(ms)) return '';
+  return utcToIso(ms + Math.round(Number(n) || 0) * 86400000);
+}
+
+function diffDays(fromIso, toIso) {
+  var a = isoToUtc(fromIso), b = isoToUtc(toIso);
+  if (isNaN(a) || isNaN(b)) return null;
+  return Math.round((b - a) / 86400000);
+}
+
+function ddayInfo(dueIso, todayIso) {
+  var d = diffDays(todayIso, dueIso);
+  if (d === null) return { days: null, label: '—', cls: 'none' };
+  if (d > 0) return { days: d, label: 'D-' + d, cls: 'future' };
+  if (d === 0) return { days: 0, label: 'D-day', cls: 'today' };
+  return { days: d, label: 'D+' + (-d) + ' 지남', cls: 'past' };
+}
+
+function isLeaseReportTarget(depositManwon, monthlyManwon) {
+  var dep = Number(depositManwon) || 0, mon = Number(monthlyManwon) || 0;
+  return dep > 6000 || mon > 30;
+}
+
+function progressPercent(done, total) {
+  if (!(total > 0)) return 0;
+  return Math.max(0, Math.min(100, Math.round(done / total * 100)));
+}
+
+/* input: {moveDate, contractDate, residence, depositManwon, monthlyManwon,
+   hasCar, hasCorpCar, boughtCar, schoolChild, hasDog, hasBusiness, isReserve, today} */
+function computeChecklist(input) {
+  var move = input.moveDate;
+  if (!isValidISO(move)) return { items: [], leaseTarget: false, userCount: 0 };
+  var contract = isValidISO(input.contractDate) ? input.contractDate : move;
+  var res = input.residence || 'own';
+  var isRent = (res === 'jeonse' || res === 'wolse');
+  var leaseTarget = isRent && isLeaseReportTarget(input.depositManwon, input.monthlyManwon);
+  var items = [];
+
+  /* 1. 전입신고 (필수) */
+  items.push({
+    id: 'moveReport', title: '전입신고', auto: false, dueKind: 'date',
+    due: addDays(move, 14), offsetDays: 14,
+    basis: '주민등록법 제16조 제1항 — 전입한 날부터 14일 이내',
+    penalty: '정당한 사유 없이 늦으면 5만원 이하 과태료(제40조)',
+    action: '정부24 또는 신거주지 주민센터(신분증·임대차계약서 지참). 세대주·세대원·위임받은 배우자·직계혈족이 신고할 수 있습니다.',
+    detail: '전입신고를 하면 건강보험·예비군·민방위·동물등록 주소 변경이 함께 처리됩니다(주민등록법 제17조).'
+  });
+
+  /* 2. 확정일자 (임대차만) */
+  if (isRent) {
+    items.push({
+      id: 'confirmDate', title: '확정일자 받기', auto: false, dueKind: 'none',
+      due: move, offsetDays: 0,
+      basis: '주택임대차보호법 제3조의6 — 법정 기한 없음(계약 직후·이사 당일 권장)',
+      penalty: '기한은 없지만 늦을수록 경매·배당에서 우선변제 순위가 밀릴 수 있음',
+      action: '주민센터·등기소·인터넷등기소에 임대차계약서 원본 제출(수수료 있음). 임대차 신고 시 계약서를 내면 자동 부여되는 경우가 있습니다.',
+      detail: '대항력은 인도+전입신고 다음 날 0시부터(제3조), 우선변제권은 대항력+확정일자(제3조의2).'
+    });
+  }
+
+  /* 3. 주택 임대차 신고 (대상인 경우) */
+  if (leaseTarget) {
+    items.push({
+      id: 'leaseReport', title: '주택 임대차 신고 (임대인·임차인 공동)', auto: false, dueKind: 'date',
+      due: addDays(contract, 30), offsetDays: 30,
+      basis: '부동산 거래신고 등에 관한 법률 제6조의2 — 계약 체결일부터 30일 이내(보증금 6,000만원 초과 또는 월세 30만원 초과)',
+      penalty: '미신고·거짓신고 시 최대 30만원 과태료(2025.6.1 시행 기준)',
+      action: '주민센터 방문 또는 부동산거래관리시스템 온라인 신고. 임차인은 전입신고를 하면 신고한 것으로 봅니다(제6조의5).',
+      detail: '신고 기한은 계약일부터 30일입니다. 계약일 30일이 지나서 이사한다면 전입신고를 기다리지 말고 먼저 신고하세요. 임대인은 별도 신고 의무가 있습니다.'
+    });
+  }
+
+  /* 4. 자동차 변경등록 */
+  if (input.hasCar) {
+    if (input.hasCorpCar) {
+      items.push({
+        id: 'carChange', title: '자동차 변경등록 (법인·사업용)', auto: false, dueKind: 'date',
+        due: addDays(move, 30), offsetDays: 30,
+        basis: '자동차관리법 제11조·자동차등록령 제22조 — 사유 발생일부터 30일 이내',
+        penalty: '미이행 시 지연 기간에 따라 2만~30만원 과태료(자동차관리법 제84조·시행령 별표 2)',
+        action: '차량등록사업소 또는 정부24에서 변경등록 신청(자동차등록증 지참).',
+        detail: '법인·사업용 차량이나 사용본거지가 주민등록지가 아닌 경우에는 전입신고로 갈음되지 않습니다.'
+      });
+    } else {
+      items.push({
+        id: 'carChange', title: '자동차 변경등록 — 전입신고로 자동', auto: true, dueKind: 'date',
+        due: addDays(move, 30), offsetDays: 30,
+        basis: '자동차등록령 제22조 제2항 제5호 — 주민등록지가 사용본거지인 개인 차량은 전입신고로 변경등록 간주(기한 30일)',
+        penalty: '전입신고를 했다면 별도 신청 불필요 · 주민등록지가 아닌 곳에 차를 두면 30일 내 별도 변경등록(2만~30만원 과태료)',
+        action: '전입신고 후 자동차등록원부(정부24)에서 사용본거지가 새 주소로 바뀌었는지 확인하세요.',
+        detail: '개인 명의 차량은 주민등록지가 사용본거지이면 전입신고로 변경등록을 한 것으로 봅니다.'
+      });
+    }
+  }
+
+  /* 5. 자동차 이전등록 (매매) */
+  if (input.boughtCar) {
+    items.push({
+      id: 'carTransfer', title: '자동차 이전등록 (매매)', auto: false, dueKind: 'date',
+      due: addDays(move, 15), offsetDays: 15,
+      basis: '자동차관리법 제12조·자동차등록령 제26조 제1항 제1호 — 매수한 날부터 15일 이내',
+      penalty: '정당한 사유 없이 늦으면 2년 이하 징역 또는 2천만원 이하 벌금(제80조), 과태료 10만~50만원',
+      action: '차량등록사업소에서 이전등록 신청(이전등록신청서·양도증명서·양도인 인감증명서 등) 또는 자동차매매업자 대행.',
+      detail: '증여는 증여받은 날부터 20일, 상속은 상속개시일이 속한 달의 말일부터 6개월 이내입니다.'
+    });
+  }
+
+  /* 6. 학교 전학 */
+  if (input.schoolChild) {
+    items.push({
+      id: 'school', title: '자녀 전학 (전입신고 후 바로)', auto: false, dueKind: 'none',
+      due: move, offsetDays: 0,
+      basis: '초·중등교육법 시행령 제21조(초)·제73조(중)·제89조(고) — 법정 기한 없음, 전입신고가 출발점',
+      penalty: '별도 과태료는 없지만 전입신고가 되어야 학교 지정·배정이 진행됨',
+      action: '초: 전입신고 시 읍·면·동에 학교 지정 요청 → 새 학교에 통보 / 중: 교육지원청 배정 신청(접수일부터 7일 내 배정) / 고: 학교장 허가·교육감 배정.',
+      detail: '전학할 학교장이 주민등록 전산정보로 주소 변경을 확인합니다(제21조 제3항). 세부 서류·일정은 지역 교육지원청 안내를 따르세요.'
+    });
+  }
+
+  /* 7. 우편물 전송 */
+  items.push({
+    id: 'mail', title: '우편물 전송 신청', auto: false, dueKind: 'none',
+    due: move, offsetDays: 0,
+    basis: '우편법 시행규칙 제110조 — 전입신고 시 함께 신청(또는 인터넷우체국·우체국)',
+    penalty: '기한은 없지만 놓친 우편물은 발송인에게 반송됨',
+    action: '전입신고 시 주민센터·정부24에서 신청. 빠뜨렸다면 인터넷우체국에서 전입신고 후 신청(본인인증).',
+    detail: '동일 권역 3개월 무료, 타 권역 3개월 7,000원(개인). 전입신고 시 신청한 유료 건은 신고일 포함 7일 이내(토·공휴일 제외) 결제해야 시작됩니다.'
+  });
+
+  /* 8. 예비군·민방위 — 전입신고로 갈음 */
+  if (input.isReserve) {
+    items.push({
+      id: 'reserve', title: '예비군·민방위 거주지 이전 — 전입신고로 자동', auto: true, dueKind: 'date',
+      due: addDays(move, 14), offsetDays: 14,
+      basis: '주민등록법 제17조 — 전입신고로 병역법·민방위기본법 거주지 이동 신고 간주',
+      penalty: '별도 신고 불필요 · 민방위대 편성은 전입신고 시 즉시(민방위기본법 시행령 제26조)',
+      action: '전입신고만 하세요. 예비군 중대·민방위 담당에서 편성 변경을 확인할 수 있습니다.',
+      detail: '전입신고로 예비군·민방위 소속이 새 지역으로 옮겨집니다.'
+    });
+  }
+
+  /* 9. 건강보험 — 전입신고로 갈음 */
+  items.push({
+    id: 'health', title: '건강보험 주소 변경 — 전입신고로 자동', auto: true, dueKind: 'date',
+    due: addDays(move, 14), offsetDays: 14,
+    basis: '주민등록법 제17조 — 전입신고로 국민건강보험법 거주지 변경 신고 간주',
+    penalty: '별도 신고 불필요 · 직장가입자는 회사에 주소 변경을 알려야 함',
+    action: '전입신고 후 국민건강보험공단 앱·홈페이지에서 주소가 바뀌었는지 확인하세요.',
+    detail: '지역가입자는 전입신고로 주소 변경이 처리됩니다. 직장가입자는 회사 인사 담당에게 주소 변경을 알리세요.'
+  });
+
+  /* 10. 반려동물 등록 변경 */
+  if (input.hasDog) {
+    items.push({
+      id: 'dog', title: '반려동물 등록 주소 변경 — 전입신고로 자동', auto: true, dueKind: 'date',
+      due: addDays(move, 30), offsetDays: 30,
+      basis: '동물보호법 제15조 제2항(변경사유 발생일부터 30일 이내)·시행령 제11조 제4항(전입신고 시 변경신고 간주)',
+      penalty: '미신고 시 50만원 이하 과태료(동물보호법 제95조) · 전입신고를 하면 자동 처리',
+      action: '전입신고 후 국가동물보호정보시스템에서 등록된 주소가 정정됐는지 확인하세요.',
+      detail: '소유자·전화번호·무선식별장치 변경은 30일 내 별도 변경신고가 필요합니다.'
+    });
+  }
+
+  /* 11. 사업자등록 정정 */
+  if (input.hasBusiness) {
+    items.push({
+      id: 'business', title: '사업자등록 정정 (사업장 이전)', auto: false, dueKind: 'none',
+      due: move, offsetDays: 0,
+      basis: '부가가치세법 시행령 제14조 제1항 제4호 — 사업장을 이전하면 지체 없이',
+      penalty: '정정신고를 미루면 가산세·과태료 위험',
+      action: '홈택스 또는 세무서에서 사업자등록 정정신고(사업자등록증·임대차계약서).',
+      detail: '사업장 주소가 주거지와 같고 사업자등록 신청·정정 시 주소 변경에 동의했다면, 전입신고로 사업자등록 정정신고를 한 것으로 봅니다(제14조 제5항).'
+    });
+  }
+
+  /* sort: dated items first (by due), then none items (original order) */
+  function sortKey(it) {
+    if (it.dueKind === 'none') return '9999-12-31';
+    return it.due;
+  }
+  items.sort(function (a, b) {
+    var ka = sortKey(a), kb = sortKey(b);
+    if (ka < kb) return -1;
+    if (ka > kb) return 1;
+    return 0;
+  });
+
+  var userCount = items.filter(function (it) { return !it.auto; }).length;
+  return { items: items, leaseTarget: leaseTarget, isRent: isRent, userCount: userCount };
+}
+
+function checklistText(items, todayIso) {
+  var lines = [];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    var head = (it.dueKind === 'none') ? '법정 기한 없음' : (it.due + ' (' + ddayInfo(it.due, todayIso).label + ')');
+    lines.push('□ ' + it.title + ' — ' + head + ' · ' + it.basis);
+  }
+  return lines.join('\n');
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { isValidISO: isValidISO, isoToUtc: isoToUtc, addDays: addDays, diffDays: diffDays,
+    ddayInfo: ddayInfo, isLeaseReportTarget: isLeaseReportTarget, progressPercent: progressPercent,
+    computeChecklist: computeChecklist, checklistText: checklistText };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var moveDate = $('moveDate'), contractDate = $('contractDate');
+  var resChips = $('resChips').querySelectorAll('.chip');
+  var leaseFields = $('leaseFields'), depositInput = $('depositInput'), monthlyInput = $('monthlyInput'), leaseTargetHint = $('leaseTargetHint');
+  var hasCar = $('hasCar'), hasCorpCar = $('hasCorpCar'), boughtCar = $('boughtCar'), schoolChild = $('schoolChild'),
+      hasDog = $('hasDog'), hasBusiness = $('hasBusiness'), isReserve = $('isReserve');
+  var checklistEl = $('checklist'), progressFill = $('progressFill'), progressText = $('progressText');
+  var summaryText = $('summaryText'), urgentNotice = $('urgentNotice'), leaseNotice = $('leaseNotice');
+  var todayLabel = $('todayLabel'), copyStatus = $('copyStatus');
+
+  var residence = '';
+  var todayIso = localTodayIso();
+  var lastResult = null;
+
+  function localTodayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function todayKey() { return 'kr-moving-check-v1:' + moveDate.value; }
+  function loadDone() {
+    try {
+      var raw = window.localStorage.getItem(todayKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveDone(ids) {
+    try { window.localStorage.setItem(todayKey(), JSON.stringify(ids)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
+  }
+
+  function setResidence(res) {
+    residence = res;
+    for (var i = 0; i < resChips.length; i++) {
+      resChips[i].setAttribute('aria-pressed', resChips[i].getAttribute('data-res') === res ? 'true' : 'false');
+    }
+    leaseFields.hidden = !(res === 'jeonse' || res === 'wolse');
+    render();
+  }
+
+  function currentInput() {
+    return {
+      moveDate: moveDate.value, contractDate: contractDate.value, residence: residence,
+      depositManwon: depositInput.value, monthlyManwon: monthlyInput.value,
+      hasCar: hasCar.checked, hasCorpCar: hasCorpCar.checked, boughtCar: boughtCar.checked,
+      schoolChild: schoolChild.checked, hasDog: hasDog.checked, hasBusiness: hasBusiness.checked,
+      isReserve: isReserve.checked, today: todayIso
+    };
+  }
+
+  function render() {
+    todayIso = localTodayIso();
+    todayLabel.textContent = '오늘 ' + todayIso + ' 기준';
+    if (!isValidISO(moveDate.value)) {
+      lastResult = null;
+      summaryText.textContent = '이사일을 입력하면 기한을 계산합니다.';
+      urgentNotice.hidden = true; leaseNotice.hidden = true;
+      checklistEl.innerHTML = '<li class="cl-item"><span class="cl-meta">이사일을 선택해 주세요.</span></li>';
+      progressFill.style.width = '0%';
+      progressText.textContent = '완료 0 / 0 (0%)';
+      return;
+    }
+    var input = currentInput();
+    var result = computeChecklist(input);
+    lastResult = result;
+    var items = result.items;
+    var doneIds = loadDone();
+    var done = 0, userTotal = result.userCount;
+    var overdue = [];
+    var next = null;
+
+    /* lease hint */
+    if (result.isRent) {
+      var dep = Number(depositInput.value) || 0, mon = Number(monthlyInput.value) || 0;
+      if (isLeaseReportTarget(dep, mon)) {
+        leaseNotice.hidden = false;
+        leaseNotice.className = 'notice notice-info';
+        leaseNotice.innerHTML = '<strong>주택 임대차 신고 대상입니다.</strong> 보증금 ' + dep.toLocaleString('ko-KR') + '만원 · 월세 ' + mon.toLocaleString('ko-KR') + '만원 → 계약일부터 30일 이내 신고(임차인은 전입신고로 갈음).';
+      } else if (dep > 0 || mon > 0) {
+        leaseNotice.hidden = false;
+        leaseNotice.className = 'notice notice-info';
+        leaseNotice.innerHTML = '<strong>주택 임대차 신고 대상이 아닐 수 있습니다.</strong> 보증금 6,000만원 이하이고 월세 30만원 이하면 신고 대상이 아닙니다(지역·계약 유형에 따라 다를 수 있음).';
+      } else {
+        leaseNotice.hidden = true;
+      }
+    } else {
+      leaseNotice.hidden = true;
+    }
+
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var isDone = !it.auto && doneIds.indexOf(it.id) >= 0;
+      if (isDone) done++;
+      var dd = ddayInfo(it.due, todayIso);
+      var pill = '';
+      var cls = 'cl-item';
+      if (it.dueKind === 'none') {
+        pill = '<span class="cl-dday none">' + (it.auto ? '전입신고로 자동' : '법정 기한 없음') + '</span>';
+      } else if (it.auto) {
+        pill = '<span class="cl-dday none">전입신고로 자동</span>';
+      } else {
+        var dc = dd.cls === 'past' ? 'over' : (dd.cls === 'today' || (dd.days !== null && dd.days <= 3) ? 'hot' : '');
+        pill = '<span class="cl-dday ' + dc + '">' + dd.label + ' · ' + it.due + '까지</span>';
+        if (dd.cls === 'past' && !isDone) { overdue.push(it.title + ' (' + dd.label + ')'); cls += ' overdue'; }
+        if (!isDone && dd.cls !== 'past' && (!next || it.due < next.due)) next = { title: it.title, due: it.due, days: dd.days };
+      }
+      if (isDone) cls += ' done';
+      if (!it.auto && !isDone && it.dueKind === 'none') {
+        if (!next) next = { title: it.title, due: it.due, days: null, none: true };
+      }
+      html += '<li class="' + cls + '" data-id="' + it.id + '">'
+        + '<div class="cl-head">'
+        + (it.auto
+            ? '<span class="cl-check" style="cursor:default"><span aria-hidden="true">⚙️</span><span>' + esc(it.title) + '</span></span>'
+            : '<label class="cl-check"><input type="checkbox" class="cl-box" data-id="' + it.id + '"' + (isDone ? ' checked' : '') + '><span>' + esc(it.title) + '</span></label>')
+        + '<span class="cl-badges">' + (it.auto && it.dueKind === 'date' ? '<span class="cl-dday none">' + dd.label + '</span>' : '') + pill + '</span>'
+        + '</div>'
+        + '<div class="cl-meta"><strong>근거</strong> ' + esc(it.basis) + '</div>'
+        + '<div class="cl-meta"><strong>안 하면</strong> ' + esc(it.penalty) + '</div>'
+        + '<div class="cl-actions"><strong>방법</strong> ' + esc(it.action) + '</div>'
+        + (it.detail ? '<div class="cl-reason">' + esc(it.detail) + '</div>' : '')
+        + '</li>';
+    }
+    checklistEl.innerHTML = html;
+
+    var pct = progressPercent(done, userTotal);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = '완료 ' + done + ' / ' + userTotal + ' (' + pct + '%)';
+
+    var parts = ['이사일 ' + moveDate.value + ' 기준 · 할 일 ' + userTotal + '개' + (items.length - userTotal > 0 ? ' + 자동 처리 ' + (items.length - userTotal) + '개' : '')];
+    if (overdue.length) {
+      parts.push('기한 지남 ' + overdue.length + '건: ' + overdue.join(', '));
+      urgentNotice.hidden = false;
+      urgentNotice.innerHTML = '<strong>기한이 지난 항목이 있습니다:</strong> ' + esc(overdue.join(', ')) + '. 지금이라도 신고하고 과태료 부과 기준을 접수처에 확인하세요.';
+    } else {
+      urgentNotice.hidden = true;
+    }
+    if (next) {
+      parts.push('다음 할 일: ' + next.title + (next.none ? ' (기한 없음 — 바로)' : ' (' + (next.days === 0 ? '오늘 D-day' : 'D-' + next.days) + ')'));
+    } else if (userTotal > 0 && done === userTotal) {
+      parts.push('할 일을 모두 체크했습니다.');
+    }
+    summaryText.textContent = parts.join(' · ');
+
+    var boxes = checklistEl.querySelectorAll('.cl-box');
+    for (var k = 0; k < boxes.length; k++) {
+      boxes[k].addEventListener('change', onCheckChange);
+    }
+  }
+
+  function onCheckChange(ev) {
+    var id = ev.target.getAttribute('data-id');
+    var ids = loadDone();
+    var idx = ids.indexOf(id);
+    if (ev.target.checked && idx < 0) ids.push(id);
+    if (!ev.target.checked && idx >= 0) ids.splice(idx, 1);
+    saveDone(ids);
+    render();
+  }
+
+  /* events */
+  moveDate.addEventListener('change', render);
+  moveDate.addEventListener('input', render);
+  contractDate.addEventListener('change', render);
+  [depositInput, monthlyInput].forEach(function (el) { el.addEventListener('input', render); });
+  for (var i = 0; i < resChips.length; i++) {
+    resChips[i].addEventListener('click', function () { setResidence(this.getAttribute('data-res')); });
+  }
+  [hasCar, hasCorpCar, boughtCar, schoolChild, hasDog, hasBusiness, isReserve].forEach(function (el) {
+    el.addEventListener('change', render);
+  });
+
+  $('resetCheckBtn').addEventListener('click', function () {
+    saveDone([]);
+    render();
+    copyStatus.textContent = '완료 표시를 초기화했습니다.';
+  });
+  $('printBtn').addEventListener('click', function () {
+    try { window.print(); } catch (e) {}
+  });
+  $('copyBtn').addEventListener('click', function () {
+    if (!lastResult) { copyStatus.textContent = '이사일을 먼저 입력해 주세요.'; return; }
+    var text = '이사 후 신고 마감 체크리스트 (이사일 ' + moveDate.value + ', 오늘 ' + todayIso + ' 기준)\n\n' + checklistText(lastResult.items, todayIso);
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      copyStatus.textContent = ok ? '체크리스트를 클립보드에 복사했습니다.' : '복사가 차단되었습니다 — 목록을 길게 눌러 직접 선택해 복사해 주세요.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatus.textContent = '체크리스트를 클립보드에 복사했습니다.';
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  $('exampleBtn').addEventListener('click', function () {
+    todayIso = localTodayIso();
+    moveDate.value = addDays(todayIso, -10);
+    contractDate.value = '';
+    depositInput.value = '20000';
+    monthlyInput.value = '0';
+    hasCar.checked = true; hasCorpCar.checked = false; boughtCar.checked = false;
+    schoolChild.checked = false; hasDog.checked = false; hasBusiness.checked = false; isReserve.checked = true;
+    setResidence('jeonse');
+    copyStatus.textContent = '';
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어린이집 환불 계산기 — 중도 퇴원·결석 시 돌려받는 보육료</title>
+<meta name="description" content="어린이집을 중간에 그만두거나 결석했을 때 영유아보육법 시행규칙 기준으로 돌려받을 보육료를 계산합니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/">
+<!-- Google tag (gtag.js) — GA4 방문 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="어린이집 환불 계산기 — 중도 퇴원·결석 시 돌려받는 보육료">
+<meta property="og:description" content="어린이집을 중간에 그만두거나 결석했을 때 영유아보육법 시행규칙 기준으로 돌려받을 보육료를 계산합니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "WebApplication",
+  "SoftwareApplication"
+ ],
+ "name": "어린이집 중도 퇴원 환불 계산기 (2026년 보육사업안내)",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "어린이집을 중간에 그만두거나 결석했을 때 영유아보육법 시행규칙 기준으로 돌려받을 보육료를 계산합니다.",
+ "featureList": [
+  "퇴원월 출석일수·보육 가능일수로 보육료 일할계산",
+  "정부지원 보육료와 부모부담 보육료 반환 구분",
+  "특별활동비·차량운행비·기타필요경비·입학준비금 항목별 추정 반환금",
+  "2026년 공휴일 반영 보육 가능일수 자동 계산",
+  "지자체·원 운영규정 차이와 2026년 출석일수별 지원 기준 안내"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "어린이집을 월중에 그만두면 그 달 보육료는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "퇴소한 달의 보육료는 일할계산합니다. 퇴소월에 1일 이상 출석하면 1일부터 퇴소일까지를 모두 출석으로 보고, ‘월 보육료 × 실제 보육일수 ÷ 보육 가능일수(공휴일 제외)’로 계산합니다. 출석일수가 0일이면 그 달 정부지원 보육료는 지원되지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "보육 가능일수는 어떻게 구하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "해당 월의 월요일~금요일에서 공휴일을 뺀 일수입니다. 이 계산기는 2026년 공휴일(신정·설날·삼일절·어린이날·부처님오신날·지방선거일·현충일·광복절·추석·개천절·한글날·성탄절과 대체공휴일)을 반영해 자동으로 채웁니다. 어린이집 운영일정이 다르면 직접 수정하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "정부지원 보육료와 부모부담 보육료는 환불 방식이 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 정부지원 보육료(국민행복카드 결제분)는 어린이집에 대한 지원금을 일할 정산하고, 0·1세는 차액을 다음 달 또는 다다음 달에 보호자에게 지급합니다(부모급여 현금을 받았다면 제외). 부모부담 보육료는 어린이집이 반환합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "입학준비금은 돌려받을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "입소 후 1개월 이상 지나면 반환하지 않습니다. 1개월 미만 이용 후 퇴소하면 50%를 반환하고, 피복·가방 등 실비로 이미 지출된 부분은 조정될 수 있습니다. 입학 전에 취소했거나 입학 후 이용하지 않았다면 100% 반환입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "특별활동비·차량운행비도 일할 계산해서 돌려주나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "어린이집은 특별활동비·기타필요경비를 반기별로 정산해 실제 쓰지 않은 금액을 반환해야 합니다. 다만 월중 퇴원 시 일할 계산 방식이나 반환 기준은 지자체·어린이집 운영위원회 규정에 따라 다를 수 있어, 이 계산기의 특별활동비·차량운행비 반환액은 일할 계산 추정치입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "결석이 많으면 보육료를 돌려받을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "계속 재원 중인 아동의 정부지원 보육료는 월 출석일수에 따라 11일 이상 100%, 6~10일 50%, 1~5일 25%, 0일 0%로 지원됩니다. 질병·부상, 부모 입원, 경조사 등은 출석인정 특례를 신청하면 출석으로 인정받을 수 있습니다(결석 시작일 포함 3일 이내 어린이집에 알리고 증빙 제출)."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 비교 카드 */
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cmp-card h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmp-card.best{border-color:#7fd0c3;background:#f3fbf9}
+.cmp-card.fail{border-color:#f0b4ae;background:#fdf6f5}
+.cmp-line{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0;flex-wrap:wrap}
+.cmp-line span:first-child{color:var(--muted)}
+.cmp-line span:last-child{font-weight:700;margin-left:auto;text-align:right}
+.cmp-line.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.cmp-line.total span:last-child{font-size:15px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 표(간단) */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checklist li{background:#f7f9fd;border-radius:10px;padding:8px 11px;font-size:14px;display:flex;gap:8px}
+.checklist li::before{content:"☐";font-weight:800;color:var(--brand);flex:0 0 auto}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{padding:8px 11px;border-radius:10px;font-size:14px;background:#f7f9fd}
+.checks li.ok{background:var(--ok-soft);color:#085c3d}
+.checks li.bad{background:var(--danger-soft);color:#8c1d16}
+.checks li.wait{background:var(--warn-soft);color:#6b4504}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>어린이집 중도 퇴원 환불 계산기</span>
+  </nav>
+  <h1>어린이집 중도 퇴원 — 보육료 얼마나 돌려받나</h1>
+  <p class="lead">어린이집을 중간에 그만두거나 결석했을 때 영유아보육법 시행규칙 기준으로 돌려받을 보육료를 계산합니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>기준 월·입소일·퇴원일</b>과 퇴원한 달의 <b>출석일수</b>, <b>보육 가능일수(공휴일 제외)</b>를 확인합니다. 기준 월을 넣으면 가능일수를 자동으로 채워 줍니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">월 <b>보육료</b>(정부지원·부모부담)와 <b>특별활동비·차량운행비·미이용 기타필요경비·입학준비금</b>을 입력합니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>‘환불액 계산하기’</b>를 누르면 항목별 추정 반환금과 정부지원금 정산 구분이 표시됩니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">퇴원 정보 · 납부 항목 입력</h2>
+    <form id="daycareForm" novalidate>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="baseMonth">기준 월 (퇴원한 달)</label>
+          <input id="baseMonth" type="month" value="2026-12">
+          <span class="hint">2026년 공휴일은 자동 반영, 필요하면 아래 가능일수를 직접 고치세요</span>
+        </div>
+        <div class="field">
+          <label for="ageGroup">아이 연령</label>
+          <select id="ageGroup">
+            <option value="01" selected>0~1세 (23개월 이하)</option>
+            <option value="2plus">2세 이상</option>
+            <option value="unknown">모름</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="entryDate">입소일</label>
+          <input id="entryDate" type="date" value="2024-03-02">
+          <span class="hint">입학준비금 1개월 경과 여부 판단에 사용</span>
+        </div>
+        <div class="field">
+          <label for="exitDate">퇴원일</label>
+          <input id="exitDate" type="date" value="2026-12-15">
+        </div>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="attendedDays">퇴원월 출석일수</label>
+          <input id="attendedDays" type="number" inputmode="numeric" min="0" max="31" step="1" value="10">
+          <span class="hint">1일 이상 출석하면 1일~퇴원일을 모두 출석으로 봅니다. 0일이면 그 달 지원 대상이 아닙니다.</span>
+        </div>
+        <div class="field">
+          <label for="possibleDays">보육 가능일수 (공휴일 제외)</label>
+          <input id="possibleDays" type="number" inputmode="numeric" min="1" max="31" step="1" value="22">
+          <span class="hint">예: 2026년 12월은 월~금 23일 − 성탄절 1일 = 22일</span>
+        </div>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend>월 보육료 (퇴원월에 낸 금액)</legend>
+        <div class="grid-2 stack-mobile">
+          <div class="field">
+            <label for="monthlyFee">월 보육료 총액</label>
+            <div class="field-inline"><input id="monthlyFee" type="number" inputmode="numeric" min="0" step="1000" value="584000"><span class="unit">원</span></div>
+            <span class="hint">2026년 예: 0세 584,000 · 1세 515,000 · 2세 426,000 · 3~5세 280,000원(지역·시설별 차이)</span>
+          </div>
+          <div class="field">
+            <label for="govFee">그중 정부지원(국민행복카드) 금액</label>
+            <div class="field-inline"><input id="govFee" type="number" inputmode="numeric" min="0" step="1000" value="584000"><span class="unit">원</span></div>
+            <span class="hint">나머지는 부모부담 보육료로 계산</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>선택적 보육활동비 · 기타 필요경비</legend>
+        <div class="grid-2 stack-mobile">
+          <div class="field">
+            <label for="specialFee">월 특별활동비</label>
+            <div class="field-inline"><input id="specialFee" type="number" inputmode="numeric" min="0" step="1000" value="50000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="vanFee">월 차량운행비</label>
+            <div class="field-inline"><input id="vanFee" type="number" inputmode="numeric" min="0" step="1000" value="0"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <div class="grid-2 stack-mobile">
+          <div class="field">
+            <label for="otherUnused">기타필요경비 중 미이용·미지출 금액</label>
+            <div class="field-inline"><input id="otherUnused" type="number" inputmode="numeric" min="0" step="1000" value="0"><span class="unit">원</span></div>
+            <span class="hint">현장학습비·행사비 등 실제로 쓰지 않은 금액(반기 정산 반환)</span>
+          </div>
+          <div class="field">
+            <label for="admissionFee">입학준비금 납부액</label>
+            <div class="field-inline"><input id="admissionFee" type="number" inputmode="numeric" min="0" step="1000" value="100000"><span class="unit">원</span></div>
+            <span class="hint">입소 후 1개월 이상 지나면 0원, 1개월 미만이면 50%</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="calcBtn" class="btn btn-primary btn-block">환불액 계산하기</button>
+    </form>
+    <div class="notice notice-info" style="margin-top:12px">
+      <strong>일할계산 공식:</strong> 반환액 = 월 납부액 × (1 − 출석일수 ÷ 보육 가능일수). 2026년도 보육사업안내는 퇴원한 달에 1일 이상 출석하면 <b>그 달 1일부터 퇴원일까지를 모두 출석</b>으로 보고 일할 계산합니다.
+    </div>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">환불 계산 결과</h2>
+    <div id="daycareResult" aria-live="polite">
+      <p class="result-sub">정보를 입력하고 <b>‘환불액 계산하기’</b>를 누르면 항목별 추정 반환금과 정부지원금 정산 구분이 여기에 표시됩니다.</p>
+    </div>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>2026년 보육사업안내 — 퇴원월 보육료 일할계산</h2>
+    <ul>
+      <li><strong>기본 원칙:</strong> 입소하거나 퇴소한 달의 보육료는 <b>일할계산</b>합니다(출석일수가 0일이면 미지원).</li>
+      <li><strong>퇴소 아동:</strong> 퇴소월에 1일 이상 출석하면 퇴소월 1일부터 퇴소일까지를 모두 출석으로 인정합니다.</li>
+      <li><strong>계산식:</strong> 월 보육료 × (실제 보육일수 ÷ 보육 가능일수). 보육 가능일수는 <b>공휴일을 제외</b>한 운영일수입니다. 예시(안내문): 5월 9일 퇴소 0세반 584,000원 × 5일 ÷ 24일 = 121,660원을 어린이집에 지급하고 차액 462,340원을 보호자에게 지급.</li>
+      <li><strong>정부지원 보육료(국민행복카드):</strong> 어린이집에 대한 지원금이 일할 정산됩니다. 0·1세는 차액이 다음 달 또는 다다음 달에 보호자에게 지급되며, <b>부모급여(현금)를 이미 받았다면 이 차액은 받을 수 없습니다.</b></li>
+      <li><strong>부모부담 보육료:</strong> 어린이집이 수납하는 보육료는 기관보육료 지원(인건비 미지원) 어린이집 유아반 등에서 생기며, 어린이집이 반환합니다. 부모부담 수납기준은 지자체·어린이집이 사전 고지·합의합니다.</li>
+      <li><strong>입학준비금:</strong> 입소 후 1개월 이상 경과하면 반환하지 않습니다. 1개월 미만 이용 후 퇴소하면 50%를 반환하고, 실비로 이미 지출이 있으면 조정할 수 있습니다. 입학 전 취소·미이용은 100% 반환합니다.</li>
+      <li><strong>특별활동비·차량운행비·기타필요경비:</strong> 어린이집은 필요경비를 반기별로 보호자별 수납액·실 사용금액·남은 금액으로 정산해 남은 금액을 보호자에게 반환해야 합니다. 다만 항목별 반환 기준은 지자체·어린이집 운영위원회 규정에 따라 다를 수 있습니다.</li>
+    </ul>
+
+    <h3>재원 중 결석 시 정부지원 보육료 기준 (2026)</h3>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>월 출석일수</th><th>정부지원 보육료</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>11일 이상</td><td>월 단가의 100%</td><td rowspan="4">0·1세(0~23개월)는 출석일수와 관계없이 지원. 출석인정 특례(질병·부상 최대 90일, 부모 입원 최대 60일, 경조사 등) 해당 시 출석으로 인정.</td></tr>
+          <tr><td>6~10일</td><td>50%</td></tr>
+          <tr><td>1~5일</td><td>25%</td></tr>
+          <tr><td>0일</td><td>0%(미지원)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">출처: 교육부 「2026년도 보육사업안내」, 중앙육아종합지원센터 보육료 지원 개요, 「영유아보육법」 제38조·시행규칙 제23조·제30조의2.</p>
+    <p class="hint" style="margin-top:6px">※ 페이지 제목·설명의 ‘영유아보육법 시행규칙 기준’은 법령상 근거를 가리키는 표현입니다. 구체적인 일할계산·반환 기준은 「영유아보육법」 제38조와 교육부 2026년도 보육사업안내, 지자체 보육료·필요경비 수납한도액 안내를 따릅니다.</p>
+
+    <h3>환불 전 꼭 확인할 것</h3>
+    <ul>
+      <li><strong>어린이집 자체 규정:</strong> 일부 어린이집은 ‘월중 퇴원 시 15일 이상 재원하면 반환 없음’ 같은 운영규정을 두기도 합니다. 보육사업안내 기준과 다를 수 있으니 퇴원 전 원 규정을 확인하세요.</li>
+      <li><strong>퇴소 절차:</strong> 보호자가 퇴소를 요청할 때 원장은 이를 거절하지 못합니다. 다만 0·1세는 퇴소 희망일 7일 전까지 퇴소신청서를 제출해야 하고, 어린이집은 퇴소일로부터 3일 이내(공휴일 제외) 보육통합정보시스템에 입력합니다.</li>
+      <li><strong>자격변경:</strong> 월중 퇴소 시 해당 월 15일 이내에 양육수당 등으로 변경 신청하면 보육료 결제를 취소해야 합니다. 무상보육·유아학비 전환도 원과 확인하세요.</li>
+      <li><strong>이 계산기는 추정치:</strong> 지자체 보육료 수납한도액, 시설 유형(인건비 지원·기관보육료 지원), 필요경비 운영위원회 결정에 따라 실제 금액이 달라집니다.</li>
+    </ul>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 어린이집을 월중에 그만두면 그 달 보육료는 어떻게 계산하나요?</summary><p>퇴소한 달의 보육료는 일할계산합니다. 퇴소월에 1일 이상 출석하면 1일부터 퇴소일까지를 모두 출석으로 보고, ‘월 보육료 × 실제 보육일수 ÷ 보육 가능일수(공휴일 제외)’로 계산합니다. 출석일수가 0일이면 그 달 정부지원 보육료는 지원되지 않습니다.</p></details>
+    <details class="faq-item"><summary>Q. 보육 가능일수는 어떻게 구하나요?</summary><p>해당 월의 월요일~금요일에서 공휴일을 뺀 일수입니다. 이 계산기는 2026년 공휴일(신정·설날·삼일절·어린이날·부처님오신날·지방선거일·현충일·광복절·추석·개천절·한글날·성탄절과 대체공휴일)을 반영해 자동으로 채웁니다. 어린이집 운영일정이 다르면 직접 수정하세요.</p></details>
+    <details class="faq-item"><summary>Q. 정부지원 보육료와 부모부담 보육료는 환불 방식이 다른가요?</summary><p>네. 정부지원 보육료(국민행복카드 결제분)는 어린이집에 대한 지원금을 일할 정산하고, 0·1세는 차액을 다음 달 또는 다다음 달에 보호자에게 지급합니다(부모급여 현금을 받았다면 제외). 부모부담 보육료는 어린이집이 반환합니다.</p></details>
+    <details class="faq-item"><summary>Q. 입학준비금은 돌려받을 수 있나요?</summary><p>입소 후 1개월 이상 지나면 반환하지 않습니다. 1개월 미만 이용 후 퇴소하면 50%를 반환하고, 피복·가방 등 실비로 이미 지출된 부분은 조정될 수 있습니다. 입학 전에 취소했거나 입학 후 이용하지 않았다면 100% 반환입니다.</p></details>
+    <details class="faq-item"><summary>Q. 특별활동비·차량운행비도 일할 계산해서 돌려주나요?</summary><p>어린이집은 특별활동비·기타필요경비를 반기별로 정산해 실제 쓰지 않은 금액을 반환해야 합니다. 다만 월중 퇴원 시 일할 계산 방식이나 반환 기준은 지자체·어린이집 운영위원회 규정에 따라 다를 수 있어, 이 계산기의 특별활동비·차량운행비 반환액은 일할 계산 추정치입니다.</p></details>
+    <details class="faq-item"><summary>Q. 결석이 많으면 보육료를 돌려받을 수 있나요?</summary><p>계속 재원 중인 아동의 정부지원 보육료는 월 출석일수에 따라 11일 이상 100%, 6~10일 50%, 1~5일 25%, 0일 0%로 지원됩니다. 질병·부상, 부모 입원, 경조사 등은 출석인정 특례를 신청하면 출석으로 인정받을 수 있습니다(결석 시작일 포함 3일 이내 어린이집에 알리고 증빙 제출).</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 「영유아보육법」 제38조, 같은 법 시행규칙 제23조·제30조의2, 교육부 「2026년도 보육사업안내」, 중앙육아종합지원센터 보육료 지원 개요, 지자체 보육료·필요경비 수납한도액 안내 — 2026-12-23 기준</p>
+    <p class="disclaimer"><strong>면책</strong> 지자체 보육료 수납한도액, 시설 유형, 어린이집 운영위원회의 필요경비·반환 규정에 따라 실제 반환액이 달라질 수 있습니다. 최종 확인은 어린이집과 관할 지자체 보육 담당 부서에 문의하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 페이지 방문 통계는 Google Analytics(GA4)로만 익명 수집되며, 입력값은 분석 도구로 전송되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+/* 2026년 관공서 공휴일(토요일·일요일 포함) — 평일 공휴일만 보육 가능일수에서 차감 */
+var HOLIDAYS_2026 = [
+  '2026-01-01',
+  '2026-02-16', '2026-02-17', '2026-02-18',
+  '2026-03-01', '2026-03-02',
+  '2026-05-05', '2026-05-24', '2026-05-25',
+  '2026-06-03', '2026-06-06',
+  '2026-08-15', '2026-08-17',
+  '2026-09-24', '2026-09-25', '2026-09-26',
+  '2026-10-03', '2026-10-05', '2026-10-09',
+  '2026-12-25'
+];
+var HOLIDAY_TABLE_YEAR = 2026;
+
+function isoToUTC(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return null;
+  var p = str.split('-');
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+function ymd(dt) {
+  var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+  return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+}
+function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function addDays(dt, n) { return new Date(dt.getTime() + n * 86400000); }
+function addMonthsClamped(dt, k) {
+  var y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+  var total = y * 12 + m + k;
+  var ny = Math.floor(total / 12), nm = total - ny * 12;
+  var nd = Math.min(d, daysInMonth(ny, nm + 1));
+  return new Date(Date.UTC(ny, nm, nd));
+}
+function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+
+/* 해당 월의 보육 가능일수(월~금 − 2026년 평일 공휴일) */
+function possibleDays(year, month) {
+  var total = daysInMonth(year, month);
+  var count = 0;
+  for (var d = 1; d <= total; d++) {
+    var dow = new Date(Date.UTC(year, month - 1, d)).getUTCDay();
+    if (dow >= 1 && dow <= 5) count++;
+  }
+  if (year === HOLIDAY_TABLE_YEAR) {
+    for (var i = 0; i < HOLIDAYS_2026.length; i++) {
+      var hp = HOLIDAYS_2026[i].split('-');
+      if (parseInt(hp[0], 10) === year && parseInt(hp[1], 10) === month) {
+        var hd = parseInt(hp[2], 10);
+        var hdow = new Date(Date.UTC(year, month - 1, hd)).getUTCDay();
+        if (hdow >= 1 && hdow <= 5) count--;
+      }
+    }
+  }
+  return count;
+}
+function parseMonth(str) {
+  if (!/^\d{4}-\d{2}$/.test(str || '')) return null;
+  var p = str.split('-');
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+  if (m < 1 || m > 12) return null;
+  return { year: y, month: m };
+}
+
+function computeDaycare(input) {
+  var bm = parseMonth(input.baseMonth);
+  if (!bm) return { error: '기준 월을 올바르게 입력해 주세요. (예: 2026-12)' };
+  var entry = isoToUTC(input.entryDate);
+  if (!entry) return { error: '입소일을 올바르게 입력해 주세요.' };
+  var exit = isoToUTC(input.exitDate);
+  if (!exit) return { error: '퇴원일을 올바르게 입력해 주세요.' };
+  if (exit.getUTCFullYear() !== bm.year || exit.getUTCMonth() + 1 !== bm.month) {
+    return { error: '퇴원일은 기준 월에 속해야 합니다.' };
+  }
+  if (exit.getTime() < entry.getTime()) return { error: '퇴원일은 입소일보다 앞설 수 없습니다.' };
+  var attended = Number(input.attendedDays);
+  var possible = Number(input.possibleDays);
+  if (!isFinite(attended) || attended < 0 || Math.floor(attended) !== attended) return { error: '출석일수는 0 이상의 정수로 입력해 주세요.' };
+  if (!isFinite(possible) || possible < 1 || Math.floor(possible) !== possible) return { error: '보육 가능일수는 1 이상의 정수로 입력해 주세요.' };
+  var capped = false;
+  if (attended > possible) { attended = possible; capped = true; }
+  var monthlyFee = Number(input.monthlyFee), govFee = Number(input.govFee);
+  var specialFee = Number(input.specialFee), vanFee = Number(input.vanFee);
+  var otherUnused = Number(input.otherUnused), admissionFee = Number(input.admissionFee);
+  var vals = [monthlyFee, govFee, specialFee, vanFee, otherUnused, admissionFee];
+  for (var i = 0; i < vals.length; i++) {
+    if (!isFinite(vals[i]) || vals[i] < 0) return { error: '금액은 0 이상의 숫자로 입력해 주세요.' };
+  }
+  var govUsed = Math.min(govFee, monthlyFee);
+  var parentFee = Math.max(0, monthlyFee - govUsed);
+  var ratio = attended / possible;
+  var refundRate = 1 - ratio;
+  var feeRefund = Math.floor(monthlyFee * refundRate);
+  var govRefund = Math.floor(govUsed * refundRate);
+  var parentRefund = Math.floor(parentFee * refundRate);
+  var specialRefund = Math.floor(specialFee * refundRate);
+  var vanRefund = Math.floor(vanFee * refundRate);
+  var otherRefund = Math.floor(otherUnused);
+  var oneMonthAfterEntry = addMonthsClamped(entry, 1);
+  var underOneMonth = exit.getTime() < oneMonthAfterEntry.getTime();
+  var admissionRefund = underOneMonth ? Math.floor(admissionFee * 0.5) : 0;
+  var totalRefund = feeRefund + specialRefund + vanRefund + otherRefund + admissionRefund;
+  var totalPaid = monthlyFee + specialFee + vanFee + otherUnused + admissionFee;
+  return {
+    baseMonth: input.baseMonth, year: bm.year, month: bm.month,
+    entry: entry, exit: exit, ageGroup: input.ageGroup,
+    attendedDays: attended, possibleDays: possible, attendedCapped: capped,
+    ratio: ratio, refundRate: refundRate, notAttended: attended === 0,
+    monthlyFee: monthlyFee, govFeeUsed: govUsed, parentFee: parentFee,
+    feeRefund: feeRefund, govRefund: govRefund, parentRefund: parentRefund,
+    specialRefund: specialRefund, vanRefund: vanRefund,
+    otherRefund: otherRefund, admissionRefund: admissionRefund,
+    underOneMonth: underOneMonth, admissionFee: admissionFee,
+    totalRefund: totalRefund, totalPaid: totalPaid,
+    breakdown: [
+      { key: 'fee', label: '보육료 반환', amount: feeRefund },
+      { key: 'special', label: '특별활동비 반환(추정)', amount: specialRefund },
+      { key: 'van', label: '차량운행비 반환(추정)', amount: vanRefund },
+      { key: 'other', label: '기타필요경비 미이용분', amount: otherRefund },
+      { key: 'admission', label: '입학준비금 반환', amount: admissionRefund }
+    ]
+  };
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    HOLIDAYS_2026: HOLIDAYS_2026, HOLIDAY_TABLE_YEAR: HOLIDAY_TABLE_YEAR,
+    isoToUTC: isoToUTC, ymd: ymd, addDays: addDays, addMonthsClamped: addMonthsClamped,
+    diffDays: diffDays, possibleDays: possibleDays, parseMonth: parseMonth,
+    computeDaycare: computeDaycare
+  };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('daycareForm'), out = $('daycareResult');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function won(n) {
+    var neg = n < 0; var v = Math.round(Math.abs(n));
+    return (neg ? '−' : '') + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function kv(k, v, cls) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+
+  var monthInput = $('baseMonth'), possibleInput = $('possibleDays');
+  var possibleEdited = false;
+  function autoPossible() {
+    var m = parseMonth(monthInput.value);
+    if (!m) return;
+    possibleInput.value = String(possibleDays(m.year, m.month));
+  }
+  monthInput.addEventListener('change', function () {
+    if (!possibleEdited) autoPossible();
+    render();
+  });
+  possibleInput.addEventListener('input', function () { possibleEdited = true; });
+
+  function readInput() {
+    return {
+      baseMonth: $('baseMonth').value,
+      ageGroup: $('ageGroup').value,
+      entryDate: $('entryDate').value,
+      exitDate: $('exitDate').value,
+      attendedDays: $('attendedDays').value,
+      possibleDays: $('possibleDays').value,
+      monthlyFee: $('monthlyFee').value,
+      govFee: $('govFee').value,
+      specialFee: $('specialFee').value,
+      vanFee: $('vanFee').value,
+      otherUnused: $('otherUnused').value,
+      admissionFee: $('admissionFee').value
+    };
+  }
+
+  var INITIAL = '<p class="result-sub">정보를 입력하고 <b>‘환불액 계산하기’</b>를 누르면 항목별 추정 반환금과 정부지원금 정산 구분이 여기에 표시됩니다.</p>';
+
+  function render() {
+    var r = computeDaycare(readInput());
+    if (r.error) {
+      out.innerHTML = '<div class="notice notice-danger"><strong>' + esc(r.error) + '</strong></div>';
+      return;
+    }
+    var html = '';
+    html += '<div class="big-result ok">' + won(r.totalRefund) + ' <small>예상 환급액</small></div>';
+    html += '<div class="result-sub">' + esc(r.baseMonth) + ' · 출석 ' + r.attendedDays + '일 / 가능 ' + r.possibleDays + '일 · 반환률 ' + (Math.round(r.refundRate * 1000) / 10) + '% · 납부 합계 ' + won(r.totalPaid) + '</div>';
+
+    if (r.notAttended) {
+      html += '<div class="notice notice-warn" style="margin-top:10px"><strong>출석일수 0일:</strong> 그 달에 1일도 출석하지 않았으면 정부지원 보육료는 지원되지 않습니다. 이미 카드 결제했다면 결제 취소·환급 절차를 어린이집과 확인하세요.</div>';
+    }
+    if (r.attendedCapped) {
+      html += '<div class="notice notice-warn" style="margin-top:10px"><strong>출석일수 보정:</strong> 출석일수가 보육 가능일수보다 커서 가능일수로 맞춰 계산했습니다.</div>';
+    }
+    if (r.govFeeUsed < Number($('govFee').value)) {
+      html += '<div class="notice notice-warn" style="margin-top:10px"><strong>정부지원 금액 보정:</strong> 정부지원 금액이 월 보육료 총액보다 커서 총액 한도로 계산했습니다.</div>';
+    }
+
+    html += '<div class="kv" style="margin-top:12px">';
+    html += kv('보육료 반환', won(r.feeRefund));
+    html += kv('├ 정부지원 보육료 정산분', won(r.govRefund) + ' (카드 결제 취소·지원금 정산)');
+    html += kv('└ 부모부담 보육료 반환분', won(r.parentRefund) + ' (어린이집 반환)');
+    html += kv('특별활동비 반환(일할 추정)', won(r.specialRefund));
+    html += kv('차량운행비 반환(일할 추정)', won(r.vanRefund));
+    html += kv('기타필요경비 미이용분', won(r.otherRefund));
+    html += kv('입학준비금 반환', won(r.admissionRefund) + (r.underOneMonth ? ' (입소 후 1개월 미만 → 50%)' : ' (입소 후 1개월 이상 → 반환 대상 아님)'));
+    html += kv('<b>예상 환급액 합계</b>', '<b>' + won(r.totalRefund) + '</b>');
+    html += '</div>';
+
+    if (r.underOneMonth) {
+      html += '<div class="notice notice-info" style="margin-top:10px"><strong>입학준비금:</strong> 입소 후 1개월 미만이라 납부액의 50%를 반환 대상으로 계산했습니다. 피복·가방 등 실비로 이미 지출된 부분은 조정될 수 있습니다.</div>';
+    }
+
+    html += '<div class="notice notice-info" style="margin-top:10px"><strong>정부지원금 정산 구분:</strong> 정부지원 보육료 ' + won(r.govRefund) + '은 어린이집 지원금 일할 정산으로 처리됩니다. 0·1세는 차액이 다음 달 또는 다다음 달에 보호자에게 지급되며(부모급여 현금 수령 시 제외), 부모부담 보육료 ' + won(r.parentRefund) + '은 어린이집이 반환합니다.</div>';
+
+    if (r.ageGroup === '01') {
+      html += '<div class="notice notice-warn" style="margin-top:10px"><strong>0·1세 안내:</strong> 0·1세는 퇴소 희망일 7일 전까지 퇴소신청서를 제출해야 하며, 퇴소일을 정하면 변경이 어렵습니다. 퇴소일로부터 3일 이내(공휴일 제외) 보육통합정보시스템에 입력됩니다.</div>';
+    }
+
+    html += '<div class="notice notice-warn" style="margin-top:10px"><strong>정직 안내:</strong> 특별활동비·차량운행비 반환은 일할 계산 추정치이며, 어린이집 운영위원회 규정과 실제 운영일수에 따라 달라집니다. 일부 원은 ‘월중 퇴원 시 15일 이상 재원하면 반환 없음’ 같은 자체 규정을 두기도 하니 퇴원 전 원 규정을 확인하세요.</div>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  ['ageGroup', 'entryDate', 'exitDate', 'attendedDays', 'possibleDays', 'monthlyFee', 'govFee', 'specialFee', 'vanFee', 'otherUnused', 'admissionFee'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('exampleBtn').addEventListener('click', function () {
+    $('baseMonth').value = '2026-12';
+    $('ageGroup').value = '01';
+    $('entryDate').value = '2024-03-02';
+    $('exitDate').value = '2026-12-15';
+    $('attendedDays').value = '10';
+    possibleEdited = false;
+    autoPossible();
+    $('monthlyFee').value = '584000';
+    $('govFee').value = '584000';
+    $('specialFee').value = '50000';
+    $('vanFee').value = '0';
+    $('otherUnused').value = '0';
+    $('admissionFee').value = '100000';
+    render();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  autoPossible();
+  possibleEdited = false;
+  render();
+})();
+
+</script>
+</body>
+</html>

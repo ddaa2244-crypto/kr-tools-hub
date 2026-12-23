@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하도급 대금 60일 지급기한 계산기 — 연 15.5% 지연이자까지</title>
+<meta name="description" content="납품·용역 완료일을 넣으면 하도급법상 지급기한(60일)과 초과 일수, 연 15.5% 지연이자를 계산하고 어음·어음대체결제 주의사항을 알려 드립니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/">
+<!-- Google tag (gtag.js) — GA4 방문 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="하도급 대금 60일 지급기한 계산기 — 연 15.5% 지연이자까지">
+<meta property="og:description" content="납품·용역 완료일을 넣으면 하도급법상 지급기한(60일)과 초과 일수, 연 15.5% 지연이자를 계산하고 어음·어음대체결제 주의사항을 알려 드립니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "WebApplication",
+  "SoftwareApplication"
+ ],
+ "name": "하도급 대금 60일 지급기한·지연이자 계산기 (하도급법 제13조)",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "납품·용역 완료일을 넣으면 하도급법상 지급기한(60일)과 초과 일수, 연 15.5% 지연이자를 계산하고 어음·어음대체결제 주의사항을 알려 드립니다.",
+ "featureList": [
+  "목적물 수령일부터 60일 법정 지급기한 계산",
+  "발주자 준공금 수령일부터 15일 기준 반영",
+  "현행 공정위 고시 연 15.5% 지연이자 계산",
+  "어음 할인료(연 7.5%)·어음대체결제 수수료 계산",
+  "60일과 15일의 차이·어음대체결제 주의사항 안내"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "지급기한은 수령일부터 60일인가요, 준공금 수령일부터 15일인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "둘 다 규정되어 있습니다. 원칙적으로 목적물 수령일부터 60일 이내의 가능한 짧은 기한이 지급기한입니다(제13조 제1항). 다만 원사업자가 발주자로부터 준공금·기성금을 받은 경우에는 그 받은 날부터 15일 이내(계약상 지급기일이 그 전이면 그 기일)에 지급해야 합니다(제3항). 이 계산기는 두 날짜를 모두 반영해 더 빠른 기한을 적용합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계약서에 지급일을 ‘수령 후 90일’로 적었는데 유효한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "원칙적으로 60일을 넘길 수 없습니다. 다만 원사업자와 수급사업자가 대등한 지위에서 지급기일을 정한 것으로 인정되거나 해당 업종의 특수성·경제여건에 비추어 정당한 경우에는 예외가 있습니다(제1항 단서). 이 계산기는 예외를 판단하지 않고 60일을 법정 지급기한으로 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "지연이자는 연 25%인가요, 연 15.5%인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "현행 공정거래위원회 고시(제2018-21호)는 연 15.5%입니다. ‘연 25%’는 과거 자료나 옛 용어사전에 남아 있는 표현입니다. 이 계산기는 2026-12-23 기준 현행 15.5%를 적용합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "어음으로 지급하면 지연이자 외에 무엇을 받을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "어음 교부일부터 만기일까지의 할인료(연 7.5%)를 받을 수 있습니다. 수령일부터 60일 이내에 어음을 교부한 경우에도 60일이 지난 날부터 만기일까지의 할인료를 60일 이내에 지급해야 합니다. 60일이 지난 후에 어음을 교부할 때에는 그 초과 기간의 지연이자와 어음 교부일부터 만기일까지의 할인료를 함께 받아야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "어음대체결제를 받으면 수수료를 누가 부담하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "원사업자가 수수료(대출이자 포함)를 지급일(또는 60일이 지난 날)에 수급사업자에게 지급해야 합니다. 수수료율은 원사업자가 금융기관과 체결한 약정상 수수료율이므로, 실제 데이터를 확인해 아래 ‘약정 수수료율’에 직접 넣어 계산하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "지연이자를 못 받으면 어디에 신고하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "공정거래위원회 하도급거래 신고나 지방자치단체 하도급 담당 부서에 위반 사실을 신고할 수 있습니다. 개별 금액은 내용증명·민사 청구로 다툴 수 있으니 증빙(계약서, 납품·검수 확인서, 세금계산서, 지급 내역)을 보관하세요. 이 페이지는 일반 정보이며 법률 자문이 아닙니다."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 비교 카드 */
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cmp-card h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmp-card.best{border-color:#7fd0c3;background:#f3fbf9}
+.cmp-card.fail{border-color:#f0b4ae;background:#fdf6f5}
+.cmp-line{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0;flex-wrap:wrap}
+.cmp-line span:first-child{color:var(--muted)}
+.cmp-line span:last-child{font-weight:700;margin-left:auto;text-align:right}
+.cmp-line.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.cmp-line.total span:last-child{font-size:15px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 표(간단) */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checklist li{background:#f7f9fd;border-radius:10px;padding:8px 11px;font-size:14px;display:flex;gap:8px}
+.checklist li::before{content:"☐";font-weight:800;color:var(--brand);flex:0 0 auto}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{padding:8px 11px;border-radius:10px;font-size:14px;background:#f7f9fd}
+.checks li.ok{background:var(--ok-soft);color:#085c3d}
+.checks li.bad{background:var(--danger-soft);color:#8c1d16}
+.checks li.wait{background:var(--warn-soft);color:#6b4504}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>하도급 대금 지급기한 계산기</span>
+  </nav>
+  <h1>하도급 대금 지급기한 — 수령일부터 60일, 넘기면 연 15.5%</h1>
+  <p class="lead">납품·용역 완료일을 넣으면 하도급법상 지급기한(60일)과 초과 일수, 연 15.5% 지연이자를 계산하고 어음·어음대체결제 주의사항을 알려 드립니다.</p>
+<p class="lead-note"><strong>지연이율 안내:</strong> 2026-12-23 현재 공정거래위원회 고시(제2018-21호)가 정한 법정 지연이율은 <strong>연 15.5%</strong>입니다. 제목과 계산 모두 이 현행 이율을 적용합니다. 예전 자료에 남아 있는 ‘연 25%’는 과거 표현이며, 2018-12-06 시행 고시(제2018-21호) 이후 현행 이율은 연 15.5%입니다.</p>
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>목적물 수령일</b>(건설은 인수일, 용역은 완료일)과 <b>하도급대금</b>을 입력합니다. 계약상 지급기일·발주자 준공금 수령일이 있으면 함께 넣습니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text"><b>실제 지급일</b>과 <b>지급 방식</b>(현금·어음·어음대체결제)을 고릅니다. 어음이면 만기일, 어음대체면 상환기일·약정 수수료율을 넣습니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>‘지급기한·지연이자 계산하기’</b>를 누르면 법정 지급기한, 초과 일수, 연 15.5% 지연이자(어음은 할인료까지)가 계산됩니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">수령일 · 지급일 · 지급방식 입력</h2>
+    <form id="subForm" novalidate>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="receiveDate">목적물 수령일 (납품·인수·용역 완료일)</label>
+          <input id="receiveDate" type="date" value="2026-10-01">
+          <span class="hint">건설위탁은 인수일, 용역위탁은 용역을 마친 날</span>
+        </div>
+        <div class="field">
+          <label for="payDate">실제 지급일 (또는 지급 예정일)</label>
+          <input id="payDate" type="date" value="2026-12-15">
+        </div>
+      </div>
+      <div class="field">
+        <label for="amount">하도급대금</label>
+        <div class="field-inline"><input id="amount" type="number" inputmode="numeric" min="0" step="10000" value="30000000"><span class="unit">원</span></div>
+        <span class="hint">예: 30,000,000원</span>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="contractDate">계약상 지급기일 <span class="mini">(선택)</span></label>
+          <input id="contractDate" type="date">
+          <span class="hint">수령일부터 60일보다 길게 정해도 60일째를 법정 지급기한으로 봅니다</span>
+        </div>
+        <div class="field">
+          <label for="ownerPayDate">발주자 준공금·기성금 수령일 <span class="mini">(선택)</span></label>
+          <input id="ownerPayDate" type="date">
+          <span class="hint">받은 날부터 15일 이내(지급기일이 그 전이면 그 기일)에 지급해야 합니다</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="payMethod">지급 방식</label>
+        <select id="payMethod">
+          <option value="cash" selected>현금</option>
+          <option value="bill">어음</option>
+          <option value="alt">어음대체결제 (기업구매전용카드·외상매출채권 담보대출·구매론)</option>
+        </select>
+      </div>
+
+      <fieldset class="fieldset hidden" id="billWrap">
+        <legend>어음 정보</legend>
+        <div class="grid-2 stack-mobile">
+          <div class="field">
+            <label for="billIssueDate">어음 교부일</label>
+            <input id="billIssueDate" type="date" value="2026-12-15">
+          </div>
+          <div class="field">
+            <label for="billMaturity">어음 만기일</label>
+            <input id="billMaturity" type="date" value="2027-03-15">
+          </div>
+        </div>
+        <p class="hint">어음은 금융기관에서 할인이 가능해야 하며, 어음 교부일부터 만기일까지의 할인료(연 7.5%)를 지급해야 합니다. 수령일부터 60일 이내에 어음을 교부할 때에는 60일이 지난 날부터 만기일까지의 할인료를 60일 이내에 지급해야 합니다.</p>
+      </fieldset>
+
+      <fieldset class="fieldset hidden" id="altWrap">
+        <legend>어음대체결제 정보</legend>
+        <div class="grid-2 stack-mobile">
+          <div class="field">
+            <label for="altMaturity">하도급대금 상환기일</label>
+            <input id="altMaturity" type="date" value="2027-03-15">
+          </div>
+          <div class="field">
+            <label for="altRate">약정 수수료율 <span class="mini">(원사업자-금융기관 계약)</span></label>
+            <div class="field-inline"><input id="altRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="4.5"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <p class="hint">지급일부터 상환기일까지의 수수료(대출이자 포함)를 지급해야 하며, 수령일부터 60일 이내에 지급하면 60일이 지난 날부터 상환기일까지의 수수료를 지급합니다. 수수료율은 금융기관과의 약정에 따라 다르므로 직접 입력하세요.</p>
+      </fieldset>
+
+      <button type="submit" id="calcBtn" class="btn btn-primary btn-block">지급기한·지연이자 계산하기</button>
+    </form>
+    <div class="notice notice-info" style="margin-top:12px">
+      <strong>법정 지급기한:</strong> 원사업자는 목적물을 수령한 날부터 <b>60일 이내의 가능한 짧은 기한</b>까지 하도급대금을 지급해야 합니다(하도급법 제13조 제1항). 발주자로부터 준공금·기성금을 받은 경우에는 그 날부터 <b>15일 이내</b>가 기준이 됩니다.
+    </div>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">계산 결과</h2>
+    <div id="subResult" aria-live="polite">
+      <p class="result-sub">날짜와 금액을 입력하고 <b>‘지급기한·지연이자 계산하기’</b>를 누르면 법정 지급기한·초과 일수·현행 연 15.5% 지연이자가 여기에 표시됩니다.</p>
+    </div>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>하도급법 제13조 — 지급기한과 지연이자</h2>
+    <ul>
+      <li><strong>원칙(제1항):</strong> 목적물등의 수령일(건설위탁은 인수일, 용역위탁은 용역 수행을 마친 날, 월 1회 이상 세금계산서 발행일을 정한 경우 그 날)부터 <b>60일 이내의 가능한 짧은 기한</b>으로 정한 지급기일까지 지급. 원사업자와 수급사업자가 대등한 지위에서 정한 경우 등 예외가 있습니다.</li>
+      <li><strong>지급기일이 없거나 60일을 넘긴 경우(제2항):</strong> 목적물 수령일부터 60일이 되는 날을 지급기일로 봅니다.</li>
+      <li><strong>준공금·기성금을 받은 경우(제3항):</strong> 원사업자가 발주자로부터 준공금 등을 받으면 그 날부터 <b>15일 이내</b>(하도급대금 지급기일이 그 전이면 그 기일)에 지급해야 합니다. ‘60일’과 ‘15일’을 헷갈리지 마세요.</li>
+      <li><strong>지연이자(제8항):</strong> 목적물 수령일부터 60일이 지난 후 지급하면 초과 기간에 대해 공정위 고시 이율로 이자를 지급해야 합니다. 현행 이율은 <b>연 15.5%</b>(공정거래위원회고시 제2018-21호)입니다.</li>
+      <li><strong>어음(제6항):</strong> 금융기관 할인이 가능한 어음이어야 하고, 어음 교부일부터 만기일까지의 할인료(현행 <b>연 7.5%</b>, 공정위 고시 제2015-15호)를 지급해야 합니다. 수령일부터 60일 이내에 어음을 교부할 때에는 60일이 지난 날부터 만기일까지의 할인료를 60일 이내에 지급합니다.</li>
+      <li><strong>어음대체결제(제7항):</strong> 지급일(기업구매전용카드는 카드결제 승인일, 외상매출채권 담보대출은 납품 명세 전송일, 구매론은 구매자금 결제일)부터 상환기일까지의 수수료(대출이자 포함)를 지급해야 합니다. 수수료율은 원사업자가 금융기관과 체결한 약정상 수수료율입니다.</li>
+      <li><strong>현금 지급 비율(제4항):</strong> 원사업자는 발주자로부터 받은 현금 비율 미만으로 지급하면 안 됩니다.</li>
+    </ul>
+
+    <h3>‘연 25%’와 ‘연 15.5%’ — 왜 다른가요?</h3>
+    <p>검색 결과나 일부 옛 용어사전에는 하도급법 지연이자를 ‘연 25%’로 적은 자료가 있습니다. 그러나 법 제13조 제8항은 ‘연 100분의 40 이내에서 공정거래위원회가 정하여 고시하는 이율’이라고 정하고, 현행 <b>「선급금 등 지연지급 시의 지연이율 고시」(공정거래위원회고시 제2018-21호, 2018-12-06 시행)</b>는 그 이율을 <b>연리 15.5%</b>로 정하고 있습니다. 2026년 공정위 보도자료와 법령 해설도 연 15.5%를 적용합니다. 이 페이지의 제목과 검색 설명, 계산은 모두 현행 15.5%를 적용합니다.</p>
+
+    <h3>지연이자 계산 관행</h3>
+    <ul>
+      <li>초과 일수는 ‘지급기한 다음 날부터 실제 지급일 전날까지’로 세는 것이 일반적이나, 실무에서 지급일까지 포함해 다투는 경우가 있어 금액이 1일분 차이날 수 있습니다. 이 계산기는 <b>지급일 − 지급기한</b> 일수로 단순 계산합니다.</li>
+      <li>연 이율을 365일로 나눠 일할 계산하고 원 단위 미만은 절사했습니다.</li>
+      <li>어음·어음대체결제의 할인료·수수료는 약정·금융기관 조건에 따라 실제 금액이 달라질 수 있습니다.</li>
+      <li>위반 사업장은 공정거래위원회(하도급거래 신고)나 지방자치단체에 신고할 수 있으며, 지연이자 청구는 민사상 청구와 함께 검토할 수 있습니다.</li>
+    </ul>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 지급기한은 수령일부터 60일인가요, 준공금 수령일부터 15일인가요?</summary><p>둘 다 규정되어 있습니다. 원칙적으로 목적물 수령일부터 60일 이내의 가능한 짧은 기한이 지급기한입니다(제13조 제1항). 다만 원사업자가 발주자로부터 준공금·기성금을 받은 경우에는 그 받은 날부터 15일 이내(계약상 지급기일이 그 전이면 그 기일)에 지급해야 합니다(제3항). 이 계산기는 두 날짜를 모두 반영해 더 빠른 기한을 적용합니다.</p></details>
+    <details class="faq-item"><summary>Q. 계약서에 지급일을 ‘수령 후 90일’로 적었는데 유효한가요?</summary><p>원칙적으로 60일을 넘길 수 없습니다. 다만 원사업자와 수급사업자가 대등한 지위에서 지급기일을 정한 것으로 인정되거나 해당 업종의 특수성·경제여건에 비추어 정당한 경우에는 예외가 있습니다(제1항 단서). 이 계산기는 예외를 판단하지 않고 60일을 법정 지급기한으로 계산합니다.</p></details>
+    <details class="faq-item"><summary>Q. 지연이자는 연 25%인가요, 연 15.5%인가요?</summary><p>현행 공정거래위원회 고시(제2018-21호)는 연 15.5%입니다. ‘연 25%’는 과거 자료나 옛 용어사전에 남아 있는 표현입니다. 이 계산기는 2026-12-23 기준 현행 15.5%를 적용합니다.</p></details>
+    <details class="faq-item"><summary>Q. 어음으로 지급하면 지연이자 외에 무엇을 받을 수 있나요?</summary><p>어음 교부일부터 만기일까지의 할인료(연 7.5%)를 받을 수 있습니다. 수령일부터 60일 이내에 어음을 교부한 경우에도 60일이 지난 날부터 만기일까지의 할인료를 60일 이내에 지급해야 합니다. 60일이 지난 후에 어음을 교부할 때에는 그 초과 기간의 지연이자와 어음 교부일부터 만기일까지의 할인료를 함께 받아야 합니다.</p></details>
+    <details class="faq-item"><summary>Q. 어음대체결제를 받으면 수수료를 누가 부담하나요?</summary><p>원사업자가 수수료(대출이자 포함)를 지급일(또는 60일이 지난 날)에 수급사업자에게 지급해야 합니다. 수수료율은 원사업자가 금융기관과 체결한 약정상 수수료율이므로, 실제 데이터를 확인해 아래 ‘약정 수수료율’에 직접 넣어 계산하세요.</p></details>
+    <details class="faq-item"><summary>Q. 지연이자를 못 받으면 어디에 신고하나요?</summary><p>공정거래위원회 하도급거래 신고나 지방자치단체 하도급 담당 부서에 위반 사실을 신고할 수 있습니다. 개별 금액은 내용증명·민사 청구로 다툴 수 있으니 증빙(계약서, 납품·검수 확인서, 세금계산서, 지급 내역)을 보관하세요. 이 페이지는 일반 정보이며 법률 자문이 아닙니다.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 「하도급거래 공정화에 관한 법률」 제13조(시행 2026-10-02), 공정거래위원회고시 제2018-21호(지연이율 연 15.5%), 어음 할인율 고시(공정거래위원회고시 제2015-15호, 연 7.5%), 하도급거래공정화지침(2025-01-01) — 2026-12-23 기준</p>
+    <p class="disclaimer"><strong>면책</strong> 법령 문언과 공정위 고시를 바탕으로 한 참고 계산이며, 개별 사안의 지급기한·예외·기산일·어음 할인료·약정 수수료율은 계약과 금융기관 조건에 따라 달라집니다. 최종 확인은 변호사·노무사·공정거래위원회 또는 전문가에게 문의하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 페이지 방문 통계는 Google Analytics(GA4)로만 익명 수집되며, 입력값은 분석 도구로 전송되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+var DELAY_RATE = 0.155;
+var BILL_DISCOUNT_RATE = 0.075;
+var LEGAL_PAYMENT_DAYS = 60;
+var OWNER_PAYMENT_DAYS = 15;
+
+function isoToUTC(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return null;
+  var p = str.split('-');
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+function ymd(dt) {
+  var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+  return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+}
+function addDays(dt, n) { return new Date(dt.getTime() + n * 86400000); }
+function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+
+/* 법정 지급기한: 수령일 + 60일, 계약상 지급기일이 더 이르면 그 날, 준공금 수령일 + 15일이 더 이르면 그 날 */
+function computeDeadline(receive, contract, ownerPay) {
+  var sixty = addDays(receive, LEGAL_PAYMENT_DAYS);
+  var deadline = sixty;
+  if (contract && contract.getTime() < deadline.getTime()) deadline = contract;
+  if (ownerPay) {
+    var ownerDeadline = addDays(ownerPay, OWNER_PAYMENT_DAYS);
+    if (ownerDeadline.getTime() < deadline.getTime()) deadline = ownerDeadline;
+  }
+  return { sixtyDay: sixty, deadline: deadline };
+}
+
+function computeSubcontract(input) {
+  var receive = isoToUTC(input.receiveDate);
+  if (!receive) return { error: '목적물 수령일을 올바르게 입력해 주세요.' };
+  var pay = isoToUTC(input.payDate);
+  if (!pay) return { error: '실제 지급일(지급 예정일)을 올바르게 입력해 주세요.' };
+  var amount = Number(input.amount);
+  if (!isFinite(amount) || amount <= 0) return { error: '하도급대금은 0보다 큰 숫자로 입력해 주세요.' };
+  if (pay.getTime() < receive.getTime()) return { error: '지급일은 목적물 수령일보다 앞설 수 없습니다.' };
+  var contract = input.contractDate ? isoToUTC(input.contractDate) : null;
+  if (input.contractDate && !contract) return { error: '계약상 지급기일을 올바르게 입력해 주세요.' };
+  var ownerPay = input.ownerPayDate ? isoToUTC(input.ownerPayDate) : null;
+  if (input.ownerPayDate && !ownerPay) return { error: '발주자 준공금 수령일을 올바르게 입력해 주세요.' };
+  if (contract && contract.getTime() < receive.getTime()) return { error: '계약상 지급기일은 수령일보다 앞설 수 없습니다.' };
+
+  var dl = computeDeadline(receive, contract, ownerPay);
+  var method = input.payMethod || 'cash';
+  var res = {
+    receive: receive, pay: pay, amount: amount, method: method,
+    sixtyDay: dl.sixtyDay, deadline: dl.deadline,
+    contractUsed: !!(contract && contract.getTime() < dl.sixtyDay.getTime()),
+    ownerUsed: !!(ownerPay && addDays(ownerPay, OWNER_PAYMENT_DAYS).getTime() < dl.sixtyDay.getTime()),
+    delayRate: DELAY_RATE, billDiscountRate: BILL_DISCOUNT_RATE
+  };
+
+  if (method === 'bill') {
+    var issue = input.billIssueDate ? isoToUTC(input.billIssueDate) : pay;
+    if (!issue) return { error: '어음 교부일을 올바르게 입력해 주세요.' };
+    var maturity = isoToUTC(input.billMaturity);
+    if (!maturity) return { error: '어음 만기일을 올바르게 입력해 주세요.' };
+    if (maturity.getTime() < issue.getTime()) return { error: '어음 만기일은 교부일보다 앞설 수 없습니다.' };
+    if (issue.getTime() < receive.getTime()) return { error: '어음 교부일은 수령일보다 앞설 수 없습니다.' };
+    res.pay = issue;
+    res.overdueDays = Math.max(0, diffDays(dl.deadline, issue));
+    res.delayInterest = Math.floor(amount * DELAY_RATE * res.overdueDays / 365);
+    var discountStart = issue.getTime() > dl.deadline.getTime() ? issue : dl.deadline;
+    res.discountDays = Math.max(0, diffDays(discountStart, maturity));
+    res.discountStart = discountStart;
+    res.maturity = maturity;
+    res.discountFee = Math.floor(amount * BILL_DISCOUNT_RATE * res.discountDays / 365);
+    res.totalClaim = res.delayInterest + res.discountFee;
+    return res;
+  }
+
+  if (method === 'alt') {
+    var altMaturity = isoToUTC(input.altMaturity);
+    if (!altMaturity) return { error: '하도급대금 상환기일을 올바르게 입력해 주세요.' };
+    if (altMaturity.getTime() < pay.getTime()) return { error: '상환기일은 지급일보다 앞설 수 없습니다.' };
+    var altRate = Number(input.altRate);
+    if (!isFinite(altRate) || altRate < 0 || altRate > 30) return { error: '약정 수수료율은 0~30% 사이로 입력해 주세요.' };
+    res.overdueDays = Math.max(0, diffDays(dl.deadline, pay));
+    res.delayInterest = Math.floor(amount * DELAY_RATE * res.overdueDays / 365);
+    var feeStart = pay.getTime() > dl.deadline.getTime() ? pay : dl.deadline;
+    res.feeDays = Math.max(0, diffDays(feeStart, altMaturity));
+    res.feeStart = feeStart;
+    res.altMaturity = altMaturity;
+    res.altRate = altRate;
+    res.altFee = Math.floor(amount * (altRate / 100) * res.feeDays / 365);
+    res.totalClaim = res.delayInterest + res.altFee;
+    return res;
+  }
+
+  res.overdueDays = Math.max(0, diffDays(dl.deadline, pay));
+  res.delayInterest = Math.floor(amount * DELAY_RATE * res.overdueDays / 365);
+  res.totalClaim = res.delayInterest;
+  return res;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    DELAY_RATE: DELAY_RATE, BILL_DISCOUNT_RATE: BILL_DISCOUNT_RATE,
+    LEGAL_PAYMENT_DAYS: LEGAL_PAYMENT_DAYS, OWNER_PAYMENT_DAYS: OWNER_PAYMENT_DAYS,
+    isoToUTC: isoToUTC, ymd: ymd, addDays: addDays, diffDays: diffDays,
+    computeDeadline: computeDeadline, computeSubcontract: computeSubcontract
+  };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('subForm'), out = $('subResult');
+  var methodSel = $('payMethod'), billWrap = $('billWrap'), altWrap = $('altWrap');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function won(n) {
+    var neg = n < 0; var v = Math.round(Math.abs(n));
+    return (neg ? '−' : '') + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function kv(k, v, cls) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function showMethod() {
+    var v = methodSel.value;
+    if (v === 'bill') billWrap.classList.remove('hidden'); else billWrap.classList.add('hidden');
+    if (v === 'alt') altWrap.classList.remove('hidden'); else altWrap.classList.add('hidden');
+  }
+  methodSel.addEventListener('change', function () { showMethod(); render(); });
+
+  function readInput() {
+    return {
+      receiveDate: $('receiveDate').value,
+      payDate: $('payDate').value,
+      amount: $('amount').value,
+      contractDate: $('contractDate').value,
+      ownerPayDate: $('ownerPayDate').value,
+      payMethod: $('payMethod').value,
+      billIssueDate: $('billIssueDate').value,
+      billMaturity: $('billMaturity').value,
+      altMaturity: $('altMaturity').value,
+      altRate: $('altRate').value
+    };
+  }
+
+  var INITIAL = '<p class="result-sub">날짜와 금액을 입력하고 <b>‘지급기한·지연이자 계산하기’</b>를 누르면 법정 지급기한·초과 일수·현행 연 15.5% 지연이자가 여기에 표시됩니다.</p>';
+
+  function render() {
+    var r = computeSubcontract(readInput());
+    if (r.error) {
+      out.innerHTML = '<div class="notice notice-danger"><strong>' + esc(r.error) + '</strong></div>';
+      return;
+    }
+    var html = '';
+    if (r.overdueDays > 0) {
+      html += '<div class="big-result bad">' + r.overdueDays + '일 지연 <small>(지연이자 ' + won(r.delayInterest) + ')</small></div>';
+      html += '<div class="result-sub">법정 지급기한 ' + ymd(r.deadline) + ' · 지급(교부)일 ' + ymd(r.pay) + ' · 연 15.5% 적용</div>';
+    } else {
+      html += '<div class="big-result ok">기한 내 지급 <small>(지연이자 0원)</small></div>';
+      html += '<div class="result-sub">법정 지급기한 ' + ymd(r.deadline) + ' · 지급(교부)일 ' + ymd(r.pay) + '</div>';
+    }
+
+    html += '<div class="kv" style="margin-top:12px">';
+    html += kv('목적물 수령일', ymd(r.receive));
+    html += kv('수령일부터 60일째', ymd(r.sixtyDay));
+    html += kv('<b>법정 지급기한</b>', '<b>' + ymd(r.deadline) + '</b>' + (r.ownerUsed ? ' (발주자 준공금 수령일 + 15일 적용)' : (r.contractUsed ? ' (계약상 지급기일 적용)' : ' (수령일 + 60일)')));
+    if (r.method === 'cash') {
+      html += kv('초과 일수', r.overdueDays + '일');
+      html += kv('지연이자 (연 15.5%, 365일)', won(r.delayInterest), r.delayInterest > 0 ? 'minus' : 'plus');
+      html += kv('<b>청구 가능 금액</b>', '<b>' + won(r.totalClaim) + '</b>');
+    } else if (r.method === 'bill') {
+      html += kv('어음 교부일 · 만기일', ymd(r.pay) + ' · ' + ymd(r.maturity));
+      html += kv('초과 일수 (교부일 − 지급기한)', r.overdueDays + '일');
+      html += kv('지연이자 (연 15.5%)', won(r.delayInterest));
+      html += kv('할인료 기간', r.discountDays + '일 (' + ymd(r.discountStart) + ' ~ ' + ymd(r.maturity) + ')');
+      html += kv('어음 할인료 (연 7.5%)', won(r.discountFee));
+      html += kv('<b>합계 (지연이자 + 할인료)</b>', '<b>' + won(r.totalClaim) + '</b>');
+    } else {
+      html += kv('지급일 · 상환기일', ymd(r.pay) + ' · ' + ymd(r.altMaturity));
+      html += kv('초과 일수 (지급일 − 지급기한)', r.overdueDays + '일');
+      html += kv('지연이자 (연 15.5%)', won(r.delayInterest));
+      html += kv('수수료 기간', r.feeDays + '일 (' + ymd(r.feeStart) + ' ~ ' + ymd(r.altMaturity) + ')');
+      html += kv('어음대체결제 수수료 (' + r.altRate + '%)', won(r.altFee));
+      html += kv('<b>합계 (지연이자 + 수수료)</b>', '<b>' + won(r.totalClaim) + '</b>');
+    }
+    html += kv('하도급대금', won(r.amount));
+    html += '</div>';
+
+    if (r.overdueDays > 0) {
+      html += '<div class="notice notice-danger" style="margin-top:12px"><strong>연 15.5% 적용:</strong> 2026-12-23 현재 공정거래위원회 고시(제2018-21호)의 법정 지연이율은 연 15.5%이며, 이 계산에도 15.5%를 적용했습니다.</div>';
+    } else {
+      html += '<div class="notice notice-ok" style="margin-top:12px"><strong>기한 내 지급:</strong> 법정 지급기한 안에 지급하면 지연이자는 발생하지 않습니다. 다만 어음·어음대체결제라면 할인료·수수료가 별도로 발생합니다.</div>';
+    }
+    html += '<div class="notice notice-warn" style="margin-top:10px"><strong>참고:</strong> 초과 일수는 지급일 − 지급기한으로 단순 계산했고 원 단위 미만은 절사했습니다. 실제 청구 시 기산일·포함일과 어음 할인료·약정 수수료율을 계약서·금융기관 자료로 확인하세요.</div>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  ['receiveDate', 'payDate', 'amount', 'contractDate', 'ownerPayDate', 'billIssueDate', 'billMaturity', 'altMaturity', 'altRate'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('exampleBtn').addEventListener('click', function () {
+    $('receiveDate').value = '2026-10-01';
+    $('payDate').value = '2026-12-15';
+    $('amount').value = '30000000';
+    $('contractDate').value = '';
+    $('ownerPayDate').value = '';
+    $('payMethod').value = 'cash';
+    $('billIssueDate').value = '2026-12-15';
+    $('billMaturity').value = '2027-03-15';
+    $('altMaturity').value = '2027-03-15';
+    $('altRate').value = '4.5';
+    showMethod();
+    render();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  showMethod();
+  render();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여권 6개월 룰 체크 — 나라별로 몇 개월 남아야 입국되나</title>
+<meta name="description" content="가는 나라와 귀국일을 넣으면 여권이 6개월·3개월(셰겐은 출국일 기준)·체류기간 기준을 충족하는지 판정합니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/">
+<!-- Google tag (gtag.js) — GA4 방문 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="여권 6개월 룰 체크 — 나라별로 몇 개월 남아야 입국되나">
+<meta property="og:description" content="가는 나라와 귀국일을 넣으면 여권이 6개월·3개월(셰겐은 출국일 기준)·체류기간 기준을 충족하는지 판정합니다.">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "WebApplication",
+  "SoftwareApplication"
+ ],
+ "name": "국가별 여권 잔여 유효기간 체커",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "description": "가는 나라와 귀국일을 넣으면 여권이 6개월·3개월(셰겐은 출국일 기준)·체류기간 기준을 충족하는지 판정합니다.",
+ "featureList": [
+  "20개 국가·지역 여권 잔여 유효기간 요건 판정",
+  "입국일 기준 6개월·출국일 기준 3개월·체류기간·150일·솅겐 10년 룰 적용",
+  "출발일·귀국일·여권 만료일·발급일 입력으로 충족·아슬아슬·부족 판정",
+  "국가별 필요 만료일과 여유·부족 일수 표시",
+  "모든 계산 브라우저 로컬 처리"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "일본도 여권 6개월 이상 남아야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 일본은 입국에 필요한 여권 잔여 유효기간을 별도로 정하고 있지 않습니다. 체류 예정기간보다 유효기간이 더 많이 남은 여권을 권장합니다. 다만 경유국 기준이나 항공사 탑승 기준은 다를 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "셰겐 지역은 입국일 기준 3개월인가요, 출국일 기준 3개월인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "솅겐 지역 최종 출국일 기준 3개월 이상입니다. 여기에 입국일 기준 최근 10년 이내에 발급된 여권이어야 한다는 요건이 함께 붙습니다. 이 계산기는 발급일을 입력하면 두 조건을 모두 확인합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "필리핀은 왜 ‘입국일 기준 6개월’과 ‘체류 종료일 + 6개월’이 다르게 나오나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "주한 필리핀대사관·필리핀 관광부는 입국일 기준 6개월 이상을 안내하지만, 항공사나 현장에서 체류 종료일 이후 6개월을 요구하는 경우가 있습니다. 더 엄격한 기준에 맞추는 것이 안전하므로, 이 계산기는 입국일 기준으로 판정한 뒤 필리핀 안내에서 더 엄격한 확인을 권고합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "여권 발급일은 왜 필요한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "솅겐 지역은 잔여 유효기간 3개월 외에 ‘입국일 기준 최근 10년 이내 발급된 여권’이어야 합니다. 오래 전에 발급받아 만료일이 10년을 넘긴 여권은 잔여기간이 남아도 거부될 수 있습니다. 발급일을 입력하면 10년 요건도 판정합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "항공기는 출발일 기준인가요, 도착일 기준인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "나라마다 다릅니다. 입국일 기준 국가(베트남·태국·싱가포르·대만 등)는 현지 공항에 도착하는 날을 기준으로 하고, 출국일 기준(솅겐·홍콩·뉴질랜드)은 그 나라를 떠나는 날을 기준으로 합니다. 이 계산기는 입국일을 출발일 다음 날로, 현지 출국일을 귀국일로 보수적으로 계산합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 결과만 믿고 출국해도 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 국가별 규정은 예고 없이 바뀌고, 최종 입국 허가는 현지 출입국 심사관, 탑승 허가는 항공사가 판단합니다. 출국 전 외교부 해외안전여행(0404.go.kr)과 해당국 대사관·항공사에서 한 번 더 확인하세요."
+   }
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+input[type=range]{width:100%;min-height:44px;height:44px;margin:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:460px){.grid-2.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 비교 카드 */
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cmp-card h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmp-card.best{border-color:#7fd0c3;background:#f3fbf9}
+.cmp-card.fail{border-color:#f0b4ae;background:#fdf6f5}
+.cmp-line{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0;flex-wrap:wrap}
+.cmp-line span:first-child{color:var(--muted)}
+.cmp-line span:last-child{font-weight:700;margin-left:auto;text-align:right}
+.cmp-line.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.cmp-line.total span:last-child{font-size:15px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-fail{background:var(--danger-soft);color:var(--danger)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-wait{background:#eef1f7;color:var(--muted)}
+
+/* 표(간단) */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.nowrap{white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checklist li{background:#f7f9fd;border-radius:10px;padding:8px 11px;font-size:14px;display:flex;gap:8px}
+.checklist li::before{content:"☐";font-weight:800;color:var(--brand);flex:0 0 auto}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{padding:8px 11px;border-radius:10px;font-size:14px;background:#f7f9fd}
+.checks li.ok{background:var(--ok-soft);color:#085c3d}
+.checks li.bad{background:var(--danger-soft);color:#8c1d16}
+.checks li.wait{background:var(--warn-soft);color:#6b4504}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>국가별 여권 잔여 유효기간 체커</span>
+  </nav>
+  <h1>여권 유효기간 체커 — 6개월인 줄 알았는데 국가마다 다르다</h1>
+  <p class="lead">가는 나라와 귀국일을 넣으면 여권이 6개월·3개월(셰겐은 출국일 기준)·체류기간 기준을 충족하는지 판정합니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>여행지</b>를 고르고 <b>출발일·귀국일·여권 만료일</b>을 입력합니다. 솅겐 지역은 <b>발급일</b>도 확인합니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">빠른 선택 버튼(일본·베트남·태국·필리핀·솅겐·미국)으로 인기 여행지를 바로 고를 수 있습니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>‘여권 유효기간 판정하기’</b>를 누르면 필요한 만료일, 여유·부족 일수, 국가별 기준과 주의사항이 표시됩니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+
+    <h2 class="card-title">여행지 · 날짜 · 여권 정보 입력</h2>
+    <form id="passportForm" novalidate>
+      <div class="chips" id="countryChips" style="margin-bottom:10px" aria-label="인기 여행지 빠른 선택">
+        <button type="button" class="chip" data-country="jp" aria-pressed="false">일본</button>
+        <button type="button" class="chip" data-country="vn" aria-pressed="true">베트남</button>
+        <button type="button" class="chip" data-country="th" aria-pressed="false">태국</button>
+        <button type="button" class="chip" data-country="ph" aria-pressed="false">필리핀</button>
+        <button type="button" class="chip" data-country="schengen" aria-pressed="false">솅겐</button>
+        <button type="button" class="chip" data-country="us" aria-pressed="false">미국</button>
+      </div>
+      <div class="field">
+        <label for="countrySelect">여행지 (국가·지역)</label>
+        <select id="countrySelect">
+          <option value="jp">일본</option>
+          <option value="th">태국</option>
+          <option value="vn" selected>베트남</option>
+          <option value="sg">싱가포르</option>
+          <option value="tw">대만</option>
+          <option value="ph">필리핀</option>
+          <option value="my">말레이시아</option>
+          <option value="id">인도네시아(발리 포함)</option>
+          <option value="cn">중국(본토)</option>
+          <option value="hk">홍콩</option>
+          <option value="mo">마카오</option>
+          <option value="us">미국(ESTA)</option>
+          <option value="ca">캐나다</option>
+          <option value="gb">영국</option>
+          <option value="au">호주</option>
+          <option value="nz">뉴질랜드</option>
+          <option value="schengen">솅겐 지역(프랑스·독일·스페인·이탈리아 등 29개국)</option>
+          <option value="ae">아랍에미리트(두바이 등)</option>
+          <option value="in">인도</option>
+          <option value="tr">튀르키예</option>
+        </select>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="departDate">출발일 (한국 출국일)</label>
+          <input id="departDate" type="date" value="2027-01-10">
+        </div>
+        <div class="field">
+          <label for="returnDate">귀국일 (한국 도착일)</label>
+          <input id="returnDate" type="date" value="2027-01-17">
+        </div>
+      </div>
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="expiryDate">여권 만료일</label>
+          <input id="expiryDate" type="date" value="2027-07-20">
+          <span class="hint">여권 사진 면의 ‘기간만료일’</span>
+        </div>
+        <div class="field">
+          <label for="issueDate">여권 발급일 <span class="mini">(선택 · 솅겐 10년 룰)</span></label>
+          <input id="issueDate" type="date" value="2017-06-01">
+        </div>
+      </div>
+      <p class="hint" style="margin-top:-4px">입국일 기준 국가는 항공편 도착 가능성을 감안해 <b>출발일 다음 날</b>을 입국일로 보고, 현지 출국일은 <b>귀국일</b>로 보수적으로 계산합니다. 같은 날 도착하는 항공편이라면 여유가 하루 더 있습니다.</p>
+      <button type="submit" id="calcBtn" class="btn btn-primary btn-block">여권 유효기간 판정하기</button>
+    </form>
+    <div class="notice notice-info" style="margin-top:12px">
+      <strong>확인 시점 2026-12-23:</strong> 각국 공식 안내와 외교부 해외안전여행 출입국정보를 기준으로 정리했습니다. 규정과 항공사 탑승 기준은 예고 없이 바뀔 수 있으니 출국 전 목적지·경유지 대사관과 항공사에서 재확인하세요.
+    </div>
+
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+
+    <h2 class="card-title">판정 결과</h2>
+    <div id="passportResult" aria-live="polite">
+      <p class="result-sub">여행지와 날짜를 입력하고 <b>‘여권 유효기간 판정하기’</b>를 누르면 필요한 만료일과 충족 여부가 여기에 표시됩니다.</p>
+    </div>
+
+    </section>
+  </div>
+
+
+  <section class="card info">
+    <h2>국가·지역별 여권 잔여 유효기간 (대한민국 일반여권·단기 무비자 기준)</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>국가·지역</th><th>필요한 잔여기간</th><th>기산일</th></tr></thead>
+        <tbody>
+          <tr><td>일본</td><td>체류 기간 동안 유효(별도 잔여기간 없음)</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>태국</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>베트남</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>싱가포르</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>대만</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>필리핀</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>말레이시아</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>인도네시아(발리 포함)</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>중국(본토)</td><td>입국일 기준 6개월 이상 권장</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>홍콩</td><td>현지 출국일 기준 1개월 이상</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>마카오</td><td>현지 출국일 기준 3개월 이상</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>미국(ESTA)</td><td>체류 기간 동안 유효(한국은 6개월 룰 면제)</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>캐나다</td><td>체류 기간 동안 유효(6개월 이상 권장)</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>영국</td><td>체류 기간 전체 동안 유효</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>호주</td><td>체류 기간 동안 유효(별도 최소 잔여기간 없음)</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>뉴질랜드</td><td>현지 출국일 기준 3개월 이상</td><td>현지 출국일(귀국일)</td></tr>
+          <tr><td>솅겐 지역(프랑스·독일·스페인·이탈리아 등 29개국)</td><td>현지 출국일 기준 3개월 이상 + 입국일 기준 최근 10년 이내 발급</td><td>솅겐 최종 출국일(귀국일)</td></tr>
+          <tr><td>아랍에미리트(두바이 등)</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>인도</td><td>입국일 기준 6개월 이상</td><td>입국일(출발일+1일)</td></tr>
+          <tr><td>튀르키예</td><td>입국일 기준 150일 이상</td><td>입국일(출발일+1일)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">출처: 외교부 해외안전여행(0404.go.kr) 국가·지역별 출입국정보, 외교부 솅겐협약 안내, 주스페인 대한민국 대사관(2026-02-11), 주오사카 대한민국 총영사관(2026-11-25), 주부산 일본국 총영사관, 주말레이시아 대한민국 대사관, 싱가포르 ICA, 대만 BOCA, 미국 CBP(2025-12-18), GOV.UK, 캐나다·호주·뉴질랜드 정부 안내 — 2026-12-23 기준.</p>
+
+    <h3>기준일이 입국일인지, 출국일인지 헷갈릴 때</h3>
+    <ul>
+      <li><strong>입국일 기준 6개월</strong> — 베트남·태국·싱가포르·대만·필리핀·말레이시아·인도네시아·중국·인도·아랍에미리트. 현지 공항에 도착하는 날부터 6개월이 남아야 합니다. 밤 비행기로 다음 날 도착하면 그 날이 기준입니다.</li>
+      <li><strong>출국일 기준 3개월</strong> — 솅겐 29개국, 뉴질랜드. 그 나라를 떠나는 날부터 3개월이 남아야 합니다.</li>
+      <li><strong>출국일 기준 1개월</strong> — 홍콩. 마카오는 출국일 기준 3개월(90일)입니다.</li>
+      <li><strong>체류 기간 동안 유효</strong> — 일본·미국·캐나다·영국·호주. 별도 잔여기간 없이 귀국일까지 유효하면 되지만, 항공사는 더 보수적으로 볼 수 있습니다.</li>
+      <li><strong>튀르키예</strong> — 입국일 기준 150일. 6개월로 반올림해 보는 것이 안전합니다.</li>
+    </ul>
+
+    <h3>여권이 모자랄 때</h3>
+    <ul>
+      <li>유효기간이 기준에 못 미치면 출국 전에 <b>여권을 재발급</b>하는 것이 원칙입니다. 항공사는 체크인 단계에서 목적지 요건을 확인하고 탑승을 거부할 수 있습니다.</li>
+      <li>급하면 대사관·영사관의 <b>긴급여권(단수여권)</b>을 신청할 수 있지만, 국가별로 인정 여부와 조건이 다르고 무비자 입국이 안 되는 나라도 있습니다.</li>
+      <li><strong>경유국</strong>의 여권 유효기간 규정도 함께 적용될 수 있으니, 직항이 아니면 경유지 요건을 확인하세요.</li>
+      <li>여권이 훼손·낙서되었거나 빈 사증면이 부족해도 유효기간과 별개로 입국이 거부될 수 있습니다.</li>
+      <li>전자여행허가(ESTA·eTA·ETA·NZeTA)와 입국신고(SG Arrival Card·TDAC·MDAC)는 여권과 별도로 확인해야 하며, 여권을 새로 발급받으면 재신청이 필요한 경우가 있습니다.</li>
+    </ul>
+  </section>
+
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 일본도 여권 6개월 이상 남아야 하나요?</summary><p>아니요. 일본은 입국에 필요한 여권 잔여 유효기간을 별도로 정하고 있지 않습니다. 체류 예정기간보다 유효기간이 더 많이 남은 여권을 권장합니다. 다만 경유국 기준이나 항공사 탑승 기준은 다를 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 셰겐 지역은 입국일 기준 3개월인가요, 출국일 기준 3개월인가요?</summary><p>솅겐 지역 최종 출국일 기준 3개월 이상입니다. 여기에 입국일 기준 최근 10년 이내에 발급된 여권이어야 한다는 요건이 함께 붙습니다. 이 계산기는 발급일을 입력하면 두 조건을 모두 확인합니다.</p></details>
+    <details class="faq-item"><summary>Q. 필리핀은 왜 ‘입국일 기준 6개월’과 ‘체류 종료일 + 6개월’이 다르게 나오나요?</summary><p>주한 필리핀대사관·필리핀 관광부는 입국일 기준 6개월 이상을 안내하지만, 항공사나 현장에서 체류 종료일 이후 6개월을 요구하는 경우가 있습니다. 더 엄격한 기준에 맞추는 것이 안전하므로, 이 계산기는 입국일 기준으로 판정한 뒤 필리핀 안내에서 더 엄격한 확인을 권고합니다.</p></details>
+    <details class="faq-item"><summary>Q. 여권 발급일은 왜 필요한가요?</summary><p>솅겐 지역은 잔여 유효기간 3개월 외에 ‘입국일 기준 최근 10년 이내 발급된 여권’이어야 합니다. 오래 전에 발급받아 만료일이 10년을 넘긴 여권은 잔여기간이 남아도 거부될 수 있습니다. 발급일을 입력하면 10년 요건도 판정합니다.</p></details>
+    <details class="faq-item"><summary>Q. 항공기는 출발일 기준인가요, 도착일 기준인가요?</summary><p>나라마다 다릅니다. 입국일 기준 국가(베트남·태국·싱가포르·대만 등)는 현지 공항에 도착하는 날을 기준으로 하고, 출국일 기준(솅겐·홍콩·뉴질랜드)은 그 나라를 떠나는 날을 기준으로 합니다. 이 계산기는 입국일을 출발일 다음 날로, 현지 출국일을 귀국일로 보수적으로 계산합니다.</p></details>
+    <details class="faq-item"><summary>Q. 이 결과만 믿고 출국해도 되나요?</summary><p>아니요. 국가별 규정은 예고 없이 바뀌고, 최종 입국 허가는 현지 출입국 심사관, 탑승 허가는 항공사가 판단합니다. 출국 전 외교부 해외안전여행(0404.go.kr)과 해당국 대사관·항공사에서 한 번 더 확인하세요.</p></details>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 외교부 해외안전여행(0404.go.kr) 국가·지역별 출입국정보, 외교부 솅겐협약 안내, 주스페인 대한민국 대사관(2026-02-11), 주오사카 대한민국 총영사관(2026-11-25), 주부산 일본국 총영사관, 주말레이시아 대한민국 대사관, 싱가포르 ICA, 대만 BOCA, 미국 CBP(2025-12-18), GOV.UK 등 — 2026-12-23 기준</p>
+    <p class="disclaimer"><strong>면책</strong> 각국 출입국 심사와 항공사 탑승 수속의 최종 판단이 우선합니다. 여권 유효기간 규정은 예고 없이 바뀔 수 있으니 출국 전 외교부 해외안전여행·대사관·항공사에서 재확인하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 페이지 방문 통계는 Google Analytics(GA4)로만 익명 수집되며, 입력값은 분석 도구로 전송되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<script>
+
+/* ==CORE_START== */
+var PASSPORT_COUNTRIES = [{"key": "jp", "name": "일본", "short": "일본", "rule": "stay", "months": 0, "days": 0, "ruleLabel": "체류 기간 동안 유효(별도 잔여기간 없음)", "basisLabel": "현지 출국일(귀국일)", "tableNote": "별도 잔여기간 규정 없음 · 체류 기간 유효", "note": "일본은 입국에 필요한 여권 잔여 유효기간을 별도로 정하고 있지 않습니다. 체류 예정기간보다 유효기간이 더 많이 남은 여권을 권장합니다(주부산 일본국 총영사관 Q&A, 주오사카 대한민국 총영사관 2026-11-25 안내)."}, {"key": "th", "name": "태국", "short": "태국", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "태국 외교부·주한 태국대사관은 무비자 입국 시 6개월 이상 유효한 여권과 왕복 항공권을 요구합니다. 2026-09-15부터 TDAC(전자입국신고)를 확인하세요. 한국은 한-태 사증면제협정으로 90일까지 체류할 수 있습니다."}, {"key": "vn", "name": "베트남", "short": "베트남", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "외교부 해외안전여행과 주베트남 대한민국 대사관은 입국일 기준 6개월 이상 유효한 여권을 요구합니다. 한국 일반여권은 2025-03-15~2028-03-14 45일 무비자이며, 긴급여권으로는 무비자 입국이 되지 않습니다."}, {"key": "sg", "name": "싱가포르", "short": "싱가포르", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "싱가포르 출입국관리청(ICA)은 입국 시 최소 6개월 이상 유효한 여권을 요구합니다. SG Arrival Card를 입국 전 온라인으로 제출하세요."}, {"key": "tw", "name": "대만", "short": "대만", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "대만 외교부 영사사무국(BOCA)은 무비자 입국 시 입국(입경)일 기준 6개월 이상 유효한 여권을 요구합니다. 한국 국적자는 90일 무비자이며, 귀국·제3국행 항공권이 필요합니다."}, {"key": "ph", "name": "필리핀", "short": "필리핀", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "주한 필리핀대사관·필리핀 관광부는 입국일 기준 6개월 이상 유효한 여권을 안내합니다. 다만 항공사·현장에서 ‘체류 종료일 + 6개월’을 요구하는 경우도 있어 더 엄격한 기준으로 준비하는 것이 안전합니다."}, {"key": "my", "name": "말레이시아", "short": "말레이시아", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 필수 · 입국일", "note": "주말레이시아 대한민국 대사관은 말레이시아 입국 시 여권 유효기간이 6개월 이상 남아 있어야 한다고 안내합니다. 귀국 항공권도 지참하세요."}, {"key": "id", "name": "인도네시아(발리 포함)", "short": "인도네시아", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "외교부 해외안전여행은 인도네시아 도착비자 준비 서류로 6개월 이상 남은 여권을 안내합니다. 빈 사증면이 필요합니다."}, {"key": "cn", "name": "중국(본토)", "short": "중국", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상 권장", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 권장 · 입국일", "note": "외교부 출입국정보는 중국 입국 시 체류 예정기간 이상의 유효기간을 요구하면서 6개월 이상을 강력 권장합니다. 비자 신청 시에는 6개월 이상이 필요합니다. 한국은 30일 한시 무비자(2028-12-31까지)입니다."}, {"key": "hk", "name": "홍콩", "short": "홍콩", "rule": "exit_months", "months": 1, "days": 0, "ruleLabel": "현지 출국일 기준 1개월 이상", "basisLabel": "현지 출국일(귀국일)", "tableNote": "1개월 이상 · 현지 출국일", "note": "홍콩은 체류 기간을 제외하고 체류 마지막 날(현지 출국일) 기준 1개월 이상 남은 여권을 요구합니다(외교부 출입국정보). 긴급여권은 3개월 이상이 필요합니다. 90일 무비자."}, {"key": "mo", "name": "마카오", "short": "마카오", "rule": "exit_months", "months": 3, "days": 0, "ruleLabel": "현지 출국일 기준 3개월 이상", "basisLabel": "현지 출국일(귀국일)", "tableNote": "3개월 이상 · 현지 출국일", "note": "마카오 정부 안내는 ‘예정 체류기간 + 90일’ 기준입니다. 일부 여행 사이트의 ‘1개월’ 기준은 공식 안내와 다릅니다. 90일 무비자."}, {"key": "us", "name": "미국(ESTA)", "short": "미국", "rule": "stay", "months": 0, "days": 0, "ruleLabel": "체류 기간 동안 유효(한국은 6개월 룰 면제)", "basisLabel": "현지 출국일(귀국일)", "tableNote": "체류 기간 유효 · 6개월 룰 면제국", "note": "미국은 원칙적으로 체류 기간 이후 6개월을 요구하지만, 한국은 면제국(미국 CBP Six-Month Validity Update, 2025-12-18)으로 체류 기간 동안만 유효하면 됩니다. ESTA는 새 여권을 받으면 다시 신청해야 합니다."}, {"key": "ca", "name": "캐나다", "short": "캐나다", "rule": "stay", "months": 0, "days": 0, "ruleLabel": "체류 기간 동안 유효(6개월 이상 권장)", "basisLabel": "현지 출국일(귀국일)", "tableNote": "체류 기간 유효 · eTA 필요", "note": "캐나다는 체류 기간 동안 여권이 유효하면 됩니다. 6개월 이상 여유를 권장하며, 항공편으로 입국하는 한국 국적자는 eTA가 필요합니다."}, {"key": "gb", "name": "영국", "short": "영국", "rule": "stay", "months": 0, "days": 0, "ruleLabel": "체류 기간 전체 동안 유효", "basisLabel": "현지 출국일(귀국일)", "tableNote": "체류 기간 유효 · ETA 필요", "note": "영국은 체류 기간을 넘는 최소 잔여 유효기간 요건이 없습니다. 2026-02-25부터 한국 국적자도 전자여행허가(ETA)가 필요합니다."}, {"key": "au", "name": "호주", "short": "호주", "rule": "stay", "months": 0, "days": 0, "ruleLabel": "체류 기간 동안 유효(별도 최소 잔여기간 없음)", "basisLabel": "현지 출국일(귀국일)", "tableNote": "체류 기간 유효 · ETA/비자", "note": "호주는 별도 최소 잔여 유효기간 규정 없이 체류 기간 동안 유효하면 됩니다. ETA 또는 비자가 필요합니다."}, {"key": "nz", "name": "뉴질랜드", "short": "뉴질랜드", "rule": "exit_months", "months": 3, "days": 0, "ruleLabel": "현지 출국일 기준 3개월 이상", "basisLabel": "현지 출국일(귀국일)", "tableNote": "3개월 이상 · 현지 출국일", "note": "뉴질랜드는 예정된 출국일 이후 3개월 이상 유효한 여권을 요구합니다(자국에 뉴질랜드 대사관이 있으면 1개월). NZeTA가 필요합니다."}, {"key": "schengen", "name": "솅겐 지역(프랑스·독일·스페인·이탈리아 등 29개국)", "short": "솅겐 지역", "rule": "schengen", "months": 3, "days": 0, "ruleLabel": "현지 출국일 기준 3개월 이상 + 입국일 기준 최근 10년 이내 발급", "basisLabel": "솅겐 최종 출국일(귀국일)", "tableNote": "3개월 이상 + 최근 10년 내 발급 · 출국일", "note": "솅겐 지역 최종 출국일 기준 최소 3개월 이상 유효하고, 입국일 기준 최근 10년 이내 발급된 여권이어야 합니다(외교부 해외안전여행 솅겐협약 안내, 주스페인 대한민국 대사관 2026-02-11). 루마니아·불가리아를 포함한 29개국이 적용되며, 비솅겐국 국민은 최종 출국일 기준 이전 180일 이내 90일까지 체류할 수 있습니다."}, {"key": "ae", "name": "아랍에미리트(두바이 등)", "short": "아랍에미리트", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "아랍에미리트 도착비자 방문객은 입국일 기준 6개월 이상 유효한 여권과 빈 사증면 2쪽 이상이 필요합니다."}, {"key": "in", "name": "인도", "short": "인도", "rule": "entry_months", "months": 6, "days": 0, "ruleLabel": "입국일 기준 6개월 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "6개월 이상 · 입국일", "note": "인도는 입국일 기준 6개월 이상 유효한 여권과 빈 사증면 2쪽 이상을 요구합니다. 전자비자 신청 시점에도 6개월 이상 유효해야 합니다."}, {"key": "tr", "name": "튀르키예", "short": "튀르키예", "rule": "entry_days", "months": 0, "days": 150, "ruleLabel": "입국일 기준 150일 이상", "basisLabel": "입국일(출발일+1일)", "tableNote": "150일 이상 · 입국일", "note": "튀르키예는 입국일 기준 최소 150일 이상 유효한 여권과 빈 사증면 1쪽 전체를 요구합니다. 일부 자료는 6개월로 반올림하므로 6개월 여유를 두는 것이 안전합니다."}];
+var PASSPORT_BASIS_DATE = '2026-12-23';
+
+function isoToUTC(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return null;
+  var p = str.split('-');
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+function ymd(dt) {
+  var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+  return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+}
+function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function addDays(dt, n) { return new Date(dt.getTime() + n * 86400000); }
+function addMonthsClamped(dt, k) {
+  var y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+  var total = y * 12 + m + k;
+  var ny = Math.floor(total / 12), nm = total - ny * 12;
+  var nd = Math.min(d, daysInMonth(ny, nm + 1));
+  return new Date(Date.UTC(ny, nm, nd));
+}
+function addYearsClamped(dt, k) { return addMonthsClamped(dt, k * 12); }
+function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+function findCountry(key) {
+  for (var i = 0; i < PASSPORT_COUNTRIES.length; i++) if (PASSPORT_COUNTRIES[i].key === key) return PASSPORT_COUNTRIES[i];
+  return null;
+}
+
+function computePassport(input) {
+  var depart = isoToUTC(input.departDate);
+  if (!depart) return { error: '출발일을 올바르게 입력해 주세요.' };
+  var ret = isoToUTC(input.returnDate);
+  if (!ret) return { error: '귀국일을 올바르게 입력해 주세요.' };
+  if (ret.getTime() < depart.getTime()) return { error: '귀국일은 출발일보다 앞설 수 없습니다.' };
+  var expiry = isoToUTC(input.expiryDate);
+  if (!expiry) return { error: '여권 만료일을 올바르게 입력해 주세요.' };
+  var issue = input.issueDate ? isoToUTC(input.issueDate) : null;
+  if (input.issueDate && !issue) return { error: '여권 발급일을 올바르게 입력해 주세요.' };
+  if (issue && issue.getTime() > expiry.getTime()) return { error: '여권 발급일은 만료일보다 앞서야 합니다.' };
+  var country = findCountry(input.country);
+  if (!country) return { error: '여행지를 선택해 주세요.' };
+
+  var entry = addDays(depart, 1);
+  var exit = ret;
+  var requiredDate, basisDate;
+  if (country.rule === 'stay') {
+    requiredDate = exit; basisDate = exit;
+  } else if (country.rule === 'entry_months') {
+    requiredDate = addMonthsClamped(entry, country.months); basisDate = entry;
+  } else if (country.rule === 'entry_days') {
+    requiredDate = addDays(entry, country.days); basisDate = entry;
+  } else if (country.rule === 'exit_months') {
+    requiredDate = addMonthsClamped(exit, country.months); basisDate = exit;
+  } else if (country.rule === 'schengen') {
+    requiredDate = addMonthsClamped(exit, 3); basisDate = exit;
+  } else {
+    return { error: '알 수 없는 판정 유형입니다.' };
+  }
+
+  var marginDays = diffDays(requiredDate, expiry);
+  var ok = expiry.getTime() >= requiredDate.getTime();
+  var issueOk = null;
+  var issueLimit = null;
+  var needsIssueCheck = false;
+  if (country.rule === 'schengen') {
+    issueLimit = addYearsClamped(entry, -10);
+    if (issue) {
+      issueOk = issue.getTime() >= issueLimit.getTime();
+      if (!issueOk) ok = false;
+    } else {
+      needsIssueCheck = true;
+    }
+  }
+  var status = !ok ? 'fail' : (marginDays <= 7 ? 'tight' : 'ok');
+  var basis = isoToUTC(PASSPORT_BASIS_DATE);
+  return {
+    countryKey: country.key, countryName: country.name, rule: country.rule,
+    ruleLabel: country.ruleLabel, basisLabel: country.basisLabel, note: country.note,
+    depart: depart, returnDate: ret, entry: entry, exit: exit,
+    expiry: expiry, issue: issue, requiredDate: requiredDate, basisDate: basisDate,
+    marginDays: marginDays, shortfallDays: marginDays < 0 ? -marginDays : 0,
+    status: status, ok: ok, issueOk: issueOk, issueLimit: issueLimit, needsIssueCheck: needsIssueCheck,
+    remainingFromBasis: diffDays(basis, expiry),
+    remainingFromEntry: diffDays(entry, expiry),
+    remainingFromExit: diffDays(exit, expiry)
+  };
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    PASSPORT_COUNTRIES: PASSPORT_COUNTRIES, PASSPORT_BASIS_DATE: PASSPORT_BASIS_DATE,
+    isoToUTC: isoToUTC, ymd: ymd, addDays: addDays, addMonthsClamped: addMonthsClamped,
+    addYearsClamped: addYearsClamped, diffDays: diffDays, findCountry: findCountry,
+    computePassport: computePassport
+  };
+}
+/* ==CORE_END== */
+
+</script>
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('passportForm'), out = $('passportResult');
+  var countrySel = $('countrySelect');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#countryChips .chip'));
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function kv(k, v, cls) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function syncChips() {
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-country') === countrySel.value ? 'true' : 'false');
+    });
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      countrySel.value = c.getAttribute('data-country');
+      syncChips();
+      render();
+    });
+  });
+  countrySel.addEventListener('change', function () { syncChips(); render(); });
+
+  function readInput() {
+    return {
+      country: countrySel.value,
+      departDate: $('departDate').value,
+      returnDate: $('returnDate').value,
+      expiryDate: $('expiryDate').value,
+      issueDate: $('issueDate').value
+    };
+  }
+
+  var INITIAL = '<p class="result-sub">여행지와 날짜를 입력하고 <b>‘여권 유효기간 판정하기’</b>를 누르면 필요한 만료일과 충족 여부가 여기에 표시됩니다.</p>';
+
+  function render() {
+    var r = computePassport(readInput());
+    if (r.error) {
+      out.innerHTML = '<div class="notice notice-danger"><strong>' + esc(r.error) + '</strong></div>';
+      return;
+    }
+    var html = '';
+    if (r.status === 'ok') {
+      html += '<div class="big-result ok">충족 <small>(여유 ' + r.marginDays + '일)</small></div>';
+    } else if (r.status === 'tight') {
+      html += '<div class="big-result warn">아슬아슬 <small>(여유 ' + r.marginDays + '일)</small></div>';
+    } else {
+      html += '<div class="big-result bad">부족 <small>(' + r.shortfallDays + '일 부족)</small></div>';
+    }
+    html += '<div class="result-sub">' + esc(r.countryName) + ' · ' + esc(r.ruleLabel) + '</div>';
+
+    html += '<div class="kv" style="margin-top:12px">';
+    html += kv('적용 기준일 (' + r.basisLabel + ')', ymd(r.basisDate));
+    html += kv('<b>필요한 여권 만료일</b>', '<b>' + ymd(r.requiredDate) + ' 이후</b>');
+    html += kv('내 여권 만료일', ymd(r.expiry));
+    if (r.marginDays >= 0) html += kv('기준 대비 여유', '+' + r.marginDays + '일', r.marginDays <= 7 ? 'warn' : 'plus');
+    else html += kv('기준 대비 부족', '−' + r.shortfallDays + '일', 'minus');
+    html += kv('기준일 2026-12-23부터 남은 유효기간', r.remainingFromBasis + '일');
+    html += kv('현지 입국일(' + ymd(r.entry) + ') 기준 잔여', r.remainingFromEntry + '일');
+    html += kv('현지 출국일(' + ymd(r.exit) + ') 기준 잔여', r.remainingFromExit + '일');
+    if (r.rule === 'schengen') {
+      if (r.issue) {
+        html += kv('발급일 · 10년 룰', ymd(r.issue) + ' · ' + (r.issueOk ? '통과' : '10년 초과로 불충족') + ' (' + ymd(r.issueLimit) + ' 이후 발급 필요)', r.issueOk ? 'plus' : 'minus');
+      } else {
+        html += kv('발급일 · 10년 룰', '발급일 미입력 — 입국일 기준 ' + ymd(r.issueLimit) + ' 이후 발급 여부를 확인하세요', 'warn');
+      }
+    }
+    html += '</div>';
+
+    var act = '';
+    if (r.status === 'fail') {
+      act = '<strong>필요한 조치:</strong> 기준에 미달합니다. 출국 전 여권을 재발급하세요. 급하면 대사관·영사관의 긴급여권 인정 여부를 확인해야 하며, 경유국·항공사 기준도 함께 확인하세요.';
+    } else if (r.status === 'tight') {
+      act = '<strong>필요한 조치:</strong> 규정은 충족하지만 여유가 7일 이내입니다. 항공편 지연·일정 변경으로 기준을 잃을 수 있으니 여권 재발급을 권장합니다.';
+    } else {
+      act = '<strong>필요한 조치:</strong> 규정상 기준은 충족합니다. 다만 최종 입국은 현지 출입국 심사관, 탑승은 항공사가 판단하므로 출국 전 외교부 해외안전여행과 대사관·항공사에서 다시 확인하세요.';
+    }
+    var cls = r.status === 'fail' ? 'notice-danger' : (r.status === 'tight' ? 'notice-warn' : 'notice-ok');
+    html += '<div class="notice ' + cls + '" style="margin-top:12px">' + act + '</div>';
+    html += '<div class="notice notice-info" style="margin-top:10px"><strong>' + esc(r.countryName) + ' 안내:</strong> ' + esc(r.note) + '</div>';
+    if (r.needsIssueCheck) {
+      html += '<div class="notice notice-warn" style="margin-top:10px"><strong>발급일 확인:</strong> 솅겐 지역은 입국일 기준 최근 10년 이내 발급된 여권이어야 합니다. 발급일을 입력하면 이 요건도 판정해 드립니다.</div>';
+    }
+    html += '<div class="notice notice-warn" style="margin-top:10px"><strong>재확인 안내:</strong> 확인 시점 2026-12-23 기준이며, 각국 규정과 항공사 탑승 기준은 달라질 수 있습니다. 이 결과는 참고용이며 최종 확인은 외교부 해외안전여행·대사관·항공사가 기준입니다.</div>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  ['departDate', 'returnDate', 'expiryDate', 'issueDate'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('exampleBtn').addEventListener('click', function () {
+    countrySel.value = 'vn';
+    $('departDate').value = '2027-01-10';
+    $('returnDate').value = '2027-01-17';
+    $('expiryDate').value = '2027-07-20';
+    $('issueDate').value = '2017-06-01';
+    syncChips();
+    render();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  syncChips();
+  render();
+})();
+
+</script>
+</body>
+</html>
