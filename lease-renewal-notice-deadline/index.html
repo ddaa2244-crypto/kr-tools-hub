@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전월세 갱신 통지 기한 계산기 — 만료 2개월 전, 전입 14일까지</title>
+<meta name="description" content="계약 만료일을 넣으면 갱신거절 통지 마감, 계약갱신요구 기간, 전입신고 14일, 임대차 신고 30일, HUG 가입 시기를 한 달력으로 정리합니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="전월세 갱신 통지 기한 계산기 — 만료 2개월 전, 전입 14일까지">
+<meta property="og:description" content="계약 만료일을 넣으면 갱신거절 통지 마감, 계약갱신요구 기간, 전입신고 14일, 임대차 신고 30일, HUG 가입 시기를 한 달력으로 정리합니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"만료 2개월 전 통지를 놓치면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"임대인이 만료 6개월 전부터 2개월 전까지 갱신거절이나 조건변경 통지를 하지 않았고 임차인도 2개월 전까지 통지하지 않으면 같은 조건으로 2년 묵시적 갱신됩니다. 갱신된 뒤에도 임차인은 언제든 해지 통고를 할 수 있고, 임대인이 통고를 받은 날부터 3개월 뒤 계약이 끝납니다."}},
+{"@type":"Question","name":"계약갱신요구권은 언제까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"임대차 기간이 끝나기 6개월 전부터 2개월 전까지 행사할 수 있고 1회에 한해 2년 갱신을 요구할 수 있습니다. 정당한 사유(2기 차임 연체, 실거주, 재건축 등)가 없으면 임대인은 거절하지 못하며, 갱신 시 보증금과 차임은 5% 범위 안에서만 올릴 수 있습니다."}},
+{"@type":"Question","name":"전입신고와 확정일자는 언제 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"주민등록법 제16조에 따라 새 거주지에 전입한 날부터 14일 이내에 전입신고를 해야 합니다. 늦으면 5만원 이하 과태료가 붙습니다. 입주일(잔금일)에 전입신고를 하고 계약서를 가지고 주민센터에서 확정일자를 함께 받으면 대항력과 우선변제권을 갖춥니다."}},
+{"@type":"Question","name":"HUG 전세보증금반환보증 신청 기한은 언제까지인가요?","acceptedAnswer":{"@type":"Answer","text":"신규 전세계약은 잔금지급일과 전입신고일 중 늦은 날부터 전세계약기간의 1/2이 지나기 전까지, 갱신 계약은 갱신 계약기간의 1/2이 지나기 전까지 신청할 수 있습니다. 전입신고와 확정일자를 먼저 마쳐야 하며, 2026년 10월 30일 신청분부터 전세반환보증으로 이름과 제도가 일부 바뀌었습니다."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">함</span>생활도구함</a>
+    <nav class="site-nav" aria-label="무료 도구">
+      <a href="../">전체 도구</a>
+      <a href="../lease-renewal-notice-deadline/" aria-current="page">임대차 기한</a>
+      <a href="../vat-calculator/" class="opt">부가세</a>
+      <a href="../salary-after-tax-calculator/" class="opt">실수령액</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">생활도구함</a><span>/</span>임대차·이사</p>
+    <h1>임대차 갱신 타임라인 — 만료 2개월 전을 놓치면 계약이 이어진다</h1>
+    <p class="lead">계약 만료일을 넣으면 갱신거절 통지 마감, 계약갱신요구 기간, 전입신고 14일, 임대차 신고 30일, HUG 전세보증금반환보증 신청 마감까지 한 화면에 날짜와 D-day로 정리해 드립니다.</p>
+    <p class="basis-line">주택임대차보호법 현행(2026.1.2. 시행) · 국토교통부·HUG 안내 기준 · 확인일 2026-12-23 · 통지 기한이 주말·공휴일이면 다음 영업일로 보정합니다(2027년 공휴일까지 반영).</p>
+  </div>
+
+  <section class="panel no-print" aria-label="계약 날짜 입력">
+    <h2>계약 날짜</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="endDate">계약 만료일</label>
+        <input class="input" id="endDate" type="date">
+        <span class="hint">현재 살고 있는 집의 임대차 계약이 끝나는 날.</span>
+      </div>
+      <div class="field">
+        <label for="moveDate">잔금일 · 입주일 (새 계약 기준)</label>
+        <input class="input" id="moveDate" type="date">
+        <span class="hint">이사·입주하는 날. 전입 14일·임대차신고 30일·HUG 1/2 기준이 됩니다.</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="startDate">현재 계약 시작일</label>
+        <input class="input" id="startDate" type="date">
+        <span class="hint">계약 기간(보통 2년)을 계산할 때 씁니다. 모르면 그대로 두세요.</span>
+      </div>
+      <div class="field">
+        <span class="label">계약 체결 시점</span>
+        <label class="check"><input type="checkbox" id="after2020" checked> 2020년 12월 10일 이후 최초 체결·갱신 계약 (6~2개월 전 통지)</label>
+        <span class="hint">이 날짜 이전 계약은 6개월~1개월 전 규칙이 적용됩니다(체크를 풀어 보세요).</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="result-hero" aria-live="polite">
+    <div class="k">가장 먼저 확인할 기한</div>
+    <div class="fig"><b id="heroDday">—</b><span class="u" id="heroDate"></span></div>
+    <div class="sub" id="heroSub">—</div>
+    <div class="result-tiles">
+      <div><span>갱신거절·종료 통지 마감</span><b id="tNotice">—</b></div>
+      <div><span>전입신고 기한 (입주 + 14일)</span><b id="tMove">—</b></div>
+      <div><span>HUG 보증 신청 마감 (1/2)</span><b id="tHug">—</b></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="전체 타임라인">
+    <h2>전체 타임라인</h2>
+    <div class="tl" id="timeline"></div>
+    <div class="note" id="ruleNote"></div>
+  </section>
+
+  <section class="note">
+    <b>근거와 기준 (2026-12-23 확인)</b>
+    <ul>
+      <li><b>주택임대차보호법 제6조</b> — 임대인이 계약 만료 6개월 전부터 2개월 전까지 갱신거절 또는 조건변경 통지를 하지 않거나, 임차인이 2개월 전까지 통지하지 않으면 같은 조건으로 2년 자동 갱신(묵시적 갱신). 2020.12.10 이후 최초 체결·갱신 계약에 적용되며, 그 전 계약은 <b>6개월~1개월 전</b>입니다.</li>
+      <li><b>제6조의3</b> — 임차인은 만료 6개월 전부터 2개월 전까지 계약갱신을 요구할 수 있고(1회, 2년), 임대인은 정당한 사유(2기 차임 연체, 실거주, 재건축 등) 없이 거절하지 못합니다. 갱신 시 차임·보증금은 <b>5% 범위</b> 안에서 인상할 수 있습니다(제7조).</li>
+      <li><b>제6조의2</b> — 묵시적 갱신된 뒤에도 임차인은 언제든 해지 통고를 할 수 있고, 임대인이 통고를 받은 날부터 3개월이 지나면 효력이 생깁니다.</li>
+      <li><b>주민등록법 제16조</b> — 전입한 날부터 14일 이내 전입신고. 지연 시 5만원 이하 과태료. <b>주택임대차보호법 제3조</b> — 인도와 주민등록(전입신고)을 마친 다음 날 대항력 발생, 계약서에 확정일자를 받으면 우선변제권.</li>
+      <li><b>부동산 거래신고 등에 관한 법률</b> — 주택 임대차 계약은 계약 체결일로부터 30일 이내 임대인·임차인 공동 신고. 전입신고 시 계약서를 함께 제출하면 신고한 것으로 봅니다. 미신고·거짓신고 시 100만원 이하 과태료.</li>
+      <li><b>HUG 전세보증금반환보증</b> — 신규 계약은 잔금지급일과 전입신고일 중 늦은 날부터 계약기간의 1/2이 지나기 전까지, 갱신 계약은 갱신 계약기간의 1/2이 지나기 전까지 신청. 전입신고·확정일자 필요. 2026.10.30 신청분부터 '전세반환보증'으로 이름이 바뀌고 사전한도심사·전액보증 원칙이 도입됐습니다.</li>
+      <li>기한이 주말·공휴일이면 다음 영업일로 보정했습니다(민법 제157조·제160조·제161조). 2027년까지의 공휴일·대체공휴일을 반영했고, 2028년 공휴일은 확정 후 갱신합니다. 실제 효력은 통지 내용·도달 시점에 따라 달라질 수 있으니 분쟁이 있으면 변호사 상담을 받으세요.</li>
+    </ul>
+  </section>
+
+  <section class="faq no-print">
+    <h2 style="font-size:18px;font-weight:800;margin-bottom:10px">자주 묻는 질문</h2>
+    <details>
+      <summary>만료 2개월 전 통지를 놓치면 어떻게 되나요?</summary>
+      <div class="a">임대인이 만료 6개월 전부터 2개월 전까지 갱신거절이나 조건변경 통지를 하지 않았고 임차인도 2개월 전까지 통지하지 않으면 <b>같은 조건으로 2년 묵시적 갱신</b>됩니다. 갱신된 뒤에도 임차인은 언제든 해지 통고를 할 수 있고, 임대인이 통고를 받은 날부터 <b>3개월 뒤</b> 계약이 끝납니다. 반대로 임대인은 기한이 지나면 갱신거절을 할 수 없습니다.</div>
+    </details>
+    <details>
+      <summary>계약갱신요구권은 언제까지 쓸 수 있나요?</summary>
+      <div class="a">임대차 기간이 끝나기 <b>6개월 전부터 2개월 전까지</b> 행사할 수 있고, 1회에 한해 2년 갱신을 요구할 수 있습니다. 정당한 사유(2기 차임 연체, 실거주, 재건축 등)가 없으면 임대인은 거절하지 못하며, 갱신 시 보증금과 차임은 <b>5% 범위</b> 안에서만 올릴 수 있습니다.</div>
+    </details>
+    <details>
+      <summary>전입신고와 확정일자는 언제 해야 하나요?</summary>
+      <div class="a">주민등록법 제16조에 따라 새 거주지에 전입한 날부터 <b>14일 이내</b>에 전입신고를 해야 합니다. 늦으면 5만원 이하 과태료가 붙습니다. 입주일(잔금일)에 전입신고를 하고 계약서를 가지고 주민센터에서 <b>확정일자</b>를 함께 받으면 대항력과 우선변제권을 갖춥니다.</div>
+    </details>
+    <details>
+      <summary>HUG 전세보증금반환보증 신청 기한은 언제까지인가요?</summary>
+      <div class="a">신규 전세계약은 <b>잔금지급일과 전입신고일 중 늦은 날부터 전세계약기간의 1/2이 지나기 전</b>까지, 갱신 계약은 갱신 계약기간의 1/2이 지나기 전까지 신청할 수 있습니다. 전입신고와 확정일자를 먼저 마쳐야 하며, 2026년 10월 30일 신청분부터 전세반환보증으로 이름과 제도가 일부 바뀌었습니다.</div>
+    </details>
+  </section>
+
+  <section class="other-tools no-print">
+    <h2>다른 무료 도구</h2>
+    <div class="other-grid">
+      <a href="../vat-calculator/"><b>부가세 계산기</b><span>포함·별도·역산 한 번에</span></a>
+      <a href="../coupang-margin-calculator/"><b>쿠팡 판매가·마진 계산기</b><span>수수료 빼고 진짜 남는 돈</span></a>
+      <a href="../salary-after-tax-calculator/"><b>연봉 실수령액 계산기</b><span>2026 4대보험·간이세액표</span></a>
+      <a href="../freelance-contract-checklist/"><b>프리랜서 계약서 체크리스트</b><span>12조항 점검·초안 생성</span></a>
+      <a href="../"><b>생활도구함 홈</b><span>무료 도구 30개 전체 보기</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="in">
+    <div class="foot-links"><a href="../">생활도구함 홈</a><a href="../#catalog">전체 도구 30</a></div>
+    <p>생활도구함은 가입·설치 없이 브라우저에서 바로 쓰는 무료 도구를 모읍니다. 입력값은 서버로 전송되지 않습니다. 계산 결과는 참고용이며 법률 자문이 아닙니다.</p>
+    <p>법령·기준일 2026-12-23 · 분쟁이 있으면 변호사 상담과 주택임대차보호법 원문을 확인하세요.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var HOLIDAYS = {
+    '2026-12-25': 1, '2027-01-01': 1, '2027-02-06': 1, '2027-02-07': 1, '2027-02-08': 1, '2027-02-09': 1,
+    '2027-03-01': 1, '2027-05-01': 1, '2027-05-03': 1, '2027-05-05': 1, '2027-05-13': 1, '2027-06-06': 1,
+    '2027-07-17': 1, '2027-07-19': 1, '2027-08-15': 1, '2027-08-16': 1, '2027-09-14': 1, '2027-09-15': 1,
+    '2027-09-16': 1, '2027-10-03': 1, '2027-10-04': 1, '2027-10-09': 1, '2027-10-11': 1, '2027-12-25': 1, '2027-12-27': 1,
+    '2028-01-01': 1
+  };
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function parseYmd(s) {
+    if (!s) return null;
+    var p = s.split('-'); if (p.length !== 3) return null;
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function todayKST() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function addDays(d, n) { var r = new Date(d.getTime()); r.setDate(r.getDate() + n); return r; }
+  function subMonths(d, m) {
+    var r = new Date(d.getFullYear(), d.getMonth() - m, 1);
+    var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+    r.setDate(Math.min(d.getDate(), last));
+    return r;
+  }
+  function addMonths(d, m) {
+    var r = new Date(d.getFullYear(), d.getMonth() + m, 1);
+    var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+    r.setDate(Math.min(d.getDate(), last));
+    return r;
+  }
+  function nextBusinessDay(d) {
+    var r = new Date(d.getTime());
+    for (var i = 0; i < 15; i++) {
+      var w = r.getDay();
+      if (w === 0) r.setDate(r.getDate() + 1);
+      else if (w === 6) r.setDate(r.getDate() + 2);
+      else if (HOLIDAYS[ymd(r)]) r.setDate(r.getDate() + 1);
+      else break;
+    }
+    return r;
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function fmtShort(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')'; }
+  function fmtFull(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')'; }
+  function fmtDot(d) { return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+
+  var lastEnd = null, lastDerivedStart = null;
+
+  function initDates() {
+    var t = todayKST();
+    var defEnd = new Date(t.getFullYear(), t.getMonth() + 7, 0); // 약 6개월 뒤 달 말일
+    var defStart = new Date(defEnd.getTime()); defStart.setFullYear(defStart.getFullYear() - 2); defStart.setDate(defStart.getDate() + 1);
+    $('endDate').value = ymd(defEnd);
+    $('startDate').value = ymd(defStart);
+    $('moveDate').value = ymd(defEnd);
+    lastEnd = ymd(defEnd);
+    lastDerivedStart = ymd(defStart);
+  }
+
+  function getData() {
+    var today = todayKST();
+    var E = parseYmd($('endDate').value);
+    var S = parseYmd($('startDate').value);
+    var M = parseYmd($('moveDate').value);
+    var after2020 = $('after2020').checked;
+    if (!E) return null;
+    if (!S || S >= E) {
+      S = new Date(E.getTime()); S.setFullYear(S.getFullYear() - 2); S.setDate(S.getDate() + 1);
+    }
+    if (!M) M = new Date(E.getTime());
+    var termDays = Math.max(1, daysBetween(S, E));
+    return { today: today, E: E, S: S, M: M, after2020: after2020, termDays: termDays };
+  }
+
+  function buildEvents(d) {
+    var E = d.E, S = d.S, M = d.M, today = d.today;
+    var ruleMonths = d.after2020 ? 2 : 1;
+    var notice = nextBusinessDay(subMonths(E, ruleMonths));
+    var reqStart = nextBusinessDay(subMonths(E, 6));
+    var ev = [];
+
+    if (d.after2020) {
+      ev.push({ date: reqStart, title: '계약갱신요구권 행사 기간 시작', desc: '이 날부터 만료 ' + ruleMonths + '개월 전까지 임차인이 갱신을 요구할 수 있습니다. 임대인은 정당한 사유(2기 차임 연체, 실거주, 재건축 등) 없이 거절하지 못합니다.', law: '주택임대차보호법 제6조의3', tone: 'info' });
+    }
+    ev.push({ date: notice, title: '임대인 갱신거절 통지 마감', desc: '이날까지 임대인이 갱신거절 또는 조건변경 통지를 하지 않으면 같은 조건으로 자동 갱신(묵시적 갱신)됩니다. 실거주 등으로 나가야 한다면 임대인은 이 기한을 넘기면 거절할 수 없습니다.', law: '주택임대차보호법 제6조 제1항', tone: 'key' });
+    ev.push({ date: notice, title: '임차인 계약종료(갱신거절) 통지 마감', desc: '이날까지 통지하지 않으면 묵시적으로 갱신됩니다. 계속 살 거라면 이 기간 안에 계약갱신요구를, 나갈 거라면 계약종료 통지를 보내고 도달 증빙(문자·내용증명)을 남기세요.', law: '주택임대차보호법 제6조 제1항', tone: 'key' });
+
+    if (daysBetween(M, E) === 0) {
+      ev.push({ date: E, title: '계약 만료일 · 잔금일(입주일)', desc: '현재 계약이 끝나고 새 계약의 잔금을 치르는 날입니다. 열쇠 인도, 보증금 반환·지급 내역, 계량기 숫자를 사진으로 남기세요.', law: '', tone: 'info' });
+    } else {
+      ev.push({ date: E, title: '현재 계약 만료일', desc: '임대차 기간이 끝나는 날입니다. 보증금 반환과 열쇠 인도 일정을 확인하세요.', law: '', tone: 'info' });
+      ev.push({ date: M, title: '잔금일 · 입주일 (새 계약)', desc: '잔금 지급과 입주를 하는 날입니다. 이 무렵 전입신고와 확정일자를 받으세요.', law: '', tone: 'info' });
+    }
+
+    var move14 = nextBusinessDay(addDays(M, 14));
+    var move30 = nextBusinessDay(addDays(M, 30));
+    var hug = nextBusinessDay(addDays(M, Math.round(d.termDays / 2)));
+
+    ev.push({ date: move14, title: '전입신고 기한 (입주일 + 14일)', desc: '새 주소에 전입한 날부터 14일 이내 전입신고. 같은 날 계약서를 들고 주민센터에서 확정일자를 함께 받으면 대항력·우선변제권이 갖춰집니다. 지연 시 5만원 이하 과태료.', law: '주민등록법 제16조', tone: 'key' });
+    ev.push({ date: move30, title: '주택 임대차 신고 기한 (계약일 + 30일)', desc: '임대인·임차인 공동 신고. 전입신고 때 계약서를 함께 제출하면 신고한 것으로 봅니다. 미신고·거짓신고는 100만원 이하 과태료.', law: '부동산 거래신고 등에 관한 법률', tone: 'info' });
+    ev.push({ date: hug, title: 'HUG 전세보증금반환보증 신청 마감 (계약기간의 1/2)', desc: '잔금일과 전입신고일 중 늦은 날부터 계약기간의 1/2이 지나기 전까지 신청할 수 있습니다. 전입신고와 확정일자를 먼저 마쳐야 하고, 보증금이 수도권 7억·그 외 5억원 이하 등 요건을 확인하세요.', law: 'HUG 전세보증금반환보증 상품개요', tone: 'info' });
+
+    if (today > notice) {
+      var endByNotice = addMonths(today, 3);
+      ev.push({ date: endByNotice, title: '묵시적 갱신 해지 통고 시 종료 예상일', desc: '통지 기한이 이미 지나 묵시적으로 갱신된 상태입니다. 갱신 뒤에도 임차인은 언제든 해지 통고를 할 수 있고, 오늘 통고하면 임대인이 받은 날부터 3개월 뒤(약 ' + fmtShort(endByNotice) + ') 계약이 끝납니다.', law: '주택임대차보호법 제6조의2', tone: 'now' });
+    }
+
+    ev.sort(function (a, b) { return a.date - b.date; });
+    return { events: ev, notice: notice, move14: move14, move30: move30, hug: hug, reqStart: reqStart, ruleMonths: ruleMonths };
+  }
+
+  function render() {
+    var d = getData();
+    if (!d) { $('timeline').innerHTML = '<p class="hint">계약 만료일을 입력하세요.</p>'; return; }
+    var built = buildEvents(d);
+    var ev = built.events;
+    var today = d.today;
+
+    // 가장 먼저 확인할 기한: 오늘 이후(포함) 첫 'key' 또는 첫 이벤트
+    var upcoming = ev.filter(function (e) { return e.date >= today; });
+    var first = upcoming.filter(function (e) { return e.tone === 'key' || e.tone === 'now'; })[0] || upcoming[0];
+    if (first) {
+      var dd = daysBetween(today, first.date);
+      $('heroDday').textContent = dd === 0 ? 'D-DAY' : 'D-' + dd;
+      $('heroDate').textContent = fmtFull(first.date);
+      $('heroSub').innerHTML = '<b>' + first.title + '</b>' + (dd === 0 ? ' — 오늘이 기한입니다.' : ' — ' + dd + '일 남았습니다.');
+      $('heroDday').style.color = dd <= 7 ? '#ffd38a' : '#ffffff';
+    } else {
+      $('heroDday').textContent = '—';
+      $('heroDate').textContent = '';
+      $('heroSub').textContent = '오늘 이후 예정된 기한이 없습니다. 만료일을 확인하세요.';
+    }
+
+    $('tNotice').textContent = fmtDot(built.notice);
+    $('tMove').textContent = fmtDot(built.move14);
+    $('tHug').textContent = fmtDot(built.hug);
+
+    var html = '';
+    var firstUpcomingMarked = false;
+    ev.forEach(function (e) {
+      var dd = daysBetween(today, e.date);
+      var cls = '';
+      var bTxt, spTxt;
+      if (dd < 0) { cls = ' past'; bTxt = '지남'; spTxt = Math.abs(dd) + '일 경과'; }
+      else if (dd === 0) { cls = ' now'; bTxt = 'D-DAY'; spTxt = '오늘'; }
+      else if (dd <= 30) { cls = ' now'; bTxt = 'D-' + dd; spTxt = '임박'; }
+      else if (!firstUpcomingMarked) { cls = ' next'; bTxt = 'D-' + dd; spTxt = '다음 기한'; firstUpcomingMarked = true; }
+      else { bTxt = 'D-' + dd; spTxt = '예정'; }
+      if (!(dd > 30) && dd >= 0) firstUpcomingMarked = true;
+      html += '<article class="tl-item' + cls + '">' +
+        '<div class="tl-dday"><b>' + bTxt + '</b><span>' + spTxt + '</span></div>' +
+        '<div class="tl-body">' +
+          '<div class="tl-date">' + fmtFull(e.date) + '</div>' +
+          '<div class="tl-title">' + e.title + '</div>' +
+          '<div class="tl-desc">' + e.desc + '</div>' +
+          (e.law ? '<div class="tl-law">근거: ' + e.law + '</div>' : '') +
+        '</div></article>';
+    });
+    $('timeline').innerHTML = html;
+
+    var rn = '';
+    if (d.after2020) {
+      rn = '<b>적용 규칙</b> — 2020년 12월 10일 이후 최초로 체결·갱신된 계약이므로 <b>만료 6개월 전 ~ 2개월 전</b> 통지 규칙을 적용했습니다. 갱신 시 차임·보증금은 5% 범위 안에서만 인상할 수 있습니다(주택임대차보호법 제7조).';
+    } else {
+      rn = '<b>적용 규칙</b> — 2020년 12월 10일 이전에 최초 체결된 계약은 <b>만료 6개월 전 ~ 1개월 전</b> 통지 규칙이 적용됩니다. 계약갱신요구권과 5% 인상 상한은 계약 시점·갱신 시점에 따라 달라질 수 있으니 원 계약서와 법령을 확인하세요.';
+    }
+    if (d.termDays > 800 || d.termDays < 300) {
+      rn += ' <span style="color:var(--warn)">현재 계약 기간이 ' + Math.round(d.termDays / 30) + '개월로 계산되었습니다. 계약 시작일을 확인하면 HUG 1/2 기준이 더 정확해집니다.</span>';
+    }
+    $('ruleNote').innerHTML = rn;
+  }
+
+  $('endDate').addEventListener('change', function () {
+    var newEnd = $('endDate').value;
+    if (lastEnd && $('moveDate').value === lastEnd) $('moveDate').value = newEnd;
+    if (lastDerivedStart && $('startDate').value === lastDerivedStart && newEnd) {
+      var e = parseYmd(newEnd);
+      if (e) { var s = new Date(e.getTime()); s.setFullYear(s.getFullYear() - 2); s.setDate(s.getDate() + 1); $('startDate').value = ymd(s); lastDerivedStart = $('startDate').value; }
+    }
+    lastEnd = newEnd;
+    render();
+  });
+  ['moveDate', 'startDate'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('after2020').addEventListener('change', render);
+
+  initDates();
+  render();
+})();
+</script>
+</body>
+</html>

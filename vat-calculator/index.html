@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부가세 계산기 2026 — 부가세 포함·별도·역산 한 번에</title>
+<meta name="description" content="공급가액과 부가세 포함 금액을 양방향으로 계산하고, 간이과세 추정과 신고·납부 일정까지 확인하세요. 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/vat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="부가세 계산기 2026 — 부가세 포함·별도·역산 한 번에">
+<meta property="og:description" content="공급가액과 부가세 포함 금액을 양방향으로 계산하고, 간이과세 추정과 신고·납부 일정까지 확인하세요. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/vat-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"부가세 포함 금액에서 공급가액은 어떻게 역산하나요?","acceptedAnswer":{"@type":"Answer","text":"부가세 포함 합계를 1.1로 나누면 공급가액이고, 합계에서 공급가액을 빼면 부가세입니다. 예를 들어 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다."}},
+{"@type":"Question","name":"부가세 신고·납부 기한은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"개인 일반과세자는 1기(1~6월)를 7월 25일까지, 2기(7~12월)를 다음 해 1월 25일까지 신고·납부합니다. 간이과세자는 다음 해 1월 25일까지 한 번 확정신고합니다. 기한이 주말·공휴일이면 다음 영업일로 밀립니다."}},
+{"@type":"Question","name":"간이과세자는 부가세를 얼마나 내나요?","acceptedAnswer":{"@type":"Answer","text":"납부세액은 공급대가 × 업종별 부가가치율(15~40%) × 10%에서 매입세액 공제를 뺀 금액입니다. 해당 과세기간 공급대가가 4,800만원 미만이면 납부의무가 면제되지만 신고는 해야 합니다."}},
+{"@type":"Question","name":"원 단위 절사는 어떻게 처리되나요?","acceptedAnswer":{"@type":"Answer","text":"계산 결과의 처리 방식을 그대로(원 단위 반올림), 10원 미만 절사, 10원 단위 반올림 중에서 고를 수 있습니다. 합계에서 역산할 때는 공급가액을 먼저 처리하고 부가세를 합계와의 차이로 계산해 합계가 어긋나지 않게 합니다."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">함</span>생활도구함</a>
+    <nav class="site-nav" aria-label="무료 도구">
+      <a href="../">전체 도구</a>
+      <a href="../coupang-margin-calculator/" class="opt">쿠팡 마진</a>
+      <a href="../salary-after-tax-calculator/" class="opt">실수령액</a>
+      <a href="../vat-calculator/" aria-current="page">부가세</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">생활도구함</a><span>/</span>돈·세금·수수료 계산기</p>
+    <h1>부가세 계산기 — 포함·별도 금액을 10초에 정리</h1>
+    <p class="lead">공급가액만 넣거나, 부가세 포함 금액을 넣고 역산하세요. 10% 부가세를 즉시 계산하고 간이과세 납부세액 추정과 다음 신고일까지 함께 보여 드립니다.</p>
+    <p class="basis-line">부가가치세법 현행(2026.1.2. 시행 기준) · 요율 확인일 2026-12-23 · 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+  </div>
+
+  <section class="panel" aria-label="부가세 계산">
+    <h2>금액 입력</h2>
+    <div class="field">
+      <span class="label">무엇을 알고 있나요?</span>
+      <div class="seg" role="group" aria-label="계산 방식 선택">
+        <button type="button" data-mode="supply" aria-pressed="true">공급가액</button>
+        <button type="button" data-mode="total" aria-pressed="false">부가세 포함 합계</button>
+        <button type="button" data-mode="vat" aria-pressed="false">부가세만</button>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="amt" id="amtLabel">공급가액</label>
+        <div class="input-wrap">
+          <input class="input" id="amt" type="text" inputmode="numeric" autocomplete="off" value="1000000" aria-describedby="amtHint">
+          <span class="unit">원</span>
+        </div>
+        <span class="hint" id="amtHint">숫자만 입력해도 됩니다. 천 단위 콤마는 자동으로 붙습니다.</span>
+      </div>
+      <div class="field">
+        <label for="rounding">끝수 처리</label>
+        <select class="select" id="rounding">
+          <option value="none" selected>그대로 (원 단위)</option>
+          <option value="floor10">10원 미만 절사</option>
+          <option value="round10">10원 단위 반올림</option>
+        </select>
+        <span class="hint">부가세율은 10% 고정입니다.</span>
+      </div>
+    </div>
+
+    <div class="result-hero" aria-live="polite">
+      <div class="k">부가세 포함 합계</div>
+      <div class="fig"><b id="heroTotal">1,100,000</b><span class="u">원</span></div>
+      <div class="sub" id="heroSub">공급가액 <b>1,000,000원</b>에 부가세 10%를 더한 금액입니다.</div>
+      <div class="result-tiles">
+        <div><span>공급가액</span><b id="tSupply">1,000,000원</b></div>
+        <div><span>부가세 (10%)</span><b id="tVat">100,000원</b></div>
+        <div><span>합계 (부가세 포함)</span><b id="tTotal">1,100,000원</b></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">합계 복사</button>
+      <button type="button" class="btn secondary small" id="resetBtn">초기화</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="간이과세 참고 계산">
+    <h2>간이과세 참고 — 내 연 매출이면 얼마 낼까</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="annualRev">연간 매출 (공급대가, 부가세 포함)</label>
+        <div class="input-wrap">
+          <input class="input" id="annualRev" type="text" inputmode="numeric" autocomplete="off" value="30000000">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="valueRate">업종 부가가치율</label>
+        <div class="input-wrap">
+          <input class="input" id="valueRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="15">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">업종별 15~40%. 국세청 고시·본인 업종 기준으로 바꿔 넣으세요.</span>
+      </div>
+    </div>
+    <div class="note" id="simpleResult" style="background:#f7f9fb">
+      계산 결과가 여기에 표시됩니다.
+    </div>
+    <div class="note">
+      <b>기준</b>
+      <ul>
+        <li>간이과세 대상: 직전 연도 공급대가 <b>1억 400만원 미만</b>인 개인사업자(부동산임대업·과세유흥장소는 4,800만원 미만, 제조업·도매업·전문직 등 일부 업종 제외).</li>
+        <li>납부의무 면제: 해당 과세기간 공급대가 <b>4,800만원 미만</b>. 면제되어도 다음 해 1월 25일까지 신고는 해야 합니다.</li>
+        <li>예상 납부세액 ≈ 공급대가 × 부가가치율 × 10% − 매입세액 공제(공급대가의 0.5% 범위, 세금계산서 수취분 등). 실제 세액은 매입 실적과 업종에 따라 달라집니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="부가세 신고 일정">
+    <h2>다음 부가세 신고·납부 일정</h2>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>기한</th><th>무엇을 하나요</th><th class="num">남은 날</th></tr></thead>
+        <tbody id="dueBody"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>알아두기</b>
+      <ul>
+        <li>개인 일반과세자: 1기(1~6월) → 7월 25일, 2기(7~12월) → 다음 해 1월 25일 확정신고. 4월·10월에는 상반기·하반기 예정고지서가 나옵니다.</li>
+        <li>간이과세자: 1년 치를 다음 해 1월 25일까지 확정신고·납부. 7월에는 전년 납부세액의 50%를 예정부과(고지세액 50만원 미만이면 제외)합니다.</li>
+        <li>법인: 1기 7월 25일, 2기 다음 해 3월 31일. 기한이 주말·공휴일이면 다음 영업일로 밀립니다(국세기본법 제5조).</li>
+        <li>2026년 1기 확정신고 기한은 7월 27일(월), 2기와 간이과세 2026년분 확정신고는 <b>2027년 1월 25일(월)</b>입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq no-print">
+    <h2 style="font-size:18px;font-weight:800;margin-bottom:10px">자주 묻는 질문</h2>
+    <details>
+      <summary>부가세 포함 금액에서 공급가액은 어떻게 역산하나요?</summary>
+      <div class="a">부가세 포함 합계를 <b>1.1로 나누면 공급가액</b>, 합계에서 공급가액을 빼면 부가세입니다. 예를 들어 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다. 위에서 <b>부가세 포함 합계</b>를 눌러 금액을 넣으면 바로 계산됩니다.</div>
+    </details>
+    <details>
+      <summary>부가세 신고·납부 기한은 언제인가요?</summary>
+      <div class="a">개인 일반과세자는 1기(1~6월)를 <b>7월 25일</b>까지, 2기(7~12월)를 <b>다음 해 1월 25일</b>까지 신고·납부합니다. 간이과세자는 다음 해 1월 25일까지 한 번 확정신고합니다. 법인은 1기 7월 25일, 2기 다음 해 3월 31일입니다. 기한이 주말·공휴일이면 다음 영업일로 밀립니다.</div>
+    </details>
+    <details>
+      <summary>간이과세자는 부가세를 얼마나 내나요?</summary>
+      <div class="a">납부세액은 <b>공급대가 × 업종별 부가가치율(15~40%) × 10%</b>에서 매입세액 공제를 뺀 금액입니다. 해당 과세기간 공급대가가 4,800만원 미만이면 납부의무가 면제되지만, 다음 해 1월 25일까지 신고는 해야 합니다.</div>
+    </details>
+    <details>
+      <summary>원 단위 절사는 어떻게 처리되나요?</summary>
+      <div class="a">계산 결과 처리 방식을 그대로(원 단위 반올림), 10원 미만 절사, 10원 단위 반올림 중에서 고를 수 있습니다. 합계에서 역산할 때는 공급가액을 먼저 처리하고 부가세를 합계와의 차이로 계산해 합계가 어긋나지 않게 합니다.</div>
+    </details>
+  </section>
+
+  <section class="other-tools no-print">
+    <h2>다른 무료 도구</h2>
+    <div class="other-grid">
+      <a href="../coupang-margin-calculator/"><b>쿠팡 판매가·마진 계산기</b><span>수수료 빼고 진짜 남는 돈</span></a>
+      <a href="../salary-after-tax-calculator/"><b>연봉 실수령액 계산기</b><span>2026 4대보험·간이세액표</span></a>
+      <a href="../freelance-contract-checklist/"><b>프리랜서 계약서 체크리스트</b><span>12조항 점검·초안 생성</span></a>
+      <a href="../lease-renewal-notice-deadline/"><b>임대차 갱신 타임라인</b><span>만료 2개월 전 통지 기한</span></a>
+      <a href="../"><b>생활도구함 홈</b><span>무료 도구 30개 전체 보기</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">생활도구함 홈</a><a href="../#catalog">전체 도구 30</a></div>
+    <p>생활도구함은 가입·설치 없이 브라우저에서 바로 쓰는 무료 도구를 모읍니다. 입력값은 서버로 전송되지 않습니다. 계산 결과는 참고용이며 세무·법률 자문이 아닙니다.</p>
+    <p>법령·요율 기준일 2026-12-23 · 신고 전 국세청 홈택스와 세무 대리인의 안내를 확인하세요.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { mode: 'supply' };
+  var labels = { supply: '공급가액', total: '부가세 포함 합계', vat: '부가세만' };
+
+  function num(v) {
+    var n = parseInt(String(v).replace(/[^0-9]/g, ''), 10);
+    return isFinite(n) ? n : 0;
+  }
+  function comma(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function roundUnit(v, mode) {
+    if (mode === 'floor10') return Math.floor(v / 10) * 10;
+    if (mode === 'round10') return Math.round(v / 10) * 10;
+    return Math.round(v);
+  }
+  function fmtInput(el) {
+    var raw = el.value.replace(/[^0-9]/g, '');
+    el.value = raw ? parseInt(raw, 10).toLocaleString('ko-KR') : '';
+  }
+
+  function calc() {
+    var amt = num($('amt').value);
+    var mode = $('rounding').value;
+    var supply, vat, total;
+    if (state.mode === 'supply') {
+      supply = roundUnit(amt, mode);
+      vat = roundUnit(supply * 0.1, mode);
+      total = supply + vat;
+    } else if (state.mode === 'total') {
+      total = roundUnit(amt, mode);
+      supply = roundUnit(total / 1.1, mode);
+      vat = total - supply;
+    } else {
+      vat = roundUnit(amt, mode);
+      supply = roundUnit(vat * 10, mode);
+      total = supply + vat;
+    }
+    if (supply < 0) supply = 0;
+    if (vat < 0) vat = 0;
+    $('heroTotal').textContent = comma(total);
+    $('tSupply').textContent = comma(supply) + '원';
+    $('tVat').textContent = comma(vat) + '원';
+    $('tTotal').textContent = comma(total) + '원';
+    $('heroSub').innerHTML = '공급가액 <b>' + comma(supply) + '원</b>에 부가세 10%를 더한 금액입니다.';
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false');
+    });
+    $('amtLabel').textContent = labels[m];
+    $('amtHint').textContent = m === 'total' ? '부가세가 포함된 금액을 넣으면 공급가액과 부가세를 역산합니다.'
+      : m === 'vat' ? '부가세만 알면 공급가액과 합계를 거꾸로 계산합니다.'
+      : '숫자만 입력해도 됩니다. 천 단위 콤마는 자동으로 붙습니다.';
+    calc();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+  $('amt').addEventListener('input', function () { fmtInput($('amt')); calc(); });
+  $('rounding').addEventListener('change', calc);
+  $('resetBtn').addEventListener('click', function () {
+    setMode('supply'); $('amt').value = '1000000'; $('rounding').value = 'none'; calc();
+    $('copyMsg').textContent = '';
+  });
+  $('copyBtn').addEventListener('click', function () {
+    var text = $('tTotal').textContent.replace('원', '') + '원 (공급가액 ' + $('tSupply').textContent + ', 부가세 ' + $('tVat').textContent + ')';
+    function done() { $('copyMsg').textContent = '복사했습니다'; setTimeout(function () { $('copyMsg').textContent = ''; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* 간이과세 참고 */
+  function calcSimple() {
+    var rev = num($('annualRev').value);
+    var rate = parseFloat($('valueRate').value);
+    if (!isFinite(rate) || rate < 0) rate = 0;
+    if (rate > 100) rate = 100;
+    var out = $('simpleResult');
+    if (rev <= 0) { out.innerHTML = '연간 매출(공급대가)을 입력하면 간이과세 해당 여부와 예상 납부세액을 계산합니다.'; return; }
+    var status, badge, extra = '';
+    if (rev < 48000000) {
+      status = '간이과세 대상(일반 업종)이며 공급대가 4,800만원 미만으로 <b>납부의무가 면제</b>됩니다.';
+      badge = '<span class="badge ok">납부의무 면제</span>';
+      extra = '면제여도 다음 해 1월 25일까지 확정신고는 해야 합니다.';
+    } else if (rev < 104000000) {
+      status = '직전 연도 공급대가 1억 400만원 미만 — <b>간이과세 대상</b>(일반 업종, 개인사업자)입니다.';
+      badge = '<span class="badge ok">간이과세 대상</span>';
+    } else {
+      status = '직전 연도 공급대가 1억 400만원 이상 — <b>일반과세 대상</b>입니다. 위 계산기에서 10% 부가세를 계산하세요.';
+      badge = '<span class="badge gray">일반과세 대상</span>';
+    }
+    var salesTax = Math.round(rev * (rate / 100) * 0.1);
+    var inputCredit = Math.round(rev * 0.005);
+    var payable = Math.max(0, salesTax - inputCredit);
+    out.innerHTML = badge + ' ' + status + '<br><br>' +
+      '예상 매출세액 = 공급대가 ' + comma(rev) + '원 × 부가가치율 ' + rate + '% × 10% = <b>' + comma(salesTax) + '원</b><br>' +
+      '매입세액 공제(공급대가의 0.5% 범위, 최대) = ' + comma(inputCredit) + '원<br>' +
+      '공제 반영 시 예상 납부세액 ≈ <b>' + comma(payable) + '원</b>' +
+      (extra ? '<br><span style="color:var(--warn)">' + extra + '</span>' : '') +
+      '<br><span style="color:var(--faint)">부동산임대업·과세유흥장소는 4,800만원 미만이 간이 기준이고, 제조업·도매업·전문직 등은 매출과 관계없이 간이가 배제됩니다. 실제 세액은 매입 세금계산서 수취분에 따라 달라집니다.</span>';
+  }
+  $('annualRev').addEventListener('input', function () { fmtInput($('annualRev')); calcSimple(); });
+  $('valueRate').addEventListener('input', calcSimple);
+
+  /* 신고 일정: 다음 4개 기한 */
+  var HOLIDAYS = {
+    '2026-12-25': 1, '2027-01-01': 1, '2027-02-06': 1, '2027-02-07': 1, '2027-02-08': 1, '2027-02-09': 1,
+    '2027-03-01': 1, '2027-05-01': 1, '2027-05-03': 1, '2027-05-05': 1, '2027-05-13': 1, '2027-06-06': 1,
+    '2027-07-17': 1, '2027-07-19': 1, '2027-08-15': 1, '2027-08-16': 1, '2027-09-14': 1, '2027-09-15': 1,
+    '2027-09-16': 1, '2027-10-03': 1, '2027-10-04': 1, '2027-10-09': 1, '2027-10-11': 1, '2027-12-25': 1, '2027-12-27': 1
+  };
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function shiftHoliday(d) {
+    var guard = 0;
+    while (guard < 10) {
+      var w = d.getDay();
+      if (w === 0) { d.setDate(d.getDate() + 1); }
+      else if (w === 6) { d.setDate(d.getDate() + 2); }
+      else if (HOLIDAYS[ymd(d)]) { d.setDate(d.getDate() + 1); }
+      else break;
+      guard++;
+    }
+    return d;
+  }
+  function todayKST() {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  function buildDue() {
+    var today = todayKST();
+    var y0 = today.getFullYear();
+    var list = [];
+    for (var y = y0; y <= y0 + 2; y++) {
+      list.push({ y: y, m: 0, d: 25, label: (y - 1) + '년 2기 확정신고 · 납부 (개인 일반과세)' });
+      list.push({ y: y, m: 0, d: 25, label: (y - 1) + '년분 확정신고 · 납부 (간이과세)' });
+      list.push({ y: y, m: 3, d: 25, label: '1기 예정고지분 납부 (개인 일반과세) · 법인 예정신고' });
+      list.push({ y: y, m: 6, d: 25, label: y + '년 1기 확정신고 · 납부 (개인 일반과세)' });
+      list.push({ y: y, m: 9, d: 25, label: '2기 예정고지분 납부 (개인 일반과세)' });
+    }
+    var events = list.map(function (e) {
+      var dt = shiftHoliday(new Date(e.y, e.m, e.d));
+      return { date: dt, label: e.label };
+    }).filter(function (e) { return e.date >= today; });
+    events.sort(function (a, b) { return a.date - b.date; });
+    return events.slice(0, 4).map(function (e) {
+      var days = Math.round((e.date - today) / 86400000);
+      var dstr = e.date.getFullYear() + '년 ' + (e.date.getMonth() + 1) + '월 ' + e.date.getDate() + '일 (' +
+        ['일', '월', '화', '수', '목', '금', '토'][e.date.getDay()] + ')';
+      return '<tr><td><b style="font-variant-numeric:tabular-nums">' + dstr + '</b></td><td>' + e.label + '</td><td class="num">' +
+        (days === 0 ? '오늘' : 'D-' + days) + '</td></tr>';
+    }).join('');
+  }
+
+  setMode('supply');
+  calcSimple();
+  $('dueBody').innerHTML = buildDue();
+})();
+</script>
+</body>
+</html>
