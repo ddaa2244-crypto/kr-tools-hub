@@ -87,7 +87,7 @@ button { cursor: pointer; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface); color: var(--muted);
   font-size: 14px; font-weight: 600; white-space: nowrap;
 }
@@ -167,7 +167,7 @@ button { cursor: pointer; }
 
 .seg { display: inline-flex; background: #edf0f4; border-radius: 10px; padding: 3px; gap: 2px; width: 100%; }
 .seg button {
-  flex: 1 1 0; min-height: 42px; border: 0; background: transparent; border-radius: 8px;
+  flex: 1 1 0; min-height: 44px; border: 0; background: transparent; border-radius: 8px;
   font-size: 14px; font-weight: 700; color: var(--muted); padding: 0 8px;
 }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--brand-dark); box-shadow: 0 1px 2px rgba(16,24,40,.12); }
@@ -183,7 +183,27 @@ button { cursor: pointer; }
 .btn:hover { background: var(--brand-dark); text-decoration: none; }
 .btn.secondary { background: #fff; color: var(--brand-dark); border-color: var(--line); }
 .btn.secondary:hover { background: var(--brand-soft); }
-.btn.small { min-height: 40px; padding: 0 12px; font-size: 13.5px; }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: 13.5px; }
+
+/* 사용 방법 안내 상자 (입력 폼 바로 위, 접히지 않음) */
+.howto {
+  margin-top: 16px; background: var(--surface); border: 1px solid #bcd3ea; border-left: 5px solid var(--brand);
+  border-radius: var(--radius); padding: 16px 18px 14px; box-shadow: var(--shadow);
+}
+.howto-lead { font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--text); }
+.howto-lead b { color: var(--brand-dark); }
+.howto ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: howto; }
+.howto li { position: relative; padding-left: 36px; font-size: 14.5px; line-height: 1.55; color: #2b3644; }
+.howto li::before {
+  content: counter(howto); counter-increment: howto;
+  position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.howto li b { color: var(--text); }
+.howto-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cfdceb; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.howto-foot .hint { font-size: 13px; color: var(--muted); }
+.example-msg { font-size: 13.5px; font-weight: 700; color: var(--ok); }
 
 /* 결과 */
 .result-hero {
@@ -263,7 +283,19 @@ table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
 .cl-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
 .cl-item.on { background: #fbfdfb; border-color: #c6dfd2; }
 .cl-head { display: flex; align-items: flex-start; gap: 10px; }
-.cl-head input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--ok); }
+.cl-head input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; position: relative;
+  width: 44px; height: 44px; margin: -11px 0 -11px -11px; flex: 0 0 auto; cursor: pointer;
+}
+.cl-head input[type="checkbox"]::before {
+  content: ""; position: absolute; left: 11px; top: 11px; width: 22px; height: 22px; box-sizing: border-box;
+  border: 2px solid #8f9bab; border-radius: 6px; background: #fff;
+}
+.cl-head input[type="checkbox"]:checked::before { background: var(--ok); border-color: var(--ok); }
+.cl-head input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 19px; top: 14px; width: 6px; height: 12px;
+  border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg);
+}
 .cl-title { flex: 1 1 auto; min-width: 0; }
 .cl-title b { display: block; font-size: 15.5px; line-height: 1.4; }
 .cl-title p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
@@ -320,6 +352,10 @@ table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
   .tl-dday { flex-basis: 64px; }
   .panel { padding: 15px; }
   .hub-hero { padding-top: 24px; }
+  .howto { padding: 14px 14px 12px; }
+  .howto-lead { font-size: 15px; }
+  .howto li { font-size: 14px; }
+  .howto-foot .btn { width: 100%; }
 }
 @media (max-width: 620px) {
   .site-nav a.opt { display: none; }
@@ -342,7 +378,7 @@ table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
   body { background: #fff; }
   .no-print { display: none !important; }
   .print-only { display: block !important; }
-  .site-head, .site-foot, .tool-head, .other-tools, .faq, .note { display: none !important; }
+  .site-head, .site-foot, .tool-head, .other-tools, .faq, .note, .howto { display: none !important; }
   .wrap-narrow { max-width: none; padding: 0; }
   .panel { border: 0; box-shadow: none; padding: 0; margin: 0; }
   .draft { border: 0; padding: 0; font-size: 12pt; line-height: 1.8; }

@@ -2,14 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>프리랜서 계약서 체크리스트 — 계약 전 12조항 점검·초안 생성</title>
-<meta name="description" content="수정 횟수·잔금 조건·지재권 귀속 등 12개 조항을 체크해 내 계약서의 빈칸을 진단하고 초안을 출력하세요.">
+<title>프리랜서 계약서 체크리스트 — 12개 조항 점검·계약서 초안 생성</title>
+<meta name="description" content="프리랜서 계약서 체크리스트 — 수정 횟수·잔금 조건·지식재산권 귀속 등 12개 조항을 체크해 내 계약서의 빈칸을 진단하고 용역계약서 초안을 바로 출력하세요.">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="생활도구함">
-<meta property="og:title" content="프리랜서 계약서 체크리스트 — 계약 전 12조항 점검·초안 생성">
-<meta property="og:description" content="수정 횟수·잔금 조건·지재권 귀속 등 12개 조항을 체크해 내 계약서의 빈칸을 진단하고 초안을 출력하세요.">
+<meta property="og:title" content="프리랜서 계약서 체크리스트 — 12개 조항 점검·계약서 초안 생성">
+<meta property="og:description" content="프리랜서 계약서 체크리스트 — 수정 횟수·잔금 조건·지식재산권 귀속 등 12개 조항을 체크해 내 계약서의 빈칸을 진단하고 용역계약서 초안을 바로 출력하세요.">
 <meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -21,6 +25,9 @@
 {"@type":"Question","name":"지식재산권(저작권)은 언제 넘어가나요?","acceptedAnswer":{"@type":"Answer","text":"대금을 전액 지급받은 때에 양도된다고 쓰는 것이 프리랜서에게 안전합니다. 잔금을 못 받았는데 저작권이 먼저 넘어가면 협상 수단이 없어집니다. 포트폴리오 사용 범위와 기존에 본인이 보유한 방식·템플릿에 대한 권리는 따로 남겨 둡니다."}},
 {"@type":"Question","name":"이 초안을 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 도구는 계약서의 빈칸을 점검하고 초안을 만들기 위한 참고 자료이며 법률 자문이 아닙니다. 대금이 크거나 분쟁 가능성이 있는 일은 변호사의 검토를 받으세요. 계약서 원문에 대한 판단은 제공한 초안과 실제 사안의 내용에 따라 달라집니다."}}
 ]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"프리랜서 계약서 체크리스트","url":"https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/","description":"프리랜서 계약서에 꼭 있어야 할 12개 조항을 체크해 점수로 진단하고 빠진 조항이 채워진 용역계약서 초안을 만들어 주는 무료 도구","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저 (PC·태블릿·휴대폰)","browserRequirements":"JavaScript를 지원하는 최신 브라우저","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["12개 계약 조항 체크리스트","위험도 점수 진단","빠진 조항 초안 자동 생성","초안 복사·인쇄·PDF 저장"]}
 </script>
 </head>
 <body>
@@ -43,6 +50,20 @@
     <p class="lead">지금 받은 계약서에 아래 12개 조항이 있는지 체크해 보세요. 빠진 조항과 위험도를 점수로 보여 드리고, 바로 복사하거나 인쇄할 수 있는 용역계약서 초안을 만들어 드립니다.</p>
     <p class="basis-line">법률 자문이 아닌 참고 도구입니다 · 상업용역계약서의 일반 조항 기준 · 기준일 2026-12-23 · 입력값은 서버로 전송되지 않습니다.</p>
   </div>
+
+  <section class="howto no-print" aria-label="사용 방법">
+    <p class="howto-lead">받은 계약서에 <b>꼭 있어야 할 12가지 조항</b>이 들어 있는지 체크하고, 빠진 조항이 채워진 <b>계약서 초안</b>을 만들어 주는 도구예요.</p>
+    <ol>
+      <li>먼저 <b>'예시 값으로 해보기'</b>를 눌러 어떻게 동작하는지 보세요.</li>
+      <li>계약서에 들어갈 <b>기본 정보</b>(회사명·내 이름·프로젝트명·대금)를 적어요. 비워 두면 <b>[ ]</b> 빈칸으로 나와요.</li>
+      <li>계약서를 옆에 두고 <b>들어 있는 조항만</b> 하나씩 체크해요. 체크할 때마다 점수와 빠진 조항이 바뀌어요.</li>
+      <li>맨 아래 초안에서 <b>'초안 텍스트 복사'</b> 또는 <b>'인쇄 / PDF로 저장'</b> 버튼을 눌러 가져가세요.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">예시 값으로 해보기</button>
+      <span class="hint" id="exampleMsg">누르면 예시 계약 정보와 12개 중 몇 가지를 채워 점수와 초안을 보여 줘요.</span>
+    </div>
+  </section>
 
   <section class="panel no-print" aria-label="계약 기본 정보">
     <h2>초안에 들어갈 기본 정보 <span style="font-weight:600;color:var(--faint);font-size:13px">(비워 두면 [ ] 자리표시자로 나옵니다)</span></h2>
@@ -149,7 +170,7 @@
       <a href="../vat-calculator/"><b>부가세 계산기</b><span>포함·별도·역산 한 번에</span></a>
       <a href="../coupang-margin-calculator/"><b>쿠팡 판매가·마진 계산기</b><span>수수료 빼고 진짜 남는 돈</span></a>
       <a href="../salary-after-tax-calculator/"><b>연봉 실수령액 계산기</b><span>2026 4대보험·간이세액표</span></a>
-      <a href="../lease-renewal-notice-deadline/"><b>임대차 갱신 타임라인</b><span>만료 2개월 전 통지 기한</span></a>
+      <a href="../lease-renewal-notice-deadline/"><b>임대차 갱신 통지 기한</b><span>만료 2개월 전 통지 기한</span></a>
       <a href="../"><b>생활도구함 홈</b><span>무료 도구 30개 전체 보기</span></a>
     </div>
   </section>
@@ -169,7 +190,7 @@
   var CHECKS = [
     { id: 1, title: '업무 범위(산출물)를 글로 적었다', risk: 'high', w: 10,
       desc: '무엇을, 몇 개, 어떤 형식·해상도로 납품하는지. "디자인 작업"처럼 뭉뚱그리면 끝이 없어집니다.',
-      clause: "제1조(업무 범위) ① '을'은 '갑'으로부터 [프로젝트명]에 관한 용역을 수행하고, 산출물은 [산출물 목록: 예) 로고 시안 3종, 최종 로고 AI·PNG·SVG 파일, 브랜드 가이드 1부]로 한다. ② 위 산출물 외의 추가 작업은 별도의 합의(서면·전자우편)와 대금 지급을 조건으로 한다." },
+      clause: "제1조(업무 범위) ① '을'은 '갑'으로부터 [프로젝트명]에 관한 용역을 수행하고, 산출물은 [산출물 목록: 예) 로고 시안 3종, 최종 로고 원본 파일(.ai·.png·.svg), 브랜드 가이드 1부]로 한다. ② 위 산출물 외의 추가 작업은 별도의 합의(서면·전자우편)와 대금 지급을 조건으로 한다." },
     { id: 2, title: '착수일과 납기일이 날짜로 적혀 있다', risk: 'mid', w: 7,
       desc: '자료·피드백이 늦어질 때 납기가 밀린다는 문장도 함께 넣으세요.',
       clause: "제2조(일정) ① 착수일은 [착수일], 납기는 [납기일]로 한다. ② '갑'의 자료·피드백 제공이 지연되면 납기는 그 지연 기간만큼 순연된다." },
@@ -347,6 +368,29 @@
     document.body.removeChild(ta);
   }
   $('printBtn').addEventListener('click', function () { window.print(); });
+
+  $('exampleBtn').addEventListener('click', function () {
+    $('gap').value = '(주)가나다';
+    $('eul').value = '홍길동';
+    $('proj').value = '브랜드 로고·랜딩페이지 디자인';
+    $('fee').value = '3,000,000';
+    $('deposit').value = '30';
+    $('rev').value = '2';
+    $('startDate').value = '2026-12-29';
+    $('endDate').value = '2027-01-23';
+    var exIds = [1, 2, 3, 5, 7, 8, 10, 12];
+    checked = {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-check]'), function (cb) {
+      var id = cb.getAttribute('data-check');
+      cb.checked = exIds.indexOf(parseInt(id, 10)) >= 0;
+      if (cb.checked) checked[id] = true;
+    });
+    renderScore();
+    $('exampleMsg').textContent = '예시 값을 넣었어요. 12개 중 8개 조항이 있는 계약서 예시예요.';
+    $('exampleMsg').className = 'example-msg';
+    var target = document.querySelector('.score-row');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   buildChecklist();
   renderScore();
