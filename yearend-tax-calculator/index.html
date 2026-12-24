@@ -74,7 +74,8 @@
 </script>
 <style>
 .kv .k{flex:1 1 auto}
-.kv .v{flex:0 0 auto;white-space:nowrap;text-align:right}
+.kv .v{text-align:right}
+.kv.amt .v{flex:0 0 auto;white-space:nowrap}
 .quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .qchip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-weight:700;font-size:.88rem;color:var(--brand-ink);cursor:pointer}
 .qchip:hover{border-color:var(--brand);background:var(--brand-soft)}
@@ -1141,7 +1142,7 @@ table.data.wrap-num td.num, table.data.wrap-num th.num{white-space:nowrap}
   }
 
   function kv(k, v, cls) {
-    return '<div class="kv' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+    return '<div class="kv amt' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
   }
 
   function toggleConditionalFields() {
