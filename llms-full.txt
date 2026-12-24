@@ -1,50 +1,51 @@
 # 생활도구함 — 전체 도구 상세 안내 (llms-full.txt)
 
-> 대한민국 생활 계산기·변환·체크 도구 31종의 상세 안내입니다. 모든 도구는 무료이며 가입·설치 없이 브라우저에서 바로 쓰고, 입력값과 파일은 100% 브라우저 안에서만 처리합니다(서버 전송·저장 없음). 기준일 2026-12-23.
+> 대한민국 생활 계산기·변환·체크 도구 32종의 상세 안내입니다. 모든 도구는 무료이며 가입·설치 없이 브라우저에서 바로 쓰고, 입력값과 파일은 100% 브라우저 안에서만 처리합니다(서버 전송·저장 없음). 기준일 2026-12-23.
 
 - 사이트: https://ddaa2244-crypto.github.io/kr-tools-hub/
-- 사이트맵: https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml (허브 + 도구 31종 = 32 URL)
+- 사이트맵: https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml (허브 + 도구 32종 = 33 URL)
 - 요약 목록: https://ddaa2244-crypto.github.io/kr-tools-hub/llms.txt
-- 기준일: 2026-12-23 (대한민국)
-- 도구 수: 31종 전량 라이브 (31/31)
+- 기준일: 2026-12-24 (대한민국)
+- 도구 수: 32종 전량 라이브 (32/32)
 - 비용: 전부 무료 · 가입·로그인·설치·결제 없음
 - 처리 방식: 각 도구 페이지의 계산·변환·미리보기는 방문자 기기의 브라우저 안에서만 실행됩니다. 입력한 값과 올린 파일은 어떤 서버로도 전송·저장되지 않습니다.
 - 방문 통계: Google Analytics 4(측정 ID G-HRHTVW77CN) 익명 집계만 사용하며, 도구 입력값은 분석 데이터에 포함하지 않습니다.
 - 면책: 계산 결과는 참고용 정보이며 세무·법률·노무·행정·여행 규정의 공식 판단이 아닙니다. 최종 확인은 공식 기관에서 하세요.
 
-## 직링크 URL 인덱스 (31종)
+## 직링크 URL 인덱스 (32종)
 
 1. [부가세 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/vat-calculator/) — 돈·세금·급여
-2. [종합소득세 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/income-tax-calculator/) — 돈·세금·급여
-3. [퇴직금 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-pay-calculator/) — 돈·세금·급여
-4. [연봉 실수령액 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-after-tax-calculator/) — 돈·세금·급여
-5. [주휴수당 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/weekly-holiday-pay-calculator/) — 돈·세금·급여
-6. [이미지 용량 줄이기](https://ddaa2244-crypto.github.io/kr-tools-hub/image-compressor/) — 변환·압축·정리
-7. [CSV 한글 깨짐 인코딩 변환](https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/) — 변환·압축·정리
-8. [HEIC → JPG 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/heic-to-jpg-converter/) — 변환·압축·정리
-9. [증명사진 규격·용량 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/id-photo-resizer/) — 변환·압축·정리
-10. [평수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/pyeong-calculator/) — 변환·압축·정리
-11. [연차 발생일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/annual-leave-calculator/) — 직장·자영업 실무
-12. [이직 연봉 비교·인상률 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-increase-calculator/) — 직장·자영업 실무
-13. [쿠팡 판매가·마진 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/coupang-margin-calculator/) — 직장·자영업 실무
-14. [손익분기점(BEP) 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/break-even-calculator/) — 직장·자영업 실무
-15. [상가 임대차 환산보증금·5% 상한 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/store-rent-cap-calculator/) — 직장·자영업 실무
-16. [유튜브 수익 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/youtube-earnings-calculator/) — 크리에이터
-17. [쇼츠·릴스·틱톡 세이프존 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/) — 크리에이터
-18. [SRT 자막 시간 이동·싱크 보정기](https://ddaa2244-crypto.github.io/kr-tools-hub/srt-time-shifter/) — 크리에이터
-19. [유튜브 썸네일 모바일 가독성 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/thumbnail-readability-checker/) — 크리에이터
-20. [무료 텔레프롬프터](https://ddaa2244-crypto.github.io/kr-tools-hub/teleprompter/) — 크리에이터
-21. [임대차 갱신·통지·신고 타임라인 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/) — 이사·주거·생활
-22. [이사 후 주소·행정 신고 마감 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/) — 이사·주거·생활
-23. [프리랜서 계약서 조항 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/) — 계약·노무·정산
-24. [카톡 이모티콘 작가 수익·정산 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/kakao-emoticon-earnings-calculator/) — 크리에이터
-25. [실업급여 알바 소득 감액·지급일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/unemployment-part-time-pay-cut/) — 계약·노무·정산
-26. [와디즈·텀블벅 크라우드펀딩 정산 비교 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/) — 계약·노무·정산
-27. [퇴직금 중간정산 사유 판정기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-mid-settlement-checker/) — 계약·노무·정산
-28. [하도급 대금 60일 지급기한·지연이자 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/) — 계약·노무·정산
-29. [어린이집 중도 퇴원 환불 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/) — 이사·주거·생활
-30. [국가별 여권 잔여 유효기간 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/) — 이사·주거·생활
-31. [암호화·복호화 인코딩 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/crypto-encoder/) — 인코딩·암호화
+2. [연말정산 계산기 2026](https://ddaa2244-crypto.github.io/kr-tools-hub/yearend-tax-calculator/) — 돈·세금·급여
+3. [종합소득세 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/income-tax-calculator/) — 돈·세금·급여
+4. [퇴직금 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-pay-calculator/) — 돈·세금·급여
+5. [연봉 실수령액 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-after-tax-calculator/) — 돈·세금·급여
+6. [주휴수당 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/weekly-holiday-pay-calculator/) — 돈·세금·급여
+7. [이미지 용량 줄이기](https://ddaa2244-crypto.github.io/kr-tools-hub/image-compressor/) — 변환·압축·정리
+8. [CSV 한글 깨짐 인코딩 변환](https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/) — 변환·압축·정리
+9. [HEIC → JPG 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/heic-to-jpg-converter/) — 변환·압축·정리
+10. [증명사진 규격·용량 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/id-photo-resizer/) — 변환·압축·정리
+11. [평수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/pyeong-calculator/) — 변환·압축·정리
+12. [연차 발생일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/annual-leave-calculator/) — 직장·자영업 실무
+13. [이직 연봉 비교·인상률 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/salary-increase-calculator/) — 직장·자영업 실무
+14. [쿠팡 판매가·마진 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/coupang-margin-calculator/) — 직장·자영업 실무
+15. [손익분기점(BEP) 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/break-even-calculator/) — 직장·자영업 실무
+16. [상가 임대차 환산보증금·5% 상한 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/store-rent-cap-calculator/) — 직장·자영업 실무
+17. [유튜브 수익 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/youtube-earnings-calculator/) — 크리에이터
+18. [쇼츠·릴스·틱톡 세이프존 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/) — 크리에이터
+19. [SRT 자막 시간 이동·싱크 보정기](https://ddaa2244-crypto.github.io/kr-tools-hub/srt-time-shifter/) — 크리에이터
+20. [유튜브 썸네일 모바일 가독성 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/thumbnail-readability-checker/) — 크리에이터
+21. [무료 텔레프롬프터](https://ddaa2244-crypto.github.io/kr-tools-hub/teleprompter/) — 크리에이터
+22. [임대차 갱신·통지·신고 타임라인 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/) — 이사·주거·생활
+23. [이사 후 주소·행정 신고 마감 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/) — 이사·주거·생활
+24. [프리랜서 계약서 조항 체크리스트](https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/) — 계약·노무·정산
+25. [카톡 이모티콘 작가 수익·정산 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/kakao-emoticon-earnings-calculator/) — 크리에이터
+26. [실업급여 알바 소득 감액·지급일수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/unemployment-part-time-pay-cut/) — 계약·노무·정산
+27. [와디즈·텀블벅 크라우드펀딩 정산 비교 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/) — 계약·노무·정산
+28. [퇴직금 중간정산 사유 판정기](https://ddaa2244-crypto.github.io/kr-tools-hub/severance-mid-settlement-checker/) — 계약·노무·정산
+29. [하도급 대금 60일 지급기한·지연이자 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/) — 계약·노무·정산
+30. [어린이집 중도 퇴원 환불 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/) — 이사·주거·생활
+31. [국가별 여권 잔여 유효기간 체커](https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/) — 이사·주거·생활
+32. [암호화·복호화 인코딩 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/crypto-encoder/) — 인코딩·암호화
 
 ---
 
@@ -59,7 +60,19 @@
 - 기준 연도·법령: 부가가치세법 현행(2026-01-02 시행) · 2026년 기준
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 2. 종합소득세 계산기
+## 2. 연말정산 계산기 2026
+
+- 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/yearend-tax-calculator/
+- 분류: 돈·세금·급여
+- 핵심 역할: 2026년 귀속 총급여·신용카드·연금저축·IRP·월세·기부금으로 연말정산 예상 환급액과 세액공제를 계산
+- 상세 설명: 총급여(비과세 제외)와 기본공제 인원·자녀 수, 신용카드·체크카드·현금영수증·전통시장·대중교통·문화체육 사용액, 연금저축·IRP 납입액, 월세를 넣으면 2026년 귀속 근로소득공제·인적공제·8단계 세율·근로소득세액공제·자녀세액공제·연금계좌세액공제·월세액 세액공제·표준세액공제를 반영해 예상 환급액 또는 추가납부액을 계산합니다. 4대보험은 2026년 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)로 자동 추정하거나 직접 입력할 수 있고, 기납부세액은 국세청 근로소득 간이세액표(2026.2.27 개정)로 추정합니다. 표준세액공제 13만원은 특별소득공제·특별세액공제·월세액 세액공제를 받는 경우와 안 받는 경우를 모두 계산해 유리한 쪽을 자동 적용합니다.
+- 입력: 연간 총급여, 기본공제 인원·자녀 수·9세 이상 자녀 수, 신용카드·체크카드·현금영수증·전통시장·대중교통·문화체육 사용액, 연금저축·IRP·월세, (선택) 주택청약·기부금·보장성보험료·의료비·교육비·추가공제·기납부세액
+- 출력: 예상 환급액(또는 추가납부액), 과세표준·산출세액·결정세액·지방소득세 계산 과정, 신용카드 등 소득공제 계산, 세액공제 항목별 금액
+- 예시: 총급여 5,000만원·본인 1명·신용카드 1,200만원·체크카드 600만원·연금저축 300만원 기준 예상 환급액 568,192원 (결정세액 2,091,288원·지방소득세 포함 2,300,408원, 기납부세액 추정 2,868,600원)
+- 기준 연도·법령: 2026년 귀속(2027년 1~2월 정산) · 소득세법(법률 제21221호)·조세특례제한법(법률 제21467호) · 국세청 2026년 연말정산 신고안내(2026.12) · 2026년 4대보험 요율 · 간이세액표 2026.2.27 개정 · 기준일 2026-12-24
+- 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
+
+## 3. 종합소득세 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/income-tax-calculator/
 - 분류: 돈·세금·급여
@@ -70,7 +83,7 @@
 - 기준 연도·법령: 2026년 귀속 소득세법 제55조 세율 · 국세청 고시 제2026-14호(2025년 귀속 경비율)
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 3. 퇴직금 계산기
+## 4. 퇴직금 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/severance-pay-calculator/
 - 분류: 돈·세금·급여
@@ -81,7 +94,7 @@
 - 기준 연도·법령: 근로기준법 제2조·제36조·제37조, 근로자퇴직급여 보장법 제8조 · 2026년 기준
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 4. 연봉 실수령액 계산기
+## 5. 연봉 실수령액 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/salary-after-tax-calculator/
 - 분류: 돈·세금·급여
@@ -92,7 +105,7 @@
 - 기준 연도·법령: 2026년 4대보험 요율, 국세청 근로소득 간이세액표(2026-02-27 개정) · 2026년 기준
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 5. 주휴수당 계산기
+## 6. 주휴수당 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/weekly-holiday-pay-calculator/
 - 분류: 돈·세금·급여
@@ -103,7 +116,7 @@
 - 기준 연도·법령: 근로기준법 시행령 제30조(4주 평균 1주 15시간), 2026년 최저시급 10,320원·2027년 10,700원(고용노동부 고시)
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 6. 이미지 용량 줄이기
+## 7. 이미지 용량 줄이기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/image-compressor/
 - 분류: 변환·압축·정리
@@ -114,7 +127,7 @@
 - 기준 연도·법령: 기준일 2026-12-23 · 1KB=1,024바이트 · Canvas·Blob API 로컬 처리 · EXIF(촬영 위치·기기) 제거
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 7. CSV 한글 깨짐 인코딩 변환
+## 8. CSV 한글 깨짐 인코딩 변환
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/
 - 분류: 변환·압축·정리
@@ -125,7 +138,7 @@
 - 기준 연도·법령: 기준일 2026-12-23 · TextDecoder 로컬 변환 · UTF-8(RFC 3629)·EUC-KR(CP949)·UTF-16
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 8. HEIC → JPG 변환기
+## 9. HEIC → JPG 변환기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/heic-to-jpg-converter/
 - 분류: 변환·압축·정리
@@ -136,7 +149,7 @@
 - 기준 연도·법령: 기준일 2026-12-23 · ISO/IEC 23008-12 HEIF(HEIC) · 브라우저·OS 지원 여부에 따라 동작
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 9. 증명사진 규격·용량 변환기
+## 10. 증명사진 규격·용량 변환기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/id-photo-resizer/
 - 분류: 변환·압축·정리
@@ -147,7 +160,7 @@
 - 기준 연도·법령: 외교부 여권 사진 규정, 행정안전부 주민등록증 규격(2019.2), 도로교통공단 운전면허, 수능·TOPIK 접수처 안내 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 10. 평수 계산기
+## 11. 평수 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/pyeong-calculator/
 - 분류: 변환·압축·정리
@@ -158,7 +171,7 @@
 - 기준 연도·법령: 1평=3.305785㎡(국토교통부·LH 환산 기준), 공동주택관리법 시행령 별표 면적 구분 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 11. 연차 발생일수 계산기
+## 12. 연차 발생일수 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/annual-leave-calculator/
 - 분류: 직장·자영업 실무
@@ -169,7 +182,7 @@
 - 기준 연도·법령: 근로기준법 제60조·제61조 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 12. 이직 연봉 비교·인상률 계산기
+## 13. 이직 연봉 비교·인상률 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/salary-increase-calculator/
 - 분류: 직장·자영업 실무
@@ -180,7 +193,7 @@
 - 기준 연도·법령: 2026년 귀속 소득세법 제47조·제55조·제59조, 2026년 보험료율(건강 7.19%·장기요양 0.9448%·국민연금 9.5%)
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 13. 쿠팡 판매가·마진 계산기
+## 14. 쿠팡 판매가·마진 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/coupang-margin-calculator/
 - 분류: 직장·자영업 실무
@@ -191,7 +204,7 @@
 - 기준 연도·법령: 쿠팡 판매수수료율·결제수수료 폐지(2026-12-15), 로켓그로스 최저가(2027-01-31까지) 반영 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 14. 손익분기점(BEP) 계산기
+## 15. 손익분기점(BEP) 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/break-even-calculator/
 - 분류: 직장·자영업 실무
@@ -202,7 +215,7 @@
 - 기준 연도·법령: 공헌이익 공식(판매가−변동비, BEP=고정비÷공헌이익) 자체 계산, 소상공인시장진흥공단·중소벤처기업부 가이드 참고 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 15. 상가 임대차 환산보증금·5% 상한 계산기
+## 16. 상가 임대차 환산보증금·5% 상한 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/store-rent-cap-calculator/
 - 분류: 직장·자영업 실무
@@ -213,7 +226,7 @@
 - 기준 연도·법령: 상가건물 임대차보호법(법률 제21083호, 시행 2026-05-12)·시행령(대통령령 제36423호, 시행 2026-07-01), 한국은행 기준금리 3.25%(2026-11-26)
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 16. 유튜브 수익 계산기
+## 17. 유튜브 수익 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/youtube-earnings-calculator/
 - 분류: 크리에이터
@@ -224,7 +237,7 @@
 - 기준 연도·법령: YouTube 고객센터 롱폼 55%·쇼츠 45%(2027-02-01 쇼츠 배분 요건), 우리은행 2026-12-23 매매기준율 1,337.70원 · RPM 범위는 공개 추정치를 종합한 참고 가정값
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 17. 쇼츠·릴스·틱톡 세이프존 체커
+## 18. 쇼츠·릴스·틱톡 세이프존 체커
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/shorts-safe-zone-checker/
 - 분류: 크리에이터
@@ -235,7 +248,7 @@
 - 기준 연도·법령: Google Ads YouTube 세로형 세이프존(상단 288·하단 672·좌 48·우 192), Meta Reels(14%/35%/6%), TikTok In-Feed(12.5%/34.375%/좌우 120·우측 300) — 광고용 공개 기준 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 18. SRT 자막 시간 이동·싱크 보정기
+## 19. SRT 자막 시간 이동·싱크 보정기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/srt-time-shifter/
 - 분류: 크리에이터
@@ -246,7 +259,7 @@
 - 기준 연도·법령: SubRip(SRT) 타임코드 형식, W3C WebVTT 규격, ASS/SSA Dialogue 구조, UTF-8/UTF-8 BOM(RFC 3629) · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 19. 유튜브 썸네일 모바일 가독성 체커
+## 20. 유튜브 썸네일 모바일 가독성 체커
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/thumbnail-readability-checker/
 - 분류: 크리에이터
@@ -257,7 +270,7 @@
 - 기준 연도·법령: 유튜브 권장 규격 1280×720, WCAG 2.1 명도 대비 기준, 모바일 노출 폭 360·168·120px 관측값(휴리스틱) · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 20. 무료 텔레프롬프터
+## 21. 무료 텔레프롬프터
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/teleprompter/
 - 분류: 크리에이터
@@ -268,7 +281,7 @@
 - 기준 연도·법령: 분당 240~300~360자 일반 말하기 속도 참고, CSS word-break: keep-all · 대본은 브라우저 localStorage에만 저장 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 21. 임대차 갱신·통지·신고 타임라인 계산기
+## 22. 임대차 갱신·통지·신고 타임라인 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/lease-renewal-notice-deadline/
 - 분류: 이사·주거·생활
@@ -279,7 +292,7 @@
 - 기준 연도·법령: 주택임대차보호법 현행(2026-01-02 시행), 2027년 공휴일 보정 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 22. 이사 후 주소·행정 신고 마감 체크리스트
+## 23. 이사 후 주소·행정 신고 마감 체크리스트
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/moving-address-deadlines/
 - 분류: 이사·주거·생활
@@ -290,7 +303,7 @@
 - 기준 연도·법령: 주민등록법 제16조·제17조·제40조, 주택임대차보호법 제3조·제3조의2·제3조의6, 부동산 거래신고 등에 관한 법률 제6조의2·제6조의5, 자동차관리법 제11조·제12조, 자동차등록령 제22조·제26조 등 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 23. 프리랜서 계약서 조항 체크리스트
+## 24. 프리랜서 계약서 조항 체크리스트
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/freelance-contract-checklist/
 - 분류: 계약·노무·정산
@@ -301,7 +314,7 @@
 - 기준 연도·법령: 기준일 2026-12-23 · 서명 전 실제 계약 내용과 전문가 검토 권장
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 24. 카톡 이모티콘 작가 수익·정산 계산기
+## 25. 카톡 이모티콘 작가 수익·정산 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/kakao-emoticon-earnings-calculator/
 - 분류: 크리에이터
@@ -312,7 +325,7 @@
 - 기준 연도·법령: 카카오 이모티콘 스튜디오 작가 안내서(원천세 3.3%, 월 단위 정산), 이용약관 제2조·제7조(배분율 별도 계약) · 수수료율은 가정·입력값 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 25. 실업급여 알바 소득 감액·지급일수 계산기
+## 26. 실업급여 알바 소득 감액·지급일수 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/unemployment-part-time-pay-cut/
 - 분류: 계약·노무·정산
@@ -323,7 +336,7 @@
 - 기준 연도·법령: 고용보험법 제46조·제50조·별표 1·제62조·제116조, 시행령 제68조·제69조, 시행규칙 제92조, 2026년 최저임금 10,320원 · 2026년 기준
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 26. 와디즈·텀블벅 크라우드펀딩 정산 비교 계산기
+## 27. 와디즈·텀블벅 크라우드펀딩 정산 비교 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/wadiz-tumblbug-fee-calculator/
 - 분류: 계약·노무·정산
@@ -334,7 +347,7 @@
 - 기준 연도·법령: 와디즈 요금제 안내(2026-12-21 업데이트: 12%·결제 3%+99,000원 등), 텀블벅 수수료 정책(2026-10-01 개정: Start 5%·Run 9%·Boost 15%+3%), VAT 별도 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 27. 퇴직금 중간정산 사유 판정기
+## 28. 퇴직금 중간정산 사유 판정기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/severance-mid-settlement-checker/
 - 분류: 계약·노무·정산
@@ -345,7 +358,7 @@
 - 기준 연도·법령: 근로자퇴직급여 보장법 제8조, 시행령 제3조(시행 2026-03-24), 고용노동부 고시 제2020-139호 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 28. 하도급 대금 60일 지급기한·지연이자 계산기
+## 29. 하도급 대금 60일 지급기한·지연이자 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/subcontract-payment-deadline/
 - 분류: 계약·노무·정산
@@ -356,7 +369,7 @@
 - 기준 연도·법령: 하도급거래 공정화에 관한 법률 제13조(시행 2026-10-02), 공정거래위원회고시 제2018-21호(지연이율 연 15.5%), 어음 할인율 고시 제2015-15호(연 7.5%) · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 29. 어린이집 중도 퇴원 환불 계산기
+## 30. 어린이집 중도 퇴원 환불 계산기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/daycare-refund-calculator/
 - 분류: 이사·주거·생활
@@ -367,7 +380,7 @@
 - 기준 연도·법령: 영유아보육법 제38조, 시행규칙 제23조·제30조의2, 교육부 2026년도 보육사업안내 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 30. 국가별 여권 잔여 유효기간 체커
+## 31. 국가별 여권 잔여 유효기간 체커
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/passport-validity-by-country/
 - 분류: 이사·주거·생활
@@ -378,7 +391,7 @@
 - 기준 연도·법령: 외교부 해외안전여행(0404.go.kr) 출입국정보, 외교부 솅겐협약 안내, 각국 대사관·이민국·미국 CBP·GOV.UK 등 · 기준일 2026-12-23
 - 처리 방식: 무료 · 100% 브라우저 로컬 처리 (입력값·파일 서버 전송 없음)
 
-## 31. 암호화·복호화 인코딩 변환기
+## 32. 암호화·복호화 인코딩 변환기
 
 - 직링크 URL: https://ddaa2244-crypto.github.io/kr-tools-hub/crypto-encoder/
 - 분류: 인코딩·암호화
@@ -395,6 +408,6 @@
 
 - 모든 도구는 단일 HTML 페이지이며 CSS·JS·구조화 데이터(WebApplication + FAQPage JSON-LD)가 안에 들어 있습니다.
 - 지어낸 평점·후기·사용자 수는 어느 페이지에도 넣지 않았습니다.
-- 요율·세율·수수료·법령은 바뀔 수 있으므로 각 페이지 하단의 기준일(2026-12-23)과 공식 출처를 확인하세요.
-- 허브에서 31종을 한눈에 보고 검색·분류 필터로 찾을 수 있습니다: https://ddaa2244-crypto.github.io/kr-tools-hub/
+- 요율·세율·수수료·법령은 바뀔 수 있으므로 각 페이지 하단의 기준일(2026-12-24)과 공식 출처를 확인하세요.
+- 허브에서 32종을 한눈에 보고 검색·분류 필터로 찾을 수 있습니다: https://ddaa2244-crypto.github.io/kr-tools-hub/
 - 같은 목록의 기계 판독용 사이트맵: https://ddaa2244-crypto.github.io/kr-tools-hub/sitemap.xml
