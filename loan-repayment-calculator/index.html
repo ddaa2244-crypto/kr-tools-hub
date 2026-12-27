@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 — 원리금균등·원금균등 월 납입액과 총 이자 비교</title>
+<meta name="description" content="대출 원금과 연 이자율, 기간, 상환 방식을 넣으면 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자, 월별 상환 스케줄을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/loan-repayment-calculator/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="대출 이자 계산기 — 원리금균등·원금균등 월 납입액과 총 이자 비교">
+<meta property="og:description" content="대출 원금과 연 이자율, 기간, 상환 방식을 넣으면 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자, 월별 상환 스케줄을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/loan-repayment-calculator/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "대출 이자 계산기 — 원리금균등·원금균등·만기일시",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/loan-repayment-calculator/",
+ "description": "대출 원금과 연 이자율, 기간, 상환 방식을 넣으면 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자, 월별 상환 스케줄을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "featureList": [
+  "원리금균등·원금균등·만기일시 3가지 상환 방식 계산",
+  "같은 조건 3가지 방식 나란히 비교(월 납입액·총 이자)",
+  "거치기간(이자만 내는 기간) 반영",
+  "연차별 요약과 월별 상환 스케줄(원금·이자·남은 원금)",
+  "금리 ±1%p·+2%p 민감도와 연 20% 최고이자율 경고",
+  "모든 계산은 브라우저 안에서만 처리(오프라인 동작)"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "원리금균등과 원금균등, 어느 쪽이 유리한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "총 이자만 보면 원금균등이 적습니다. 원금을 매달 똑같이 갚아 대출 잔액이 빨리 줄기 때문입니다. 다만 원금균등은 첫 달 납입액이 가장 커서 초기 현금흐름이 빠듯할 수 있습니다. 매달 내는 돈이 일정해야 한다면 원리금균등, 초기 부담을 감당할 수 있고 이자를 줄이고 싶다면 원금균등이 맞습니다. 결과 화면의 3가지 비교표에서 같은 조건의 월 납입액과 총 이자를 나란히 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "만기일시상환은 어떤 경우에 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "대출 기간 동안 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 매달 나가는 돈이 가장 적어 초기 현금흐름에는 유리하지만, 같은 조건에서 총 이자가 가장 많고 만기에 목돈을 마련해야 합니다. 만기 연장을 전제로 한 신용대출·한도대출에서 흔히 쓰입니다. 만기일에 원금을 갚지 못하면 연체이자가 붙을 수 있으므로 상환 계획을 함께 세워야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "거치기간을 넣으면 어떻게 달라지나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "거치기간에는 원금을 갚지 않고 이자만 냅니다. 그 기간 동안 대출 잔액이 줄지 않아 총 이자가 늘고, 거치기간이 끝난 뒤 남은 기간에 원금을 나눠 갚기 때문에 이후 월 납입액이 커집니다. 예를 들어 1억 원·연 4.2%·30년 원리금균등에 거치 12개월을 넣으면, 첫 12개월은 매달 이자 350,000원을 내고 13개월부터 매달 497,478원을 냅니다. 총 이자는 77,322,261원으로 거치기간이 없을 때(76,046,183원)보다 1,276,078원 많아집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "월별 상환 스케줄은 어디서 보나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "결과 카드 아래의 '연차별 상환 요약 보기'와 '월별 상환 스케줄 전체 보기'를 펼치면 회차별 납입액·원금·이자·남은 원금을 볼 수 있습니다. 연차별 요약은 1년 단위로 합계와 연말 잔액을 보여 주고, 월별 스케줄은 전체 회차를 표로 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "금리가 0%이거나 아주 낮아도 계산되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 연 이자율을 0%로 넣으면 이자 없이 원금만 기간으로 나눠 갚는 결과가 나옵니다. 원리금균등과 원금균등은 매달 원금 ÷ 개월 수를 내고, 만기일시는 만기에 원금 전액을 갚는 것으로 표시됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "은행 앱이나 상환예정표와 금액이 조금 다른데요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 계산기는 연 이율을 12로 나눈 월 이율로 계산하는 표준 월 단위 방식을 씁니다. 금융기관은 실제 일수(28~31일)를 반영하거나 원 단위에서 절사·반올림을 다르게 처리해 몇 원~수천 원 차이가 날 수 있습니다. 변동금리·중도상환수수료·우대금리 변동도 결과에 영향을 줍니다. 실제 금액은 금융기관의 상환예정표와 상품설명서가 기준입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "연 20%가 넘는 금리가 입력되는데 괜찮은가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "「이자제한법」상 금전대차의 최고이자율과 「대부업 등의 등록 및 금융이용자 보호에 관한 법률」상 이자율 상한은 모두 연 20%입니다. 20%를 넘으면 화면에 경고가 표시됩니다. 제도권 금융회사의 일반 대출은 통상 20% 아래이며, 이보다 높은 금리를 요구받았다면 불법 고금리 여부를 확인하세요. 신고·상담은 금융감독원(1332)이나 경찰·지자체에 할 수 있습니다."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "생활도구함",
+   "item": "https://ddaa2244-crypto.github.io/kr-tools-hub/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "대출 이자 계산기",
+   "item": "https://ddaa2244-crypto.github.io/kr-tools-hub/loan-repayment-calculator/"
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip small{font-weight:500;color:var(--muted);margin-left:4px;font-size:11.5px}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip[aria-pressed="true"] small,.chip.is-active small{color:#dfe7ff}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.grid-2.stack-mobile,.grid-3.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 상환 방식 선택 (3분할) */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:44px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;cursor:pointer;text-align:center}
+.seg button .seg-sub{font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.seg button[aria-pressed="true"] .seg-sub{color:var(--brand-dark)}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 표 */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr.is-selected td{background:var(--brand-soft);font-weight:700}
+table.tbl tr.is-total td{font-weight:800;background:#f7f9fd}
+table.tbl.sched{min-width:480px;font-size:12.5px}
+/* 좁은 화면에서는 표를 카드형으로 펼침(가로 잘림 방지) */
+table.tbl.stack{min-width:0}
+table.tbl.compact{font-size:13px}
+table.tbl.compact th,table.tbl.compact td{padding:8px 8px}
+table.tbl.compact th{white-space:normal}
+@media(max-width:640px){
+  .stack-wrap{border:0;border-radius:0;overflow:visible;margin-top:6px}
+  table.tbl.stack{display:block;font-size:13.5px}
+  table.tbl.stack thead{display:none}
+  table.tbl.stack tbody{display:block}
+  table.tbl.stack tr{display:block;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  table.tbl.stack tr:last-child{margin-bottom:0}
+  table.tbl.stack tr.is-selected{background:var(--brand-soft)}
+  table.tbl.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:3px 0;text-align:right;white-space:normal;min-width:0}
+  table.tbl.stack td::before{content:attr(data-label);color:var(--muted);font-weight:600;font-size:12.5px;text-align:left;flex:0 0 auto}
+  table.tbl.stack td:first-child{display:block;font-weight:800;font-size:14.5px;text-align:left;padding:0 0 6px;margin-bottom:3px;border-bottom:1px dashed var(--line)}
+  table.tbl.stack td:first-child::before{content:'';display:none}
+  table.tbl.stack td.block{display:block;text-align:left}
+  table.tbl.stack td.block::before{display:block;margin-bottom:2px}
+  table.tbl.stack td.num{text-align:right}
+  table.tbl.stack td.num.block{text-align:left}
+  table.tbl.stack td.block{width:100%}
+  table.tbl.stack td[colspan]{display:block;text-align:left}
+  table.tbl.stack td[colspan]::before{content:'';display:none}
+}
+.detail-box{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:10px 12px}
+.detail-box summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:14.5px}
+.detail-box .table-wrap{margin-top:4px;background:#fff}
+.detail-scroll{max-height:420px;overflow:auto}
+.table-caption{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.badge-pick{background:var(--brand);color:#fff}
+.badge-soft{background:var(--brand-soft);color:var(--brand-dark)}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.info .formula{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0;line-height:1.7}
+.nowrap{white-space:nowrap}
+.ref-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 함께 보기 */
+.related{margin-top:14px}
+.related-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:640px){.related-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.related-list a{display:flex;flex-direction:column;justify-content:center;min-height:52px;min-width:44px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);line-height:1.4}
+.related-list a:hover,.related-list a:focus{border-color:var(--brand)}
+.related-list .rt{font-weight:700;font-size:14.5px}
+.related-list .rs{font-size:12.5px;color:var(--muted);margin-top:2px}
+.related-hub{margin:10px 0 0;font-size:13.5px}
+.related-hub a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 2px;font-weight:700}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+.footer .disclaimer{font-size:12.5px}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#172033;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>대출 이자 계산기</span>
+  </nav>
+  <h1>대출 이자 계산기 — 같은 금리라도 갚는 방식에 따라 이자가 달라진다</h1>
+  <p class="lead">대출 원금·연 이자율·기간을 넣고 상환 방식을 고르면 매달 내는 돈과 총 이자가 바로 나옵니다. 세 가지 방식을 같은 조건으로 나란히 비교하고, 금리가 1%p 바뀔 때 총 이자가 얼마나 달라지는지도 함께 보여 줍니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text">대출 원금(만원)·연 이자율·기간을 입력하거나 <b>빠른 입력 버튼</b>을 누릅니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text"><b>상환 방식</b>(원리금균등·원금균등·만기일시)을 고르고, 필요하면 <b>거치기간</b>을 넣습니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>총 이자·월 납입액</b>과 세 방식 비교표, 연차별·월별 상환 스케줄을 확인하고 필요하면 결과를 복사합니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+      <h2 class="card-title">대출 조건 입력 <small>입력 즉시 계산</small></h2>
+
+      <div class="field">
+        <label for="amount">대출 원금 (만원)</label>
+        <div class="field-inline">
+          <input id="amount" type="number" inputmode="numeric" step="any" min="0" placeholder="예: 10000" aria-describedby="amountHint">
+          <span class="unit">만원</span>
+        </div>
+        <span class="hint" id="amountHint">1억 원 = 10,000만원</span>
+        <div class="chips" aria-label="대출 원금 빠른 입력">
+          <button type="button" class="chip" data-manwon="1000">1,000만</button>
+          <button type="button" class="chip" data-manwon="5000">5,000만</button>
+          <button type="button" class="chip" data-manwon="10000">1억</button>
+          <button type="button" class="chip" data-manwon="30000">3억</button>
+          <button type="button" class="chip" data-manwon="50000">5억</button>
+        </div>
+      </div>
+
+      <div class="grid-2 stack-mobile">
+        <div class="field">
+          <label for="rate">연 이자율 (%)</label>
+          <div class="field-inline">
+            <input id="rate" type="number" inputmode="decimal" step="0.01" min="0" max="100" placeholder="예: 4.2">
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">연 단위 금리 · 월 이율은 12로 나눕니다</span>
+          <div class="chips" aria-label="연 이자율 빠른 입력">
+            <button type="button" class="chip" data-rate="3.5">3.5%</button>
+            <button type="button" class="chip" data-rate="4.2">4.2%</button>
+            <button type="button" class="chip" data-rate="5.0">5.0%</button>
+            <button type="button" class="chip" data-rate="6.5">6.5%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="years">대출 기간 (년)</label>
+          <div class="field-inline">
+            <input id="years" type="number" inputmode="decimal" step="0.5" min="0.5" max="50" placeholder="예: 30" aria-describedby="monthsHint">
+            <span class="unit">년</span>
+          </div>
+          <span class="hint" id="monthsHint">30년 = 360개월</span>
+          <div class="chips" aria-label="대출 기간 빠른 입력">
+            <button type="button" class="chip" data-years="1">1년</button>
+            <button type="button" class="chip" data-years="3">3년</button>
+            <button type="button" class="chip" data-years="5">5년</button>
+            <button type="button" class="chip" data-years="10">10년</button>
+            <button type="button" class="chip" data-years="20">20년</button>
+            <button type="button" class="chip" data-years="30">30년</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="grace">거치기간 (개월) <small class="hint">선택 · 이자만 내는 기간</small></label>
+        <div class="field-inline">
+          <input id="grace" type="number" inputmode="numeric" step="1" min="0" max="599" placeholder="없으면 0" value="0">
+          <span class="unit">개월</span>
+        </div>
+        <span class="hint">원금 상환 없이 이자만 내는 기간입니다. 없으면 0을 두세요.</span>
+        <div class="chips" aria-label="거치기간 빠른 입력">
+          <button type="button" class="chip" data-grace="0">없음</button>
+          <button type="button" class="chip" data-grace="12">1년</button>
+          <button type="button" class="chip" data-grace="24">2년</button>
+          <button type="button" class="chip" data-grace="36">3년</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="methodLabel">상환 방식</span>
+        <div class="seg" role="group" aria-labelledby="methodLabel">
+          <button type="button" data-method="annuity" aria-pressed="true">원리금균등<span class="seg-sub">매달 같은 금액</span></button>
+          <button type="button" data-method="equalPrincipal" aria-pressed="false">원금균등<span class="seg-sub">원금 똑같이</span></button>
+          <button type="button" data-method="bullet" aria-pressed="false">만기일시<span class="seg-sub">이자만·만기 원금</span></button>
+        </div>
+        <span class="hint" id="methodHint">원리금균등: 원금과 이자를 합친 금액이 매달 같습니다.</span>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" id="resetBtn" class="btn btn-ghost">초기화</button>
+        <button type="button" id="copyBtn" class="btn btn-secondary">결과 복사</button>
+      </div>
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+      <h2 class="card-title">계산 결과</h2>
+      <div class="big-result" id="mainResult" aria-live="polite">대출 조건을 입력해 보세요</div>
+      <div class="result-sub" id="mainSub">대출 원금·연 이자율·기간을 넣으면 바로 계산됩니다.</div>
+
+      <div id="warnBox" aria-live="polite"></div>
+
+      <div class="kv">
+        <div class="kv-row"><span class="k">총 이자</span><span class="v" id="resTotalInterest">—</span></div>
+        <div class="kv-row"><span class="k">총 상환액 (원금 + 이자)</span><span class="v" id="resTotalPayment">—</span></div>
+        <div class="kv-row"><span class="k">월 평균 납입액</span><span class="v" id="resAverage">—</span></div>
+        <div class="kv-row"><span class="k">첫 달 납입액</span><span class="v" id="resFirst">—</span></div>
+        <div class="kv-row"><span class="k">마지막 달 납입액</span><span class="v" id="resLast">—</span></div>
+        <div class="kv-row"><span class="k">총 상환액 중 이자 비중</span><span class="v" id="resShare">—</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="card-title">상환 방식 3가지 비교 <small>같은 조건</small></h3>
+      <div class="table-wrap stack-wrap">
+        <table class="tbl stack compact">
+          <thead><tr><th>상환 방식</th><th class="num">월 납입액</th><th class="num">마지막 달</th><th class="num">총 이자</th></tr></thead>
+          <tbody id="compareBody">
+            <tr><td colspan="4">대출 조건을 입력하면 세 가지 방식을 비교합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption" id="compareNote">월 납입액은 거치기간이 끝난 뒤 첫 달 기준입니다. 만기일시는 매달 이자만 냅니다.</p>
+
+      <div class="divider"></div>
+      <h3 class="card-title">금리가 바뀌면 <small>선택한 방식 · 같은 원금·기간</small></h3>
+      <div class="table-wrap stack-wrap">
+        <table class="tbl stack compact">
+          <thead><tr><th>연 이자율</th><th class="num">월 납입액</th><th class="num">총 이자</th></tr></thead>
+          <tbody id="sensBody">
+            <tr><td colspan="3">대출 조건을 입력하면 금리별 결과를 비교합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">고정금리 가정입니다. 변동금리는 금리가 바뀔 때마다 납입액이 다시 계산됩니다.</p>
+
+      <details class="detail-box" id="yearlyBox">
+        <summary>연차별 상환 요약 보기</summary>
+        <div class="table-wrap stack-wrap">
+          <table class="tbl stack compact sched">
+            <thead><tr><th>연차</th><th class="num">납입 원금</th><th class="num">납입 이자</th><th class="num">연말 남은 원금</th></tr></thead>
+            <tbody id="yearlyBody"><tr><td colspan="4">대출 조건을 입력하면 연차별 요약이 표시됩니다.</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="detail-box" id="monthlyBox">
+        <summary>월별 상환 스케줄 전체 보기</summary>
+        <p class="table-caption" style="margin:0 0 6px">좁은 화면에서는 표를 좌우로 밀어서 볼 수 있습니다.</p>
+        <div class="table-wrap detail-scroll">
+          <table class="tbl sched">
+            <thead><tr><th>회차</th><th class="num">납입액</th><th class="num">원금</th><th class="num">이자</th><th class="num">남은 원금</th></tr></thead>
+            <tbody id="monthlyBody"><tr><td colspan="5">대출 조건을 입력하면 월별 스케줄이 표시됩니다.</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <section class="card info" aria-label="상환 방식 설명">
+    <h2>상환 방식 3가지, 같은 조건이면 총 이자가 이렇게 달라집니다</h2>
+    <p>대출 원금 1억 원, 연 이자율 4.2%, 기간 30년(360개월), 거치기간 없음으로 맞춰 놓고 상환 방식만 바꿔 본 숫자입니다. 같은 돈을 같은 금리로 빌려도 <strong>원금을 얼마나 빨리 갚느냐</strong>에 따라 이자가 달라집니다.</p>
+    <div class="table-wrap stack-wrap">
+      <table class="tbl stack compact ">
+        <thead><tr><th>상환 방식</th><th class="num">월 납입액</th><th class="num">총 이자</th><th class="num">특징</th></tr></thead>
+        <tbody>
+          <tr><td><strong>원리금균등</strong></td><td class="num" data-label="월 납입액">매달 489,017원</td><td class="num" data-label="총 이자">76,046,183원</td><td class="num block" data-label="특징">매달 같은 금액이라 계획을 세우기 쉬움. 초기에는 이자 비중이 큼</td></tr>
+          <tr><td><strong>원금균등</strong></td><td class="num" data-label="월 납입액">첫 달 627,778원 → 마지막 달 278,750원</td><td class="num" data-label="총 이자">63,175,000원</td><td class="num block" data-label="특징">원금을 매달 똑같이 갚아 초기 부담이 크지만 총 이자가 가장 적음</td></tr>
+          <tr><td><strong>만기일시</strong></td><td class="num" data-label="월 납입액">매달 350,000원 (만기 100,350,000원)</td><td class="num" data-label="총 이자">126,000,000원</td><td class="num block" data-label="특징">매달 이자만 내다가 만기에 원금을 한 번에 갚음. 총 이자가 가장 많음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">원 단위 미만 반올림에 따라 실제 상환예정표와 수십~수백 원 차이가 날 수 있습니다.</p>
+
+    <h3>핵심 공식</h3>
+    <div class="formula">
+      <div>월 이율 r = 연 이자율 ÷ 12</div>
+      <div><strong>원리금균등</strong> 월 납입액 = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</div>
+      <div><strong>원금균등</strong> 월 납입액 = P ÷ n + 남은 원금 × r</div>
+      <div><strong>만기일시</strong> 월 납입액 = P × r (마지막 달에 P를 더해 상환)</div>
+      <div class="mini">P = 대출 원금, n = 상환 개월 수(거치기간을 뺀 기간). 금리가 0%이면 r = 0으로 두고 원금만 나눠 갚습니다.</div>
+    </div>
+
+    <h3>예시로 따라가기 — 1억 원 · 연 4.2% · 30년 · 원리금균등</h3>
+    <ol>
+      <li>월 이율 = 4.2% ÷ 12 = 0.35%(0.0035)</li>
+      <li>월 납입액 = 100,000,000 × 0.0035 ÷ (1 − 1.0035<sup>−360</sup>) ≒ <strong>489,017원</strong></li>
+      <li>첫 달 이자 = 100,000,000 × 0.0035 = 350,000원, 첫 달 원금 = 489,017 − 350,000 = 139,017원</li>
+      <li>1년차 납입 이자 4,167,509원, 연말 남은 원금 98,299,303원 · 2년차 이자 4,094,689원처럼 이자가 조금씩 줄어듭니다</li>
+      <li>30년 동안 낸 총 이자 = <strong>76,046,183원</strong>, 총 상환액 = 176,046,183원</li>
+    </ol>
+
+    <h3>금리 1%p가 총 이자를 얼마나 바꾸나 (1억 원 · 30년 · 원리금균등)</h3>
+    <div class="table-wrap stack-wrap">
+      <table class="tbl stack compact ">
+        <thead><tr><th>연 이자율</th><th class="num">월 납입액</th><th class="num">총 이자</th><th class="num">4.2% 대비 차이</th></tr></thead>
+        <tbody>
+          <tr><td>3.2%</td><td class="num" data-label="월 납입액">432,467원</td><td class="num" data-label="총 이자">55,688,071원</td><td class="num" data-label="4.2% 대비 차이">−20,358,112원</td></tr>
+          <tr><td><strong>4.2%</strong></td><td class="num" data-label="월 납입액">489,017원</td><td class="num" data-label="총 이자">76,046,183원</td><td class="num" data-label="4.2% 대비 차이">—</td></tr>
+          <tr><td>5.2%</td><td class="num" data-label="월 납입액">549,111원</td><td class="num" data-label="총 이자">97,679,917원</td><td class="num" data-label="4.2% 대비 차이">+21,633,734원</td></tr>
+          <tr><td>6.2%</td><td class="num" data-label="월 납입액">612,469원</td><td class="num" data-label="총 이자">120,488,832원</td><td class="num" data-label="4.2% 대비 차이">+44,442,649원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">금리가 1%p 오르면 1억 원·30년 원리금균등의 총 이자가 약 2,100만 원 늘어납니다. 대출 기간이 길수록 금리 차이의 영향이 커집니다.</p>
+
+    <h3>이 계산기가 반영하지 않는 것</h3>
+    <ul>
+      <li><strong>변동금리</strong> — 입력한 금리가 만기까지 그대로라고 가정합니다. 변동금리는 기준금리가 바뀔 때마다 월 납입액이 다시 계산됩니다.</li>
+      <li><strong>중도상환수수료</strong> — 은행·상품·상환 시점에 따라 다릅니다. 중도상환을 계획한다면 상품설명서의 수수료율과 면제 기간을 함께 확인하세요.</li>
+      <li><strong>실제 일수 계산</strong> — 이 계산기는 연 이율을 12로 나눈 월 이율로 계산합니다. 금융기관은 달마다 일수(28~31일)를 반영해 원 단위에서 몇 원~수천 원 차이가 날 수 있습니다.</li>
+      <li><strong>인지세·보증료·근저당 설정비·우대금리 변동</strong> — 대출 실행 시 드는 별도 비용은 포함하지 않습니다.</li>
+    </ul>
+
+    <h3>연 20%를 넘는 금리는 확인이 필요합니다</h3>
+    <p>「이자제한법」상 금전대차의 최고이자율은 연 20%이고, 「대부업 등의 등록 및 금융이용자 보호에 관한 법률」상 대부업자·여신금융기관의 이자율 상한도 연 20%입니다. 입력한 금리가 20%를 넘으면 결과 화면에 경고가 표시됩니다. 은행·저축은행·카드사 같은 제도권 금융회사의 신용대출·담보대출 금리는 통상 이보다 낮으며, 상품설명서에 적힌 약정 금리가 항상 우선입니다.</p>
+    <p class="ref-note">면책: 이 도구는 입력한 조건을 표준 공식으로 계산하는 참고용 계산기이며, 대출 승인·금리·상환 조건을 보장하지 않습니다. 실제 상환금액은 금융기관의 상환예정표와 상품설명서를 기준으로 확인하세요.</p>
+  </section>
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 원리금균등과 원금균등, 어느 쪽이 유리한가요?</summary><p>총 이자만 보면 원금균등이 적습니다. 원금을 매달 똑같이 갚아 대출 잔액이 빨리 줄기 때문입니다. 다만 원금균등은 첫 달 납입액이 가장 커서 초기 현금흐름이 빠듯할 수 있습니다. 매달 내는 돈이 일정해야 한다면 원리금균등, 초기 부담을 감당할 수 있고 이자를 줄이고 싶다면 원금균등이 맞습니다. 결과 화면의 3가지 비교표에서 같은 조건의 월 납입액과 총 이자를 나란히 확인하세요.</p></details>
+    <details class="faq-item"><summary>Q. 만기일시상환은 어떤 경우에 쓰나요?</summary><p>대출 기간 동안 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 매달 나가는 돈이 가장 적어 초기 현금흐름에는 유리하지만, 같은 조건에서 총 이자가 가장 많고 만기에 목돈을 마련해야 합니다. 만기 연장을 전제로 한 신용대출·한도대출에서 흔히 쓰입니다. 만기일에 원금을 갚지 못하면 연체이자가 붙을 수 있으므로 상환 계획을 함께 세워야 합니다.</p></details>
+    <details class="faq-item"><summary>Q. 거치기간을 넣으면 어떻게 달라지나요?</summary><p>거치기간에는 원금을 갚지 않고 이자만 냅니다. 그 기간 동안 대출 잔액이 줄지 않아 총 이자가 늘고, 거치기간이 끝난 뒤 남은 기간에 원금을 나눠 갚기 때문에 이후 월 납입액이 커집니다. 예를 들어 1억 원·연 4.2%·30년 원리금균등에 거치 12개월을 넣으면, 첫 12개월은 매달 이자 350,000원을 내고 13개월부터 매달 497,478원을 냅니다. 총 이자는 77,322,261원으로 거치기간이 없을 때(76,046,183원)보다 1,276,078원 많아집니다.</p></details>
+    <details class="faq-item"><summary>Q. 월별 상환 스케줄은 어디서 보나요?</summary><p>결과 카드 아래의 &#x27;연차별 상환 요약 보기&#x27;와 &#x27;월별 상환 스케줄 전체 보기&#x27;를 펼치면 회차별 납입액·원금·이자·남은 원금을 볼 수 있습니다. 연차별 요약은 1년 단위로 합계와 연말 잔액을 보여 주고, 월별 스케줄은 전체 회차를 표로 보여 줍니다.</p></details>
+    <details class="faq-item"><summary>Q. 금리가 0%이거나 아주 낮아도 계산되나요?</summary><p>네. 연 이자율을 0%로 넣으면 이자 없이 원금만 기간으로 나눠 갚는 결과가 나옵니다. 원리금균등과 원금균등은 매달 원금 ÷ 개월 수를 내고, 만기일시는 만기에 원금 전액을 갚는 것으로 표시됩니다.</p></details>
+    <details class="faq-item"><summary>Q. 은행 앱이나 상환예정표와 금액이 조금 다른데요?</summary><p>이 계산기는 연 이율을 12로 나눈 월 이율로 계산하는 표준 월 단위 방식을 씁니다. 금융기관은 실제 일수(28~31일)를 반영하거나 원 단위에서 절사·반올림을 다르게 처리해 몇 원~수천 원 차이가 날 수 있습니다. 변동금리·중도상환수수료·우대금리 변동도 결과에 영향을 줍니다. 실제 금액은 금융기관의 상환예정표와 상품설명서가 기준입니다.</p></details>
+    <details class="faq-item"><summary>Q. 연 20%가 넘는 금리가 입력되는데 괜찮은가요?</summary><p>「이자제한법」상 금전대차의 최고이자율과 「대부업 등의 등록 및 금융이용자 보호에 관한 법률」상 이자율 상한은 모두 연 20%입니다. 20%를 넘으면 화면에 경고가 표시됩니다. 제도권 금융회사의 일반 대출은 통상 20% 아래이며, 이보다 높은 금리를 요구받았다면 불법 고금리 여부를 확인하세요. 신고·상담은 금융감독원(1332)이나 경찰·지자체에 할 수 있습니다.</p></details>
+  </section>
+
+  <section class="card related" aria-label="함께 보면 좋은 도구">
+    <h2 class="card-title">함께 보면 좋은 도구</h2>
+    <ul class="related-list">
+      <li><a class="tap" href="../salary-after-tax-calculator/"><span class="rt">연봉 실수령액 계산기</span><span class="rs">4대보험·소득세 공제 후 월 실수령액</span></a></li>
+      <li><a class="tap" href="../severance-pay-calculator/"><span class="rt">퇴직금 계산기</span><span class="rs">평균임금·통상임금 비교</span></a></li>
+      <li><a class="tap" href="../income-tax-calculator/"><span class="rt">종합소득세 계산기</span><span class="rs">프리랜서 3.3% 정산</span></a></li>
+      <li><a class="tap" href="../store-rent-cap-calculator/"><span class="rt">상가 임대차 5% 상한 계산기</span><span class="rs">환산보증금·월세 전환</span></a></li>
+    </ul>
+    <p class="related-hub"><a class="tap" href="../index.html">생활도구함 전체 도구 목록 보기 →</a></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-26 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 금융위원회 카드뉴스 「대출받기 전 대출 기초 상식!」(2024-09-30) · 한국주택금융공사 「예상원리금 조회」 · 국가법령정보센터 「이자제한법 제2조제1항의 최고이자율에 관한 규정」(연 20%) · 「대부업 등의 등록 및 금융이용자 보호에 관한 법률 시행령」 제5조(연 20%) · 금융감독원 파인 「금융거래계산기」 안내(원리금균등·원금균등·만기일시)</p>
+    <p class="disclaimer"><strong>면책</strong> 이 계산기는 연 이자율을 12로 나눈 월 이율로 계산하는 표준 월 단위 방식을 따르며, 고정금리·중도상환수수료 없음·거치기간 반영을 가정합니다. 실제 금융기관은 일수·원 단위 처리·수수료에 따라 금액이 달라질 수 있으므로 상품설명서와 상환예정표를 우선 확인하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·금융·행정상의 공식 판단이 아닙니다. 최종 확인은 금융기관·접수 기관 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 호출은 Google Analytics 4 방문 통계 태그(G-HRHTVW77CN)뿐이며, 입력값은 분석 데이터에 포함되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ==CORE_START== */
+var LOAN_MAX_LEGAL_RATE = 20;
+var LOAN_METHODS = ['annuity', 'equalPrincipal', 'bullet'];
+var LOAN_METHOD_LABELS = { annuity: '원리금균등', equalPrincipal: '원금균등', bullet: '만기일시' };
+
+function loanMonthlyRate(annualRatePct) {
+  return Number(annualRatePct) / 100 / 12;
+}
+
+function annuityPayment(principal, monthlyRate, months) {
+  var P = Number(principal), r = Number(monthlyRate), n = Math.round(Number(months));
+  if (!(n > 0) || !(P > 0)) return 0;
+  if (!(r > 0)) return P / n;
+  return P * r / (1 - Math.pow(1 + r, -n));
+}
+
+function buildLoanSchedule(opts) {
+  opts = opts || {};
+  var principal = Math.round(Number(opts.principal));
+  var ratePct = Number(opts.annualRatePct);
+  var months = Math.round(Number(opts.months));
+  var method = opts.method || 'annuity';
+  var grace = Math.max(0, Math.round(Number(opts.graceMonths || 0) || 0));
+  if (LOAN_METHODS.indexOf(method) < 0) return { ok: false, error: 'METHOD' };
+  if (!isFinite(principal) || principal <= 0) return { ok: false, error: 'PRINCIPAL' };
+  if (!isFinite(ratePct) || ratePct < 0 || ratePct > 100) return { ok: false, error: 'RATE' };
+  if (!isFinite(months) || months < 1 || months > 600) return { ok: false, error: 'MONTHS' };
+  if (method === 'bullet') grace = 0;
+  if (grace < 0 || grace >= months) return { ok: false, error: 'GRACE' };
+
+  var r = loanMonthlyRate(ratePct);
+  var balance = principal;
+  var rows = [];
+  var totalInterest = 0;
+  var n2 = months - grace;
+  var fixed = (method === 'annuity') ? annuityPayment(principal, r, n2) : 0;
+  var equalPart = (method === 'equalPrincipal') ? principal / n2 : 0;
+
+  for (var m = 1; m <= months; m++) {
+    var interest = balance * r;
+    var principalPaid = 0;
+    var payment = 0;
+    if (method === 'bullet') {
+      principalPaid = (m === months) ? balance : 0;
+      payment = principalPaid + interest;
+    } else if (m <= grace) {
+      principalPaid = 0;
+      payment = interest;
+    } else if (method === 'annuity') {
+      principalPaid = (m === months) ? balance : (fixed - interest);
+      payment = principalPaid + interest;
+    } else {
+      principalPaid = (m === months) ? balance : equalPart;
+      payment = principalPaid + interest;
+    }
+    if (!(principalPaid >= 0)) principalPaid = 0;
+    balance = (m === months) ? 0 : Math.max(0, balance - principalPaid);
+    totalInterest += interest;
+    rows.push({ month: m, payment: payment, principal: principalPaid, interest: interest, balance: balance });
+  }
+
+  var firstPayment = rows[0].payment;
+  var lastPayment = rows[months - 1].payment;
+  var maxPayment = firstPayment;
+  var minPayment = firstPayment;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].payment > maxPayment) maxPayment = rows[i].payment;
+    if (rows[i].payment < minPayment) minPayment = rows[i].payment;
+  }
+  var postGraceFirst = rows[Math.min(grace, months - 1)].payment;
+  var headlinePayment = postGraceFirst;
+  if (method === 'annuity') headlinePayment = fixed;
+  if (method === 'bullet') headlinePayment = rows[0].payment;
+  var totalPayment = principal + totalInterest;
+
+  return {
+    ok: true,
+    method: method,
+    principal: principal,
+    annualRatePct: ratePct,
+    months: months,
+    graceMonths: grace,
+    rows: rows,
+    totalInterest: totalInterest,
+    totalPayment: totalPayment,
+    firstPayment: firstPayment,
+    lastPayment: lastPayment,
+    maxPayment: maxPayment,
+    minPayment: minPayment,
+    headlinePayment: headlinePayment,
+    fixedPayment: fixed,
+    averagePayment: totalPayment / months,
+    interestShare: totalPayment > 0 ? (totalInterest / totalPayment * 100) : 0
+  };
+}
+
+function summarizeLoan(opts) {
+  opts = opts || {};
+  var requestedGrace = Math.max(0, Math.round(Number(opts.graceMonths || 0) || 0));
+  var base = buildLoanSchedule(opts);
+  if (!base.ok) return base;
+  var compare = {};
+  for (var i = 0; i < LOAN_METHODS.length; i++) {
+    var m = LOAN_METHODS[i];
+    var s = buildLoanSchedule({
+      principal: base.principal,
+      annualRatePct: base.annualRatePct,
+      months: base.months,
+      method: m,
+      graceMonths: (m === 'bullet') ? 0 : requestedGrace
+    });
+    if (s.ok) {
+      compare[m] = {
+        ok: true,
+        method: m,
+        label: LOAN_METHOD_LABELS[m],
+        headlinePayment: s.headlinePayment,
+        firstPayment: s.firstPayment,
+        lastPayment: s.lastPayment,
+        totalInterest: s.totalInterest,
+        totalPayment: s.totalPayment,
+        graceMonths: s.graceMonths
+      };
+    } else {
+      compare[m] = { ok: false, error: s.error, method: m, label: LOAN_METHOD_LABELS[m] };
+    }
+  }
+  var deltas = [-1, 0, 1, 2];
+  var sensitivity = [];
+  var selMethod = opts.method || 'annuity';
+  for (var d = 0; d < deltas.length; d++) {
+    var rr = base.annualRatePct + deltas[d];
+    if (rr < 0) rr = 0;
+    var s2 = buildLoanSchedule({
+      principal: base.principal,
+      annualRatePct: rr,
+      months: base.months,
+      method: selMethod,
+      graceMonths: requestedGrace
+    });
+    if (s2.ok) {
+      sensitivity.push({
+        delta: deltas[d],
+        rate: rr,
+        headlinePayment: s2.headlinePayment,
+        totalInterest: s2.totalInterest,
+        totalPayment: s2.totalPayment
+      });
+    }
+  }
+  return {
+    ok: true,
+    requestedGraceMonths: requestedGrace,
+    legalRateExceeded: base.annualRatePct > LOAN_MAX_LEGAL_RATE,
+    summary: base,
+    compare: compare,
+    sensitivity: sensitivity
+  };
+}
+
+function loanFmtInt(n) {
+  var v = Math.round(Number(n) + 1e-9);
+  if (!isFinite(v)) return '0';
+  var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (v < 0 ? '-' : '') + s;
+}
+
+function loanFmtWon(n) {
+  return loanFmtInt(n) + '원';
+}
+
+function loanWonToKorean(n) {
+  var won = Math.round(Number(n));
+  if (!isFinite(won)) return '';
+  if (Math.abs(won) < 10000) return loanFmtWon(won);
+  var man = Math.round(won / 10000);
+  if (man >= 10000) {
+    var eok = Math.floor(man / 10000);
+    var rem = man % 10000;
+    return eok + '억' + (rem ? ' ' + loanFmtInt(rem) + '만' : '') + ' 원';
+  }
+  if (man >= 1) return loanFmtInt(man) + '만 원';
+  return loanFmtWon(won);
+}
+
+function loanFmtMonths(months) {
+  var y = Math.floor(months / 12), m = months % 12;
+  if (m === 0) return y + '년(' + months + '개월)';
+  if (y === 0) return months + '개월';
+  return y + '년 ' + m + '개월(' + months + '개월)';
+}
+/* ==CORE_END== */
+</script>
+<script>
+/* 대출 이자 계산기 — 입력·렌더·복사·초기화 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var amountEl = $('amount'), rateEl = $('rate'), yearsEl = $('years'), graceEl = $('grace');
+  var amountHint = $('amountHint'), monthsHint = $('monthsHint'), methodHint = $('methodHint');
+  var mainResult = $('mainResult'), mainSub = $('mainSub'), warnBox = $('warnBox');
+  var compareBody = $('compareBody'), sensBody = $('sensBody');
+  var yearlyBody = $('yearlyBody'), monthlyBody = $('monthlyBody');
+  var toast = $('toast'), toastTimer = null;
+  var state = { method: 'annuity' };
+
+  var METHOD_HINTS = {
+    annuity: '원리금균등: 원금과 이자를 합친 금액이 매달 같습니다.',
+    equalPrincipal: '원금균등: 원금을 매달 똑같이 갚고, 남은 원금에 붙는 이자가 점점 줄어듭니다.',
+    bullet: '만기일시: 매달 이자만 내다가 만기의 마지막 달에 원금 전액을 갚습니다.'
+  };
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+
+  function setPressed(selector, attr, value) {
+    var nodes = document.querySelectorAll(selector);
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('aria-pressed', String(nodes[i].getAttribute(attr) === String(value)));
+    }
+  }
+
+  function setMethod(method) {
+    state.method = method;
+    setPressed('.seg button', 'data-method', method);
+    methodHint.textContent = METHOD_HINTS[method];
+    recalc();
+  }
+
+  function readInputs() {
+    var rawAmount = amountEl.value.trim();
+    var rawRate = rateEl.value.trim();
+    var rawYears = yearsEl.value.trim();
+    var rawGrace = graceEl.value.trim();
+    return {
+      empty: (rawAmount === '' || rawRate === '' || rawYears === ''),
+      amountManwon: rawAmount === '' ? NaN : Number(rawAmount),
+      rate: rawRate === '' ? NaN : Number(rawRate),
+      years: rawYears === '' ? NaN : Number(rawYears),
+      grace: rawGrace === '' ? 0 : Number(rawGrace)
+    };
+  }
+
+  function idle() {
+    mainResult.textContent = '대출 조건을 입력해 보세요';
+    mainResult.className = 'big-result';
+    mainSub.textContent = '대출 원금·연 이자율·기간을 넣으면 바로 계산됩니다.';
+    warnBox.innerHTML = '';
+    ['resTotalInterest', 'resTotalPayment', 'resAverage', 'resFirst', 'resLast', 'resShare'].forEach(function (id) { $(id).textContent = '—'; });
+    compareBody.innerHTML = '<tr><td colspan="4">대출 조건을 입력하면 세 가지 방식을 비교합니다.</td></tr>';
+    sensBody.innerHTML = '<tr><td colspan="3">대출 조건을 입력하면 금리별 결과를 비교합니다.</td></tr>';
+    yearlyBody.innerHTML = '<tr><td colspan="4">대출 조건을 입력하면 연차별 요약이 표시됩니다.</td></tr>';
+    monthlyBody.innerHTML = '<tr><td colspan="5">대출 조건을 입력하면 월별 스케줄이 표시됩니다.</td></tr>';
+  }
+
+  function errorState(msg) {
+    mainResult.textContent = '입력을 확인해 주세요';
+    mainResult.className = 'big-result bad';
+    mainSub.textContent = msg;
+    warnBox.innerHTML = '<div class="notice notice-danger"><strong>계산할 수 없습니다.</strong> ' + msg + '</div>';
+    ['resTotalInterest', 'resTotalPayment', 'resAverage', 'resFirst', 'resLast', 'resShare'].forEach(function (id) { $(id).textContent = '—'; });
+    compareBody.innerHTML = '<tr><td colspan="4">입력값을 고치면 다시 계산됩니다.</td></tr>';
+    sensBody.innerHTML = '<tr><td colspan="3">입력값을 고치면 다시 계산됩니다.</td></tr>';
+    yearlyBody.innerHTML = '<tr><td colspan="4">—</td></tr>';
+    monthlyBody.innerHTML = '<tr><td colspan="5">—</td></tr>';
+  }
+
+  function buildRows() {
+    compareBody.innerHTML = '';
+    sensBody.innerHTML = '';
+    yearlyBody.innerHTML = '';
+    monthlyBody.innerHTML = '';
+  }
+
+  function renderYears(res) {
+    var s = res.summary;
+    var html = '';
+    var nYears = Math.ceil(s.months / 12);
+    for (var y = 1; y <= nYears; y++) {
+      var a = (y - 1) * 12;
+      var b = Math.min(y * 12, s.months);
+      var p = 0, it = 0;
+      for (var i = a; i < b; i++) { p += s.rows[i].principal; it += s.rows[i].interest; }
+      var bal = s.rows[b - 1].balance;
+      html += '<tr><td>' + y + '년차</td><td class="num" data-label="납입 원금">' + loanFmtWon(p) + '</td><td class="num" data-label="납입 이자">' + loanFmtWon(it) + '</td><td class="num" data-label="연말 남은 원금">' + loanFmtWon(bal) + '</td></tr>';
+    }
+    yearlyBody.innerHTML = html;
+  }
+
+  function renderMonthly(res) {
+    var s = res.summary;
+    var html = '';
+    for (var i = 0; i < s.rows.length; i++) {
+      var r = s.rows[i];
+      html += '<tr><td>' + r.month + '회차</td><td class="num">' + loanFmtWon(r.payment) + '</td><td class="num">' + loanFmtWon(r.principal) + '</td><td class="num">' + loanFmtWon(r.interest) + '</td><td class="num">' + loanFmtWon(r.balance) + '</td></tr>';
+    }
+    monthlyBody.innerHTML = html;
+  }
+
+  function renderResult(res) {
+    var s = res.summary;
+    var m = s.method;
+    var graceNote = s.graceMonths > 0 ? ('거치 ' + s.graceMonths + '개월 동안 매달 이자 ' + loanFmtWon(s.rows[0].payment) + ' · ') : '';
+
+    if (m === 'annuity') {
+      mainResult.innerHTML = loanFmtWon(s.headlinePayment) + ' <small>/ 월</small>';
+      mainSub.textContent = graceNote + '거치기간이 끝난 뒤 ' + loanFmtMonths(s.months - s.graceMonths) + ' 동안 매달 같은 금액을 냅니다.';
+    } else if (m === 'equalPrincipal') {
+      mainResult.innerHTML = loanFmtWon(s.headlinePayment) + ' <small>/ 월</small>';
+      mainSub.textContent = graceNote + '원금 상환 첫 달 ' + loanFmtWon(s.headlinePayment) + ' → 마지막 달 ' + loanFmtWon(s.lastPayment) + '. 매달 조금씩 줄어듭니다.';
+    } else {
+      mainResult.innerHTML = loanFmtWon(s.headlinePayment) + ' <small>/ 월 이자</small>';
+      mainSub.textContent = '매달 이자만 내고, 마지막 달에 원금 ' + loanFmtWon(s.principal) + ' + 이자 = ' + loanFmtWon(s.lastPayment) + '을 냅니다.';
+    }
+    mainResult.className = 'big-result';
+
+    var notice = '';
+    if (res.legalRateExceeded) {
+      notice += '<div class="notice notice-warn"><strong>연 20% 초과 금리입니다.</strong> 「이자제한법」과 「대부업 등의 등록 및 금융이용자 보호에 관한 법률」상 최고이자율은 연 20%입니다. 불법 고금리 대출 여부를 확인하세요.</div>';
+    }
+    if (m === 'bullet' && res.requestedGraceMonths > 0) {
+      notice += '<div class="notice notice-info">만기일시상환은 거치기간 설정과 관계없이 매달 이자만 냅니다.</div>';
+    } else if (s.graceMonths > 0) {
+      notice += '<div class="notice notice-info"><strong>거치기간 ' + s.graceMonths + '개월</strong> — 이 기간에는 원금을 갚지 않아 대출 잔액이 그대로이고, 거치가 끝난 뒤 ' + loanFmtMonths(s.months - s.graceMonths) + ' 동안 원금을 나눠 갚습니다.</div>';
+    }
+    warnBox.innerHTML = notice;
+
+    $('resTotalInterest').innerHTML = loanFmtWon(s.totalInterest) + ' <span class="mini">(' + loanWonToKorean(s.totalInterest) + ')</span>';
+    $('resTotalPayment').innerHTML = loanFmtWon(s.totalPayment) + ' <span class="mini">(' + loanWonToKorean(s.totalPayment) + ')</span>';
+    $('resAverage').textContent = loanFmtWon(s.averagePayment);
+    $('resFirst').textContent = loanFmtWon(s.firstPayment);
+    $('resLast').textContent = loanFmtWon(s.lastPayment);
+    $('resShare').textContent = s.interestShare.toFixed(1) + '%';
+
+    /* 3가지 방식 비교 */
+    var order = LOAN_METHODS.slice().sort(function (a, b) {
+      return res.compare[a].totalInterest - res.compare[b].totalInterest;
+    });
+    var cmp = '';
+    for (var i = 0; i < LOAN_METHODS.length; i++) {
+      var key = LOAN_METHODS[i];
+      var c = res.compare[key];
+      if (!c.ok) { cmp += '<tr><td colspan="4">' + c.label + ' — ' + (c.error === 'GRACE' ? '거치기간이 대출 기간보다 짧아야 합니다' : '계산할 수 없습니다') + '</td></tr>'; continue; }
+      var isSel = key === m;
+      var rank = order.indexOf(key) + 1;
+      var payText = (key === 'equalPrincipal') ? (loanFmtWon(c.headlinePayment) + ' <span class="mini">(원금 상환 첫 달)</span>') : loanFmtWon(c.headlinePayment);
+      cmp += '<tr' + (isSel ? ' class="is-selected"' : '') + '>' +
+        '<td>' + c.label + (isSel ? ' <span class="badge badge-pick">선택</span>' : '') + '</td>' +
+        '<td class="num" data-label="월 납입액">' + payText + '</td>' +
+        '<td class="num" data-label="마지막 달">' + loanFmtWon(c.lastPayment) + '</td>' +
+        '<td class="num" data-label="총 이자">' + loanFmtWon(c.totalInterest) + ' <span class="mini">(' + rank + '위)</span></td></tr>';
+    }
+    compareBody.innerHTML = cmp;
+
+    /* 금리 민감도 */
+    var sens = '';
+    for (var j = 0; j < res.sensitivity.length; j++) {
+      var v = res.sensitivity[j];
+      var label = v.rate.toFixed(2).replace(/\.?0+$/, '') + '%';
+      var tag = '';
+      if (v.delta === 0) tag = ' <span class="badge badge-soft">입력값</span>';
+      else if (v.delta > 0) tag = ' <span class="mini">+' + v.delta + '%p</span>';
+      else tag = ' <span class="mini">' + v.delta + '%p</span>';
+      sens += '<tr' + (v.delta === 0 ? ' class="is-selected"' : '') + '><td>' + label + tag + '</td><td class="num" data-label="월 납입액">' + loanFmtWon(v.headlinePayment) + '</td><td class="num" data-label="총 이자">' + loanFmtWon(v.totalInterest) + '</td></tr>';
+    }
+    sensBody.innerHTML = sens;
+
+    renderYears(res);
+    renderMonthly(res);
+  }
+
+  function recalc() {
+    var inp = readInputs();
+    /* 힌트 갱신 */
+    amountHint.textContent = (isFinite(inp.amountManwon) && inp.amountManwon > 0) ? ('= ' + loanWonToKorean(inp.amountManwon * 10000)) : '1억 원 = 10,000만원';
+    monthsHint.textContent = (isFinite(inp.years) && inp.years > 0) ? ('= ' + Math.round(inp.years * 12) + '개월') : '30년 = 360개월';
+
+    if (inp.empty) { idle(); return; }
+    if (!(inp.amountManwon > 0)) { errorState('대출 원금은 0보다 커야 합니다(만원 단위 입력).'); return; }
+    if (!(inp.rate >= 0) || inp.rate > 100) { errorState('연 이자율은 0~100% 사이로 입력해 주세요.'); return; }
+    if (!(inp.years > 0) || inp.years > 50) { errorState('대출 기간은 0.5~50년(6~600개월) 사이로 입력해 주세요.'); return; }
+    if (!(inp.grace >= 0) || inp.grace !== Math.floor(inp.grace) || inp.grace > 599) { errorState('거치기간은 0~599 사이의 정수(개월)로 입력해 주세요.'); return; }
+    var months = Math.round(inp.years * 12);
+    if (months < 1 || months > 600) { errorState('대출 기간은 6~600개월 사이여야 합니다.'); return; }
+    if (inp.grace >= months) { errorState('거치기간은 대출 기간(' + months + '개월)보다 짧아야 합니다.'); return; }
+
+    var res = summarizeLoan({
+      principal: Math.round(inp.amountManwon * 10000),
+      annualRatePct: inp.rate,
+      months: months,
+      method: state.method,
+      graceMonths: inp.grace
+    });
+    if (!res.ok) { errorState('입력값을 다시 확인해 주세요.'); return; }
+    renderResult(res);
+    state.lastResult = res;
+    state.lastInputs = inp;
+  }
+
+  function setExample() {
+    amountEl.value = '10000';
+    rateEl.value = '4.2';
+    yearsEl.value = '30';
+    graceEl.value = '0';
+    setMethod('annuity');
+    recalc();
+  }
+
+  function resetAll() {
+    amountEl.value = '';
+    rateEl.value = '';
+    yearsEl.value = '';
+    graceEl.value = '0';
+    setPressed('.chip[data-manwon]', 'data-manwon', '');
+    setMethod('annuity');
+    recalc();
+    amountEl.focus();
+  }
+
+  function buildCopyText() {
+    if (!state.lastResult || !state.lastResult.ok) return '';
+    var res = state.lastResult, s = res.summary, inp = state.lastInputs;
+    var lines = [];
+    lines.push('[대출 이자 계산] ' + loanWonToKorean(s.principal) + ' · 연 ' + s.annualRatePct + '% · ' + loanFmtMonths(s.months) + ' · ' + LOAN_METHOD_LABELS[s.method] + (s.graceMonths ? ' · 거치 ' + s.graceMonths + '개월' : ' · 거치 없음'));
+    lines.push('- 월 납입액(' + (s.method === 'bullet' ? '이자' : '대표') + '): ' + loanFmtWon(s.headlinePayment));
+    lines.push('- 총 이자: ' + loanFmtWon(s.totalInterest));
+    lines.push('- 총 상환액: ' + loanFmtWon(s.totalPayment));
+    lines.push('- 월 평균 납입액: ' + loanFmtWon(s.averagePayment));
+    lines.push('- 첫 달: ' + loanFmtWon(s.firstPayment) + ' / 마지막 달: ' + loanFmtWon(s.lastPayment));
+    lines.push('- 방식별 총 이자: ' + LOAN_METHODS.map(function (k) { return LOAN_METHOD_LABELS[k] + ' ' + (res.compare[k].ok ? loanFmtWon(res.compare[k].totalInterest) : '-'); }).join(' / '));
+    lines.push('※ 참고용 계산 결과입니다. 실제 상환액은 금융기관 상환예정표를 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function copyResult() {
+    var text = buildCopyText();
+    if (!text) { showToast('먼저 대출 조건을 입력해 주세요'); return; }
+    function done() { showToast('계산 결과를 복사했습니다'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('복사에 실패했습니다'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  /* 이벤트 */
+  amountEl.addEventListener('input', recalc);
+  rateEl.addEventListener('input', recalc);
+  yearsEl.addEventListener('input', recalc);
+  graceEl.addEventListener('input', recalc);
+  $('exampleBtn').addEventListener('click', setExample);
+  $('resetBtn').addEventListener('click', resetAll);
+  $('copyBtn').addEventListener('click', copyResult);
+
+  var methodBtns = document.querySelectorAll('.seg button');
+  for (var i = 0; i < methodBtns.length; i++) {
+    methodBtns[i].addEventListener('click', function () { setMethod(this.getAttribute('data-method')); });
+  }
+  var manwonChips = document.querySelectorAll('.chip[data-manwon]');
+  for (var a = 0; a < manwonChips.length; a++) {
+    manwonChips[a].addEventListener('click', function () { amountEl.value = this.getAttribute('data-manwon'); recalc(); });
+  }
+  var rateChips = document.querySelectorAll('.chip[data-rate]');
+  for (var b = 0; b < rateChips.length; b++) {
+    rateChips[b].addEventListener('click', function () { rateEl.value = this.getAttribute('data-rate'); recalc(); });
+  }
+  var yearChips = document.querySelectorAll('.chip[data-years]');
+  for (var c = 0; c < yearChips.length; c++) {
+    yearChips[c].addEventListener('click', function () { yearsEl.value = this.getAttribute('data-years'); recalc(); });
+  }
+  var graceChips = document.querySelectorAll('.chip[data-grace]');
+  for (var d = 0; d < graceChips.length; d++) {
+    graceChips[d].addEventListener('click', function () { graceEl.value = this.getAttribute('data-grace'); recalc(); });
+  }
+
+  recalc();
+})();
+</script>
+</body>
+</html>

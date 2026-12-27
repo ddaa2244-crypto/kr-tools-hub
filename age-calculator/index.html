@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만 나이 계산기 2026 — 생일·연 나이·세는나이·띠까지 한 번에</title>
+<meta name="description" content="생년월일과 기준일을 넣으면 만 나이, 연 나이, 세는나이, 다음 생일까지 남은 날, 띠, 초등학교 입학 연도를 함께 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/age-calculator/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2653e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="만 나이 계산기 2026 — 생일·연 나이·세는나이·띠까지 한 번에">
+<meta property="og:description" content="생년월일과 기준일을 넣으면 만 나이, 연 나이, 세는나이, 다음 생일까지 남은 날, 띠, 초등학교 입학 연도를 함께 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/age-calculator/">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "만 나이 계산기 — 생일·연 나이·띠",
+ "url": "https://ddaa2244-crypto.github.io/kr-tools-hub/age-calculator/",
+ "description": "생년월일과 기준일을 넣으면 만 나이, 연 나이, 세는나이, 다음 생일까지 남은 날, 띠, 초등학교 입학 연도를 함께 계산합니다. 입력값은 서버로 전송되지 않습니다.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "모든 최신 웹 브라우저(PC·태블릿·스마트폰)",
+ "browserRequirements": "JavaScript 지원 브라우저 (인터넷 연결 없이 동작)",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "featureList": [
+  "만 나이 정확 계산(생일 전·생일 당일 구분)",
+  "연 나이·세는나이(참고) 나란히 비교",
+  "다음 생일 날짜와 D-day, 태어난 날부터 지난 일수",
+  "출생연도 기준 띠(12간지)와 초등학교 입학 연도",
+  "기준일을 바꿔 미래·과거 시점의 나이도 계산",
+  "모든 계산은 브라우저 안에서만 처리(오프라인 동작)"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "만 나이는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "태어난 날을 0살로 보고 생일마다 한 살을 더합니다. 기준일이 올해 생일 전이면 '기준 연도 − 출생 연도 − 1', 생일 당일 0시부터는 '기준 연도 − 출생 연도'입니다. 예를 들어 1990년 5월 15일생은 2026년 5월 14일까지 만 35세, 2026년 5월 15일 0시부터 만 36세입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "세는나이는 이제 없는 건가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "법적·행정적 효력은 2023년 6월 28일부터 없어졌습니다. 「행정기본법」과 「민법」이 특별한 규정이 없으면 만 나이로 계산·표시하도록 바뀌었기 때문입니다. 다만 일상 대화나 예전 습관으로 세는나이를 쓰는 경우가 있어 이 도구는 참고용으로 함께 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "연 나이는 어디에 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "병역법(병역판정검사 나이), 청소년 보호법(주류·담배 구매 연령), 초·중등교육법의 취학 연령, 일부 공무원 시험 응시 연령처럼 개별 법령이 '현재 연도 − 출생 연도'를 기준으로 정한 분야에서 씁니다. 예를 들어 2026년에 청소년 보호법상 청소년은 2007년생 이후입니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2026년 기준 2000년생은 몇 살인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2026년 생일이 지났으면 만 26세, 생일 전이면 만 25세입니다. 연 나이는 26세, 세는나이는 27세이고 띠는 용띠입니다. 정확한 날짜는 위 계산기에 생년월일을 넣어 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2월 29일생은 생일을 언제로 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 도구는 윤년이 아닌 해에 2월 29일 대신 3월 1일을 생일로 계산합니다. 그래서 2000년 2월 29일생은 윤년이 아닌 해에 3월 1일 0시부터 만 나이가 한 살 늘어나고, 다음 생일도 3월 1일로 표시됩니다. 기관·서비스마다 2월 28일을 생일로 보는 경우도 있으니 확인이 필요하면 해당 기관 기준을 따르세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "띠는 음력 설을 기준으로 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 도구는 통상 쓰는 출생연도 기준(예: 2026년생 말띠, 2000년생 용띠)으로 띠를 표시합니다. 전통적으로는 음력 설 전 출생자를 전년도 띠로 보거나, 사주·명리에서 입춘을 한 해의 시작으로 보기도 합니다. 가족이나 전통 기준이 중요하다면 출생 시각과 음력을 함께 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "초등학교 입학 연도는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "「초·중등교육법」상 만 6세가 된 날이 속하는 해의 다음 해 3월 1일에 입학하므로 출생연도 + 7년의 3월입니다. 2019년생은 2026년 3월 입학, 2020년생은 2027년 3월 입학입니다. 조기입학이나 1년 유예를 하면 달라집니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "기준일을 바꾸면 무엇이 달라지나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "만 나이, 연 나이, 세는나이, 다음 생일 D-day, 태어난 날부터 지난 날을 선택한 기준일 기준으로 다시 계산합니다. 예를 들어 생일 전후의 만 나이 차이를 확인하거나, 자격·지원 기준일 현재 나이를 확인할 때 기준일을 바꿔 보세요. 생년월일보다 앞선 기준일은 오류로 안내합니다."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "생활도구함",
+   "item": "https://ddaa2244-crypto.github.io/kr-tools-hub/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "만 나이 계산기",
+   "item": "https://ddaa2244-crypto.github.io/kr-tools-hub/age-calculator/"
+  }
+ ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#172033; --muted:#55617a; --line:#dfe5f0;
+  --brand:#2653e8; --brand-dark:#1c3fbd; --brand-soft:#eaf0ff;
+  --accent:#0f9d8a; --accent-soft:#e6f7f4; --warn:#8a5a06; --warn-soft:#fef3c7;
+  --danger:#b3261e; --danger-soft:#fdecea; --ok:#0b7a52; --ok-soft:#e3f6ec;
+  --radius:16px; --shadow:0 4px 18px rgba(23,32,51,.07); --touch:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,canvas{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid #9db7ff;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none !important}
+
+/* 상단 바 */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px}
+.brand-mark{font-size:20px;line-height:1}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:normal;text-align:center}
+.pill-safe{background:var(--accent-soft);color:#0b6b5e}
+
+/* 본문 */
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 2px;font-weight:600}
+h1{font-size:clamp(22px,4.4vw,34px);line-height:1.3;letter-spacing:-.02em;margin:4px 0 8px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 10px;max-width:860px}
+.lead-note{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.lead-note strong{font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+#resultCard{scroll-margin-top:112px}
+.card + .card{margin-top:14px}
+@media(min-width:640px){.card{padding:20px}}
+.card-title{font-size:17px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.card-title small{font-weight:500;color:var(--muted);font-size:13px}
+
+/* 3단계 사용법 */
+.guide{margin-bottom:14px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-head .card-title{margin:0}
+.badge-free{font-size:12px;font-weight:700;color:#0b6b5e;background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;min-width:0}
+.step-num{flex:0 0 auto;font-weight:800;color:var(--brand);min-width:24px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:12px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-example{background:var(--accent-soft);color:#0b6b5e;border-color:#9fded4;width:100%}
+@media(min-width:640px){.btn-example{width:auto;min-width:260px}}
+.btn-secondary{background:#fff;color:var(--brand);border-color:#b9c7f7}
+.btn-ghost{background:#f1f4fa;color:var(--ink);border-color:var(--line)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row > .btn{flex:1 1 150px}
+
+/* 폼 */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field > label,.field-label{font-size:14px;font-weight:700}
+.field-inline{display:flex;align-items:center;gap:8px;min-width:0}
+.unit{flex:0 0 auto;font-weight:700;color:var(--muted);font-size:14px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=number]{appearance:textfield}
+input:focus,select:focus{border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;font-size:14.5px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.chip small{font-weight:500;color:var(--muted);margin-left:4px;font-size:11.5px}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip[aria-pressed="true"] small,.chip.is-active small{color:#dfe7ff}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.grid-2.stack-mobile,.grid-3.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+.fieldset{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;min-width:0}
+.fieldset legend{font-weight:800;font-size:14.5px;padding:0 6px;color:var(--ink)}
+.tap{min-width:44px;min-height:44px}
+
+/* 상환 방식 선택 (3분할) */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:44px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;cursor:pointer;text-align:center}
+.seg button .seg-sub{font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.seg button[aria-pressed="true"] .seg-sub{color:var(--brand-dark)}
+
+/* 알림 */
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.notice strong{font-weight:800}
+.notice-info{background:var(--brand-soft);border:1px solid #c4d3fb;color:#1d3a8a}
+.notice-warn{background:var(--warn-soft);border:1px solid #f0d48a;color:#6b4504}
+.notice-danger{background:var(--danger-soft);border:1px solid #f3b8b2;color:#8c1d16}
+.notice-ok{background:var(--ok-soft);border:1px solid #a9dfc2;color:#085c3d}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+
+/* 작업 영역 */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.workspace > *{min-width:0}
+@media(min-width:920px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+
+/* 결과 */
+.big-result{font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--brand);overflow-wrap:anywhere}
+.big-result.ok{color:var(--ok)}
+.big-result.bad{color:var(--danger)}
+.big-result.warn{color:var(--warn)}
+.big-result small{font-size:.5em;color:var(--muted);font-weight:700;letter-spacing:0}
+.result-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 0}
+.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f7f9fd;border-radius:10px;font-size:14.5px;flex-wrap:wrap}
+.kv-row .k{color:var(--muted);font-weight:600}
+.kv-row .v{font-weight:800;text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.v.plus{color:var(--ok)}
+.v.minus{color:var(--danger)}
+.v.warn{color:var(--warn)}
+.mini{font-size:12.5px;color:var(--muted);font-weight:500}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* 표 */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.tbl th,table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{background:#f5f7fc;font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr.is-selected td{background:var(--brand-soft);font-weight:700}
+table.tbl tr.is-total td{font-weight:800;background:#f7f9fd}
+table.tbl.sched{min-width:480px;font-size:12.5px}
+/* 좁은 화면에서는 표를 카드형으로 펼침(가로 잘림 방지) */
+table.tbl.stack{min-width:0}
+table.tbl.compact{font-size:13px}
+table.tbl.compact th,table.tbl.compact td{padding:8px 8px}
+table.tbl.compact th{white-space:normal}
+@media(max-width:640px){
+  .stack-wrap{border:0;border-radius:0;overflow:visible;margin-top:6px}
+  table.tbl.stack{display:block;font-size:13.5px}
+  table.tbl.stack thead{display:none}
+  table.tbl.stack tbody{display:block}
+  table.tbl.stack tr{display:block;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  table.tbl.stack tr:last-child{margin-bottom:0}
+  table.tbl.stack tr.is-selected{background:var(--brand-soft)}
+  table.tbl.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:3px 0;text-align:right;white-space:normal;min-width:0}
+  table.tbl.stack td::before{content:attr(data-label);color:var(--muted);font-weight:600;font-size:12.5px;text-align:left;flex:0 0 auto}
+  table.tbl.stack td:first-child{display:block;font-weight:800;font-size:14.5px;text-align:left;padding:0 0 6px;margin-bottom:3px;border-bottom:1px dashed var(--line)}
+  table.tbl.stack td:first-child::before{content:'';display:none}
+  table.tbl.stack td.block{display:block;text-align:left}
+  table.tbl.stack td.block::before{display:block;margin-bottom:2px}
+  table.tbl.stack td.num{text-align:right}
+  table.tbl.stack td.num.block{text-align:left}
+  table.tbl.stack td.block{width:100%}
+  table.tbl.stack td[colspan]{display:block;text-align:left}
+  table.tbl.stack td[colspan]::before{content:'';display:none}
+}
+.detail-box{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:10px 12px}
+.detail-box summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:14.5px}
+.detail-box .table-wrap{margin-top:4px;background:#fff}
+.detail-scroll{max-height:420px;overflow:auto}
+.table-caption{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.badge-pick{background:var(--brand);color:#fff}
+.badge-soft{background:var(--brand-soft);color:var(--brand-dark)}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+
+/* 안내 섹션 */
+.info{margin-top:14px}
+.info h2{font-size:18px;margin:0 0 8px;font-weight:800}
+.info h3{font-size:15.5px;margin:16px 0 6px;font-weight:800}
+.info p,.info li{font-size:14.5px;color:#33405a}
+.info ul,.info ol{padding-left:20px;margin:6px 0}
+.info li{margin:4px 0}
+.info .formula{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0;line-height:1.7}
+.nowrap{white-space:nowrap}
+.ref-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* FAQ */
+.faq{margin-top:14px}
+.faq-item{border-top:1px solid var(--line);padding:2px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
+/* 함께 보기 */
+.related{margin-top:14px}
+.related-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:640px){.related-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.related-list a{display:flex;flex-direction:column;justify-content:center;min-height:52px;min-width:44px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);line-height:1.4}
+.related-list a:hover,.related-list a:focus{border-color:var(--brand)}
+.related-list .rt{font-weight:700;font-size:14.5px}
+.related-list .rs{font-size:12.5px;color:var(--muted);margin-top:2px}
+.related-hub{margin:10px 0 0;font-size:13.5px}
+.related-hub a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 2px;font-weight:700}
+
+/* 푸터 */
+.footer{margin-top:26px;border-top:1px solid var(--line);background:#fff}
+.footer-in{max-width:1080px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--muted);display:grid;gap:6px;line-height:1.6}
+.footer strong{color:var(--ink)}
+.footer .copy{margin-top:4px}
+.footer .disclaimer{font-size:12.5px}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#172033;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand tap" href="../index.html" aria-label="생활도구함 홈">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-name">생활도구함</span>
+    </a>
+    <span class="pill pill-safe">입력값 서버 전송 없음 · 100% 브라우저 처리</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="위치">
+    <a class="tap" href="../index.html">도구 모음</a>
+    <span aria-hidden="true">›</span>
+    <span>만 나이 계산기</span>
+  </nav>
+  <h1>만 나이 계산기 — 생일이 지났는지에 따라 달라지는 내 나이</h1>
+  <p class="lead">2023년 6월 28일부터 법적·사회적 나이는 원칙적으로 만 나이입니다. 생년월일을 넣고 기준일을 고르면 만 나이와 연 나이·세는나이를 나란히 보고, 다음 생일 D-day와 띠, 초등학교 입학 연도까지 함께 확인할 수 있습니다.</p>
+
+  <section class="card guide" aria-label="쉬운 3단계 사용법">
+    <div class="guide-head">
+      <h2 class="card-title">쉬운 3단계 사용법</h2>
+      <span class="badge-free">무료 · 설치 없음 · 로그인 없음</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1.</span><span class="step-text"><b>생년월일</b>을 고르거나 빠른 입력 버튼을 누릅니다. 기준일은 처음에 오늘 날짜로 채워집니다.</span></li>
+      <li><span class="step-num">2.</span><span class="step-text">다른 날짜 기준으로 보고 싶으면 <b>기준일</b>을 바꾸거나 <b>기준일을 오늘로</b> 버튼을 누릅니다.</span></li>
+      <li><span class="step-num">3.</span><span class="step-text"><b>만 나이·연 나이·세는나이</b>, 다음 생일 D-day, 띠와 <b>초등학교 입학 연도</b>를 확인합니다.</span></li>
+    </ol>
+    <button type="button" id="exampleBtn" class="btn btn-example">예시 값으로 해보기</button>
+  </section>
+
+  <div class="workspace">
+    <section class="card form-card" aria-label="입력과 설정">
+      <h2 class="card-title">생년월일 입력 <small>입력 즉시 계산</small></h2>
+
+      <div class="field">
+        <label for="birth">생년월일</label>
+        <div class="field-inline">
+          <input id="birth" type="date" aria-describedby="birthHint">
+        </div>
+        <span class="hint" id="birthHint">양력 생년월일을 선택하세요. 예: 1990-05-15</span>
+        <div class="chips" aria-label="생년월일 빠른 입력">
+          <button type="button" class="chip" data-birth="1990-05-15">1990-05-15</button>
+          <button type="button" class="chip" data-birth="2000-01-01">2000-01-01</button>
+          <button type="button" class="chip" data-birth="2000-02-29">2000-02-29</button>
+          <button type="button" class="chip" data-birth="2010-12-14">2010-12-14</button>
+          <button type="button" class="chip" data-birth="2026-11-30">2026-11-30</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="base">기준일 <small class="hint">선택 · 만 나이를 따질 날짜</small></label>
+        <div class="field-inline">
+          <input id="base" type="date" aria-describedby="baseHint">
+        </div>
+        <span class="hint" id="baseHint">처음 열면 오늘 날짜로 설정됩니다. 생일·나이를 특정 날짜 기준으로 볼 때 바꿔 보세요.</span>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" id="todayBtn" class="btn btn-secondary">기준일을 오늘로</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost">초기화</button>
+        <button type="button" id="copyBtn" class="btn btn-ghost">결과 복사</button>
+      </div>
+
+      <p class="ref-note" style="margin-top:10px">기준일과 생년월일만 이 브라우저 안에서 계산합니다. 생일·나이 기록은 저장·전송되지 않습니다.</p>
+    </section>
+    <section class="card result-card" aria-label="계산 결과" id="resultCard">
+      <h2 class="card-title">계산 결과</h2>
+      <div class="big-result" id="mainResult" aria-live="polite">생년월일을 선택해 주세요</div>
+      <div class="result-sub" id="mainSub">생년월일을 넣으면 만 나이와 다음 생일을 바로 계산합니다.</div>
+
+      <div id="warnBox" aria-live="polite"></div>
+
+      <div class="kv">
+        <div class="kv-row"><span class="k">만 나이</span><span class="v" id="resMan">—</span></div>
+        <div class="kv-row"><span class="k">연 나이 <span class="mini">(기준 연도 − 출생 연도)</span></span><span class="v" id="resYeon">—</span></div>
+        <div class="kv-row"><span class="k">세는나이 <span class="mini">(참고 · 법적 효력 없음)</span></span><span class="v" id="resSe">—</span></div>
+        <div class="kv-row"><span class="k">다음 생일</span><span class="v" id="resNextBirthday">—</span></div>
+        <div class="kv-row"><span class="k">태어난 날부터 지난 날</span><span class="v" id="resDaysLived">—</span></div>
+        <div class="kv-row"><span class="k">띠 <span class="mini">(출생연도 기준)</span></span><span class="v" id="resTti">—</span></div>
+        <div class="kv-row"><span class="k">초등학교 입학 연도</span><span class="v" id="resSchool">—</span></div>
+        <div class="kv-row"><span class="k">기준 연도 생일</span><span class="v" id="resBirthdayStatus">—</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="card-title">같은 생일, 계산법만 바꾸면 <small>기준일 기준</small></h3>
+      <div class="table-wrap stack-wrap">
+        <table class="tbl stack compact">
+          <thead><tr><th>계산법</th><th class="num">나이</th><th>쓰임</th></tr></thead>
+          <tbody id="methodBody">
+            <tr><td colspan="3">생년월일을 입력하면 세 가지 계산법을 나란히 보여 줍니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">세는나이는 2023년 6월 28일부터 법적 효력이 없어졌지만 일상에서 참고용으로 남아 있습니다.</p>
+    </section>
+  </div>
+
+  <section class="card info" aria-label="만 나이 계산 방법">
+    <h2>만 나이, 이렇게 계산합니다</h2>
+    <p>「행정기본법」 제7조의2와 「민법」 제158조에 따라 특별한 규정이 없으면 행정·민사상 나이는 <strong>출생일을 산입한 만 나이</strong>로 계산하고 연수로 표시합니다. 2023년 6월 28일부터 시행된 이 원칙 때문에 계약서·공문서·법령에 적힌 나이는 다른 규정이 없으면 만 나이로 봅니다.</p>
+    <div class="formula">
+      <div><strong>만 나이</strong> — 태어난 날 0살, 생일마다 한 살을 더합니다. 생일 당일 0시부터 한 살 늘어납니다.</div>
+      <div>· 기준일이 <strong>올해 생일 전</strong>이면: 기준 연도 − 출생 연도 − 1</div>
+      <div>· 기준일이 <strong>생일 당일(0시) 이후</strong>이면: 기준 연도 − 출생 연도</div>
+      <div><strong>연 나이</strong> = 기준 연도 − 출생 연도 (병역법·청소년 보호법 등 일부 법령)</div>
+      <div><strong>세는나이</strong> = 기준 연도 − 출생 연도 + 1 (예전 일상 관행, 현재 법적 효력 없음)</div>
+    </div>
+    <p>예를 들어 1990년 5월 15일생은 기준일 2026년 12월 26일에는 생일이 지났으므로 만 36세이고, 생일 전인 2026년 5월 14일이라면 만 35세입니다. 연 나이는 두 날 모두 36세, 세는나이는 37세입니다.</p>
+
+    <h3>나이 계산법 3가지 비교 (기준일 2026-12-26)</h3>
+    <div class="table-wrap stack-wrap">
+      <table class="tbl stack compact ">
+        <thead><tr><th>생년월일</th><th class="num">만 나이</th><th class="num">연 나이</th><th class="num">세는나이</th><th class="num">비고</th></tr></thead>
+        <tbody>
+          <tr><td>1990-05-15</td><td class="num" data-label="만 나이">만 36세</td><td class="num" data-label="연 나이">36세</td><td class="num" data-label="세는나이">37세</td><td class="num block" data-label="비고">2026년 생일 지남</td></tr>
+          <tr><td>1990-12-31</td><td class="num" data-label="만 나이">만 35세</td><td class="num" data-label="연 나이">36세</td><td class="num" data-label="세는나이">37세</td><td class="num block" data-label="비고">2026년 생일 전</td></tr>
+          <tr><td>2000-01-01</td><td class="num" data-label="만 나이">만 26세</td><td class="num" data-label="연 나이">26세</td><td class="num" data-label="세는나이">27세</td><td class="num block" data-label="비고">2026년 생일 지남</td></tr>
+          <tr><td>2026-11-30</td><td class="num" data-label="만 나이">만 0세</td><td class="num" data-label="연 나이">0세</td><td class="num" data-label="세는나이">1세</td><td class="num block" data-label="비고">2026년 출생</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2026년 기준 출생연도별 나이 표</h3>
+    <div class="table-wrap stack-wrap">
+      <table class="tbl stack compact ">
+        <thead><tr><th>출생연도</th><th class="num">만 나이 (생일 후)</th><th class="num">만 나이 (생일 전)</th><th class="num">연 나이</th><th class="num">세는나이</th><th class="num">띠</th></tr></thead>
+        <tbody>
+          <tr><td>1950년생</td><td class="num" data-label="생일 후">만 76세</td><td class="num" data-label="생일 전">만 75세</td><td class="num" data-label="연 나이">76세</td><td class="num" data-label="세는나이">77세</td><td class="num" data-label="띠">호랑이띠</td></tr>
+          <tr><td>1960년생</td><td class="num" data-label="생일 후">만 66세</td><td class="num" data-label="생일 전">만 65세</td><td class="num" data-label="연 나이">66세</td><td class="num" data-label="세는나이">67세</td><td class="num" data-label="띠">쥐띠</td></tr>
+          <tr><td>1970년생</td><td class="num" data-label="생일 후">만 56세</td><td class="num" data-label="생일 전">만 55세</td><td class="num" data-label="연 나이">56세</td><td class="num" data-label="세는나이">57세</td><td class="num" data-label="띠">개띠</td></tr>
+          <tr><td>1980년생</td><td class="num" data-label="생일 후">만 46세</td><td class="num" data-label="생일 전">만 45세</td><td class="num" data-label="연 나이">46세</td><td class="num" data-label="세는나이">47세</td><td class="num" data-label="띠">원숭이띠</td></tr>
+          <tr><td>1990년생</td><td class="num" data-label="생일 후">만 36세</td><td class="num" data-label="생일 전">만 35세</td><td class="num" data-label="연 나이">36세</td><td class="num" data-label="세는나이">37세</td><td class="num" data-label="띠">말띠</td></tr>
+          <tr><td>1995년생</td><td class="num" data-label="생일 후">만 31세</td><td class="num" data-label="생일 전">만 30세</td><td class="num" data-label="연 나이">31세</td><td class="num" data-label="세는나이">32세</td><td class="num" data-label="띠">돼지띠</td></tr>
+          <tr><td>2000년생</td><td class="num" data-label="생일 후">만 26세</td><td class="num" data-label="생일 전">만 25세</td><td class="num" data-label="연 나이">26세</td><td class="num" data-label="세는나이">27세</td><td class="num" data-label="띠">용띠</td></tr>
+          <tr><td>2005년생</td><td class="num" data-label="생일 후">만 21세</td><td class="num" data-label="생일 전">만 20세</td><td class="num" data-label="연 나이">21세</td><td class="num" data-label="세는나이">22세</td><td class="num" data-label="띠">닭띠</td></tr>
+          <tr><td>2010년생</td><td class="num" data-label="생일 후">만 16세</td><td class="num" data-label="생일 전">만 15세</td><td class="num" data-label="연 나이">16세</td><td class="num" data-label="세는나이">17세</td><td class="num" data-label="띠">호랑이띠</td></tr>
+          <tr><td>2015년생</td><td class="num" data-label="생일 후">만 11세</td><td class="num" data-label="생일 전">만 10세</td><td class="num" data-label="연 나이">11세</td><td class="num" data-label="세는나이">12세</td><td class="num" data-label="띠">양띠</td></tr>
+          <tr><td>2020년생</td><td class="num" data-label="생일 후">만 6세</td><td class="num" data-label="생일 전">만 5세</td><td class="num" data-label="연 나이">6세</td><td class="num" data-label="세는나이">7세</td><td class="num" data-label="띠">쥐띠</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2026년 띠별 출생연도 (12간지)</h3>
+    <div class="table-wrap stack-wrap">
+      <table class="tbl stack compact ">
+        <thead><tr><th>띠</th><th>12지</th><th>최근 출생연도</th><th>그 이전</th></tr></thead>
+        <tbody>
+          <tr><td>말띠</td><td data-label="12지">午</td><td data-label="최근 출생연도">2026년</td><td data-label="그 이전">2014년</td></tr>
+          <tr><td>뱀띠</td><td data-label="12지">巳</td><td data-label="최근 출생연도">2025년</td><td data-label="그 이전">2013년</td></tr>
+          <tr><td>용띠</td><td data-label="12지">辰</td><td data-label="최근 출생연도">2024년</td><td data-label="그 이전">2012년</td></tr>
+          <tr><td>토끼띠</td><td data-label="12지">卯</td><td data-label="최근 출생연도">2023년</td><td data-label="그 이전">2011년</td></tr>
+          <tr><td>호랑이띠</td><td data-label="12지">寅</td><td data-label="최근 출생연도">2022년</td><td data-label="그 이전">2010년</td></tr>
+          <tr><td>소띠</td><td data-label="12지">丑</td><td data-label="최근 출생연도">2021년</td><td data-label="그 이전">2009년</td></tr>
+          <tr><td>쥐띠</td><td data-label="12지">子</td><td data-label="최근 출생연도">2020년</td><td data-label="그 이전">2008년</td></tr>
+          <tr><td>돼지띠</td><td data-label="12지">亥</td><td data-label="최근 출생연도">2019년</td><td data-label="그 이전">2007년</td></tr>
+          <tr><td>개띠</td><td data-label="12지">戌</td><td data-label="최근 출생연도">2018년</td><td data-label="그 이전">2006년</td></tr>
+          <tr><td>닭띠</td><td data-label="12지">酉</td><td data-label="최근 출생연도">2017년</td><td data-label="그 이전">2005년</td></tr>
+          <tr><td>원숭이띠</td><td data-label="12지">申</td><td data-label="최근 출생연도">2016년</td><td data-label="그 이전">2004년</td></tr>
+          <tr><td>양띠</td><td data-label="12지">未</td><td data-label="최근 출생연도">2015년</td><td data-label="그 이전">2003년</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-caption">띠는 통상 출생연도의 12간지로 정합니다. 음력 설 전에 태어났다면 전년도 띠로 보는 전통 해석도 있고, 사주·명리에서는 입춘(2월 4일경)을 한 해의 시작으로 보기도 합니다. 이 도구는 통상 쓰는 출생연도 기준으로 표시합니다.</p>
+
+    <h3>초등학교 입학 연도는 출생연도 + 7</h3>
+    <p>「초·중등교육법」상 초등학교 취학 의무 연령은 <strong>만 6세가 된 날이 속하는 해의 다음 해 3월 1일</strong>입니다. 그래서 출생연도에 7을 더한 해의 3월에 입학합니다. 예를 들어 2019년생은 2025년에 만 6세가 되므로 2026년 3월에 입학합니다. 조기입학·1년 유예를 선택하면 달라질 수 있고, 취학 연령은 만 나이가 아니라 연 나이 기준입니다.</p>
+
+    <h3>만 나이를 쓰지 않는 분야</h3>
+    <ul>
+      <li><strong>취학 연령</strong> — 「초·중등교육법」: 만 6세가 된 날이 속하는 해의 다음 해 3월 1일 입학(연 나이 기준).</li>
+      <li><strong>주류·담배 구매</strong> — 「청소년 보호법」: 현재 연도 − 출생 연도가 19 미만이면 청소년. 2026년에는 2007년생부터 구매할 수 있습니다.</li>
+      <li><strong>병역 의무</strong> — 「병역법」: 현재 연도 − 출생 연도 기준(2026년 병역판정검사 대상은 2007년생).</li>
+      <li><strong>공무원 시험 응시</strong> — 「공무원임용시험령」 등에서 연 나이를 쓰는 경우가 있습니다.</li>
+    </ul>
+    <p class="ref-note">면책: 이 페이지는 법제처 보도자료와 법령 조문을 바탕으로 한 참고용 계산기입니다. 계약·행정·시험·급여 등 법적 효력이 걸린 나이는 해당 법령의 특별 규정과 담당 기관의 안내를 우선 확인하세요.</p>
+  </section>
+
+  <section class="card faq" aria-label="자주 묻는 질문">
+    <h2 class="card-title">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>Q. 만 나이는 어떻게 계산하나요?</summary><p>태어난 날을 0살로 보고 생일마다 한 살을 더합니다. 기준일이 올해 생일 전이면 &#x27;기준 연도 − 출생 연도 − 1&#x27;, 생일 당일 0시부터는 &#x27;기준 연도 − 출생 연도&#x27;입니다. 예를 들어 1990년 5월 15일생은 2026년 5월 14일까지 만 35세, 2026년 5월 15일 0시부터 만 36세입니다.</p></details>
+    <details class="faq-item"><summary>Q. 세는나이는 이제 없는 건가요?</summary><p>법적·행정적 효력은 2023년 6월 28일부터 없어졌습니다. 「행정기본법」과 「민법」이 특별한 규정이 없으면 만 나이로 계산·표시하도록 바뀌었기 때문입니다. 다만 일상 대화나 예전 습관으로 세는나이를 쓰는 경우가 있어 이 도구는 참고용으로 함께 보여 줍니다.</p></details>
+    <details class="faq-item"><summary>Q. 연 나이는 어디에 쓰나요?</summary><p>병역법(병역판정검사 나이), 청소년 보호법(주류·담배 구매 연령), 초·중등교육법의 취학 연령, 일부 공무원 시험 응시 연령처럼 개별 법령이 &#x27;현재 연도 − 출생 연도&#x27;를 기준으로 정한 분야에서 씁니다. 예를 들어 2026년에 청소년 보호법상 청소년은 2007년생 이후입니다.</p></details>
+    <details class="faq-item"><summary>Q. 2026년 기준 2000년생은 몇 살인가요?</summary><p>2026년 생일이 지났으면 만 26세, 생일 전이면 만 25세입니다. 연 나이는 26세, 세는나이는 27세이고 띠는 용띠입니다. 정확한 날짜는 위 계산기에 생년월일을 넣어 확인하세요.</p></details>
+    <details class="faq-item"><summary>Q. 2월 29일생은 생일을 언제로 계산하나요?</summary><p>이 도구는 윤년이 아닌 해에 2월 29일 대신 3월 1일을 생일로 계산합니다. 그래서 2000년 2월 29일생은 윤년이 아닌 해에 3월 1일 0시부터 만 나이가 한 살 늘어나고, 다음 생일도 3월 1일로 표시됩니다. 기관·서비스마다 2월 28일을 생일로 보는 경우도 있으니 확인이 필요하면 해당 기관 기준을 따르세요.</p></details>
+    <details class="faq-item"><summary>Q. 띠는 음력 설을 기준으로 하나요?</summary><p>이 도구는 통상 쓰는 출생연도 기준(예: 2026년생 말띠, 2000년생 용띠)으로 띠를 표시합니다. 전통적으로는 음력 설 전 출생자를 전년도 띠로 보거나, 사주·명리에서 입춘을 한 해의 시작으로 보기도 합니다. 가족이나 전통 기준이 중요하다면 출생 시각과 음력을 함께 확인하세요.</p></details>
+    <details class="faq-item"><summary>Q. 초등학교 입학 연도는 어떻게 계산하나요?</summary><p>「초·중등교육법」상 만 6세가 된 날이 속하는 해의 다음 해 3월 1일에 입학하므로 출생연도 + 7년의 3월입니다. 2019년생은 2026년 3월 입학, 2020년생은 2027년 3월 입학입니다. 조기입학이나 1년 유예를 하면 달라집니다.</p></details>
+    <details class="faq-item"><summary>Q. 기준일을 바꾸면 무엇이 달라지나요?</summary><p>만 나이, 연 나이, 세는나이, 다음 생일 D-day, 태어난 날부터 지난 날을 선택한 기준일 기준으로 다시 계산합니다. 예를 들어 생일 전후의 만 나이 차이를 확인하거나, 자격·지원 기준일 현재 나이를 확인할 때 기준일을 바꿔 보세요. 생년월일보다 앞선 기준일은 오류로 안내합니다.</p></details>
+  </section>
+
+  <section class="card related" aria-label="함께 보면 좋은 도구">
+    <h2 class="card-title">함께 보면 좋은 도구</h2>
+    <ul class="related-list">
+      <li><a class="tap" href="../annual-leave-calculator/"><span class="rt">연차 발생일수 계산기</span><span class="rs">입사일·회계연도 기준 발생일수</span></a></li>
+      <li><a class="tap" href="../lease-renewal-notice-deadline/"><span class="rt">임대차 갱신 타임라인 계산기</span><span class="rs">통지·신고 기한 한눈에</span></a></li>
+      <li><a class="tap" href="../moving-address-deadlines/"><span class="rt">이사 후 주소·행정 신고 체크리스트</span><span class="rs">전입 14일·자동차 30일</span></a></li>
+      <li><a class="tap" href="../passport-validity-by-country/"><span class="rt">국가별 여권 잔여 유효기간 체커</span><span class="rs">6개월 룰·셰겐 3개월</span></a></li>
+    </ul>
+    <p class="related-hub"><a class="tap" href="../index.html">생활도구함 전체 도구 목록 보기 →</a></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p><strong>기준일</strong> 2026-12-26 (대한민국 기준)</p>
+    <p><strong>공식 출처</strong> 법제처 보도자료 「이제부터는 만 나이가 내 나이입니다」(2023-06-26) · 「‘만 나이 통일법’ 시행으로 바뀌는 것과 바뀌지 않는 것」(2023-06-22) · 국가법령정보센터 「행정기본법」 제7조의2 · 「민법」 제158조 · 「초·중등교육법」 제13조</p>
+    <p class="disclaimer"><strong>면책</strong> 이 계산기는 생년월일과 기준일로 만 나이·연 나이·세는나이를 계산하는 참고용 도구입니다. 법령에 특별한 규정이 있는 경우(취학 연령, 청소년 보호법, 병역법 등)에는 연 나이 등 다른 기준이 적용되며, 법적 효력이 걸린 나이는 해당 법령과 담당 기관의 안내를 우선 확인하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·금융·행정상의 공식 판단이 아닙니다. 최종 확인은 금융기관·접수 기관 또는 전문가에게 문의하세요.</p>
+    <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 호출은 Google Analytics 4 방문 통계 태그(G-HRHTVW77CN)뿐이며, 입력값은 분석 데이터에 포함되지 않습니다.</p>
+    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ==CORE_START== */
+var AGE_TTI = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+var AGE_TTI_FULL = ['쥐띠', '소띠', '호랑이띠', '토끼띠', '용띠', '뱀띠', '말띠', '양띠', '원숭이띠', '닭띠', '개띠', '돼지띠'];
+var AGE_TTI_HANJA = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+function ageIsLeapYear(y) {
+  y = Number(y);
+  return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+}
+
+function ageDaysInMonth(y, m) {
+  var a = [31, ageIsLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return a[m - 1] || 0;
+}
+
+function ageIsValidYMD(y, m, d) {
+  y = Number(y); m = Number(m); d = Number(d);
+  if (!(y >= 1 && y <= 9999) || Math.floor(y) !== y) return false;
+  if (!(m >= 1 && m <= 12) || Math.floor(m) !== m) return false;
+  if (!(d >= 1) || Math.floor(d) !== d) return false;
+  return d <= ageDaysInMonth(y, m);
+}
+
+function ageToUTC(y, m, d) {
+  return Date.UTC(y, m - 1, d);
+}
+
+function ageDaysBetween(a, b) {
+  return Math.round((ageToUTC(b.y, b.m, b.d) - ageToUTC(a.y, a.m, a.d)) / 86400000);
+}
+
+function ageBirthdayForYear(birth, y) {
+  var m = birth.m, d = birth.d;
+  if (m === 2 && d === 29 && !ageIsLeapYear(y)) { m = 3; d = 1; }
+  return { y: y, m: m, d: d };
+}
+
+function ageBeforeBirthday(birth, base) {
+  return (base.m < birth.m) || (base.m === birth.m && base.d < birth.d);
+}
+
+function ageManYears(birth, base) {
+  return base.y - birth.y - (ageBeforeBirthday(birth, base) ? 1 : 0);
+}
+
+function ageNextBirthday(birth, base) {
+  for (var y = base.y; y <= base.y + 1; y++) {
+    var c = ageBirthdayForYear(birth, y);
+    var diff = ageDaysBetween(base, c);
+    if (diff >= 0) return { y: c.y, m: c.m, d: c.d, daysLeft: diff };
+  }
+  return null;
+}
+
+function ageTtiIndex(year) {
+  return ((Number(year) - 4) % 12 + 12) % 12;
+}
+
+function ageSchoolYear(birthYear) {
+  return Number(birthYear) + 7;
+}
+
+function calcAgeInfo(birth, base) {
+  if (!ageIsValidYMD(birth.y, birth.m, birth.d)) return { ok: false, error: 'INVALID_BIRTH' };
+  if (!ageIsValidYMD(base.y, base.m, base.d)) return { ok: false, error: 'INVALID_BASE' };
+  if (ageToUTC(base.y, base.m, base.d) < ageToUTC(birth.y, birth.m, birth.d)) return { ok: false, error: 'FUTURE' };
+  var man = ageManYears(birth, base);
+  var yeon = base.y - birth.y;
+  var se = yeon + 1;
+  var nb = ageNextBirthday(birth, base);
+  var ttiIdx = ageTtiIndex(birth.y);
+  return {
+    ok: true,
+    manAge: man,
+    yeonAge: yeon,
+    seAge: se,
+    birthdayPassed: !ageBeforeBirthday(birth, base),
+    isBirthdayToday: nb.daysLeft === 0,
+    nextBirthday: { y: nb.y, m: nb.m, d: nb.d },
+    daysToNextBirthday: nb.daysLeft,
+    daysLived: ageDaysBetween(birth, base),
+    ttiIndex: ttiIdx,
+    tti: AGE_TTI[ttiIdx],
+    ttiFull: AGE_TTI_FULL[ttiIdx],
+    ttiHanja: AGE_TTI_HANJA[ttiIdx],
+    schoolYear: ageSchoolYear(birth.y),
+    birth: { y: Number(birth.y), m: Number(birth.m), d: Number(birth.d) },
+    base: { y: Number(base.y), m: Number(base.m), d: Number(base.d) }
+  };
+}
+
+function agePad2(n) { return (n < 10 ? '0' : '') + n; }
+function ageFmtDate(pt) { return pt.y + '년 ' + pt.m + '월 ' + pt.d + '일'; }
+function ageFmtISO(pt) { return pt.y + '-' + agePad2(pt.m) + '-' + agePad2(pt.d); }
+function ageFmtInt(n) {
+  var v = Math.round(Number(n) + 1e-9);
+  if (!isFinite(v)) return '0';
+  var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (v < 0 ? '-' : '') + s;
+}
+/* ==CORE_END== */
+</script>
+<script>
+/* 만 나이 계산기 — 입력·렌더·오늘·복사·초기화 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var birthEl = $('birth'), baseEl = $('base');
+  var mainResult = $('mainResult'), mainSub = $('mainSub'), warnBox = $('warnBox');
+  var methodBody = $('methodBody'), toast = $('toast'), toastTimer = null;
+  var KV_IDS = ['resMan', 'resYeon', 'resSe', 'resNextBirthday', 'resDaysLived', 'resTti', 'resSchool', 'resBirthdayStatus'];
+  var lastResult = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+
+  function parseDateVal(v) {
+    if (!v || typeof v !== 'string') return null;
+    var m = /^(\d{4,})-(\d{1,2})-(\d{1,2})$/.exec(v.trim());
+    if (!m) return null;
+    var pt = { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+    if (!ageIsValidYMD(pt.y, pt.m, pt.d)) return null;
+    return pt;
+  }
+
+  function todayPt() {
+    var d = new Date();
+    return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
+  }
+
+  function setBaseToToday() {
+    baseEl.value = ageFmtISO(todayPt());
+  }
+
+  function idle() {
+    mainResult.textContent = '생년월일을 선택해 주세요';
+    mainResult.className = 'big-result';
+    mainSub.textContent = '생년월일을 넣으면 만 나이와 다음 생일을 바로 계산합니다.';
+    warnBox.innerHTML = '';
+    for (var i = 0; i < KV_IDS.length; i++) $(KV_IDS[i]).textContent = '—';
+    methodBody.innerHTML = '<tr><td colspan="3">생년월일을 입력하면 세 가지 계산법을 나란히 보여 줍니다.</td></tr>';
+    lastResult = null;
+  }
+
+  function errorState(msg) {
+    mainResult.textContent = '날짜를 확인해 주세요';
+    mainResult.className = 'big-result bad';
+    mainSub.textContent = msg;
+    warnBox.innerHTML = '<div class="notice notice-danger"><strong>계산할 수 없습니다.</strong> ' + msg + '</div>';
+    for (var i = 0; i < KV_IDS.length; i++) $(KV_IDS[i]).textContent = '—';
+    methodBody.innerHTML = '<tr><td colspan="3">날짜를 고치면 다시 계산됩니다.</td></tr>';
+    lastResult = null;
+  }
+
+  function render(res) {
+    var yearWord = '세';
+    mainResult.textContent = '만 ' + res.manAge + '세';
+    mainResult.className = 'big-result' + (res.isBirthdayToday ? ' ok' : '');
+    if (res.isBirthdayToday) {
+      mainSub.textContent = ageFmtDate(res.birth) + '생 · 오늘이 생일입니다. 오늘 0시부터 만 나이가 한 살 올랐습니다.';
+    } else {
+      mainSub.textContent = ageFmtDate(res.birth) + '생 · 기준일 ' + ageFmtDate(res.base) + ' 기준';
+    }
+
+    var notices = '';
+    if (res.isBirthdayToday) {
+      notices += '<div class="notice notice-ok"><strong>오늘이 생일입니다.</strong> 생일 당일 0시부터 만 나이가 한 살 늘어납니다.</div>';
+    }
+    if (res.birth.m === 2 && res.birth.d === 29) {
+      notices += '<div class="notice notice-info">2월 29일생은 윤년이 아닌 해에 3월 1일을 생일로 계산합니다.</div>';
+    }
+    if (res.manAge === 0) {
+      notices += '<div class="notice notice-info">1세 미만입니다. 「행정기본법」은 1세에 이르지 않은 경우 월수로 표시할 수 있도록 하고 있습니다.</div>';
+    }
+    warnBox.innerHTML = notices;
+
+    $('resMan').textContent = '만 ' + res.manAge + yearWord;
+    $('resYeon').textContent = res.yeonAge + yearWord;
+    $('resSe').textContent = res.seAge + yearWord;
+    $('resNextBirthday').innerHTML = ageFmtDate(res.nextBirthday) + ' <span class="mini">(' + (res.isBirthdayToday ? '오늘 · D-0' : 'D-' + ageFmtInt(res.daysToNextBirthday)) + ')</span>';
+    $('resDaysLived').textContent = ageFmtInt(res.daysLived) + '일';
+    $('resTti').innerHTML = res.ttiFull + ' <span class="mini">(' + res.ttiHanja + ')</span>';
+    $('resSchool').textContent = res.schoolYear + '년 3월';
+    $('resBirthdayStatus').textContent = res.birthdayPassed
+      ? ('지남 (' + res.birth.m + '월 ' + res.birth.d + '일)')
+      : ('아직 (' + res.birth.m + '월 ' + res.birth.d + '일)');
+
+    var rows = [
+      ['만 나이', '만 ' + res.manAge + '세', '행정·민사상 원칙. 생일 당일 0시에 한 살 증가'],
+      ['연 나이', res.yeonAge + '세', '병역법·청소년 보호법 등 일부 법령 기준'],
+      ['세는나이', res.seAge + '세', '일상 참고용. 2023-06-28부터 법적 효력 없음']
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      html += '<tr' + (i === 0 ? ' class="is-selected"' : '') + '><td>' + rows[i][0] + '</td><td class="num" data-label="나이">' + rows[i][1] + '</td><td class="block" data-label="쓰임">' + rows[i][2] + '</td></tr>';
+    }
+    methodBody.innerHTML = html;
+    lastResult = res;
+  }
+
+  function recalc() {
+    var bv = birthEl.value;
+    var baseVal = baseEl.value;
+    if (!bv) { idle(); return; }
+    var birth = parseDateVal(bv);
+    var base = parseDateVal(baseVal);
+    if (!birth) { errorState('생년월일을 정확히 입력해 주세요(연도-월-일).'); return; }
+    if (!base) { errorState('기준일을 정확히 입력해 주세요(연도-월-일).'); return; }
+    var res = calcAgeInfo(birth, base);
+    if (!res.ok) {
+      if (res.error === 'FUTURE') errorState('생년월일이 기준일보다 뒤입니다. 기준일을 확인해 주세요.');
+      else errorState('날짜를 다시 확인해 주세요.');
+      return;
+    }
+    render(res);
+  }
+
+  function setExample() {
+    birthEl.value = '1990-05-15';
+    baseEl.value = '2026-12-26';
+    recalc();
+  }
+
+  function resetAll() {
+    birthEl.value = '';
+    setBaseToToday();
+    recalc();
+    birthEl.focus();
+  }
+
+  function buildCopyText() {
+    if (!lastResult) return '';
+    var r = lastResult;
+    var lines = [];
+    lines.push('[만 나이 계산] ' + ageFmtDate(r.birth) + '생 · 기준일 ' + ageFmtDate(r.base));
+    lines.push('- 만 나이: 만 ' + r.manAge + '세');
+    lines.push('- 연 나이: ' + r.yeonAge + '세');
+    lines.push('- 세는나이(참고): ' + r.seAge + '세');
+    lines.push('- 다음 생일: ' + ageFmtDate(r.nextBirthday) + ' (' + (r.isBirthdayToday ? '오늘' : 'D-' + r.daysToNextBirthday) + ')');
+    lines.push('- 태어난 날부터 지난 날: ' + ageFmtInt(r.daysLived) + '일');
+    lines.push('- 띠: ' + r.ttiFull + ' (' + r.ttiHanja + ') · 초등학교 입학 ' + r.schoolYear + '년 3월');
+    lines.push('※ 참고용 계산 결과입니다. 법적 효력이 걸린 나이는 해당 법령과 기관 안내를 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function copyResult() {
+    var text = buildCopyText();
+    if (!text) { showToast('먼저 생년월일을 입력해 주세요'); return; }
+    function done() { showToast('계산 결과를 복사했습니다'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('복사에 실패했습니다'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  birthEl.addEventListener('input', recalc);
+  birthEl.addEventListener('change', recalc);
+  baseEl.addEventListener('input', recalc);
+  baseEl.addEventListener('change', recalc);
+  $('exampleBtn').addEventListener('click', setExample);
+  $('resetBtn').addEventListener('click', resetAll);
+  $('todayBtn').addEventListener('click', function () { setBaseToToday(); recalc(); showToast('기준일을 오늘로 바꿨습니다'); });
+  $('copyBtn').addEventListener('click', copyResult);
+
+  var birthChips = document.querySelectorAll('.chip[data-birth]');
+  for (var i = 0; i < birthChips.length; i++) {
+    birthChips[i].addEventListener('click', function () { birthEl.value = this.getAttribute('data-birth'); recalc(); });
+  }
+
+  if (!baseEl.value) setBaseToToday();
+  recalc();
+})();
+</script>
+</body>
+</html>
