@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>2027년 월급 실수령액 간이 계산기 — 최저임금·4대보험 반영 | 생활도구함</title>
+<meta name="description" content="2027년 최저임금(10,700원·월 2,236,300원)과 4대보험 확정 요율(국민연금 10.0%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 2.0%)을 반영해 월급 실수령액을 계산합니다. 비과세 식대·부양가족·자녀 수·사업주 부담금 참고표·CSV·A4 인쇄 지원. 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/kr-tools-hub/net-pay-2027-calculator/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활도구함">
+<meta property="og:title" content="2027년 월급 실수령액 간이 계산기 — 최저임금·4대보험 반영">
+<meta property="og:description" content="2027년 확정 요율로 월급 실수령액을 계산하고 2027 최저임금 월 환산액(2,236,300원)과 비교합니다. 미발표 수치는 [공식 발표 대기]로 표시합니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/kr-tools-hub/net-pay-2027-calculator/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ddaa2244-crypto.github.io/kr-tools-hub/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ddaa2244-crypto.github.io/kr-tools-hub/og-cover.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR42mPgNor8TwlmABH8tnlk4UFqAAyg85HFhogB2DSQFI">
+<style>
+:root{
+  --brand:#1f4fd8; --brand-dark:#173ea8; --ink:#13213c; --muted:#4f5f7d; --bg:#f5f7fd; --card:#fff;
+  --line:#d5dcec; --line-soft:#e6eaf4; --ok:#0d6b3a; --ok-bg:#e6f7ee; --warn:#7a4a00; --warn-bg:#fff4d8; --bad:#8c1d1d; --bad-bg:#fbe9e9;
+  --chip:#e9eefb; --radius:12px;
+}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Liberation Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}
+.proto-banner{position:sticky;top:0;z-index:50;background:#3a1400;color:#fff8ee;font-weight:700;font-size:13px;letter-spacing:.02em;text-align:center;padding:8px 12px;border-bottom:2px solid #ffb44d}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.site-head{background:linear-gradient(180deg,#1f4fd8 0%,#173ea8 100%);color:#fff;padding:26px 0 22px}
+.site-head .eyebrow{font-size:12.5px;letter-spacing:.06em;color:#cfdcff;font-weight:700}
+.site-head h1{margin:6px 0 8px;font-size:clamp(24px,3.4vw,36px);line-height:1.2;letter-spacing:-.01em}
+.site-head code{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.site-head p.lead{margin:0;max-width:900px;color:#e6edff;font-size:15px}
+.head-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0}
+nav.toc a{display:inline-block;text-decoration:none;color:var(--brand-dark);font-weight:700;font-size:13.5px;padding:7px 11px;border-radius:8px;border:1px solid var(--line-soft);background:#f7f9fe;min-height:36px}
+nav.toc a:hover,nav.toc a:focus{background:#e9eefb;border-color:var(--brand)}
+main{padding:22px 0 40px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;margin:0 0 22px;box-shadow:0 1px 2px rgba(31,79,216,.06)}
+section.card > h2[id]{scroll-margin-top:60px}
+section.card > h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,25px);line-height:1.25;color:var(--brand-dark)}
+.sec-sub{color:var(--muted);font-size:14.3px;margin:0 0 16px;max-width:920px}
+h3{font-size:17px;margin:22px 0 8px;color:#10265c}
+p{margin:8px 0}
+small,.small{font-size:12.8px;color:var(--muted)}
+a{color:#1a45c0}
+a:hover{color:#12328c}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#eef2fb;border:1px solid #d6def0;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+textarea{width:100%;padding:9px 10px;border:1px solid #8494b5;border-radius:8px;font-size:14px;background:#fff;color:var(--ink);line-height:1.45}
+input[type=text],input[type=number],select{width:100%;padding:10px 11px;border:1px solid #8494b5;border-radius:8px;font-size:15.5px;background:#fff;color:var(--ink);min-height:46px;font-variant-numeric:tabular-nums}
+input:focus,select:focus,button:focus,a:focus,summary:focus,textarea:focus{outline:3px solid #f0a020;outline-offset:1px}
+label{display:block;font-size:13.5px;font-weight:700;color:#1b2c50;margin:12px 0 4px}
+.inline-check{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.8px;margin:10px 0}
+.inline-check input{width:20px;height:20px;min-height:20px;accent-color:var(--brand)}
+.btn{display:inline-block;border:1px solid var(--brand-dark);background:var(--brand);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:9px;cursor:pointer;min-height:46px;line-height:1.2}
+.btn:hover,.btn:focus{background:var(--brand-dark)}
+.btn.secondary{background:#fff;color:var(--brand-dark);border-color:#93a5cd}
+.btn.secondary:hover,.btn.secondary:focus{background:#e9eefb}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.notice{border-left:4px solid var(--brand);background:#eef3ff;padding:10px 12px;border-radius:0 7px 7px 0;font-size:13.5px;color:#152a57;margin:10px 0}
+.notice.warn{border-left-color:#c07a00;background:var(--warn-bg);color:#4c2e00}
+.notice.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#0b3a20}
+.notice.bad{border-left-color:#b33;background:var(--bad-bg);color:#5f1010}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field-grid .full{grid-column:1 / -1}
+.pay-modes{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 2px}
+.pay-mode{display:flex;align-items:center;gap:7px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer;background:#fbfcff;min-height:44px}
+.pay-mode input{width:18px;height:18px;min-height:18px;accent-color:var(--brand)}
+.pay-mode.on{border-color:var(--brand);background:#eef3ff}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.hero-main{background:#173ea8;color:#fff;border-radius:12px;padding:18px 20px}
+.hero-main .hm-label{font-size:13px;color:#cfdcff;font-weight:700}
+.hero-main .hm-value{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.12;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero-main .hm-sub{font-size:13.5px;color:#dfe8ff;margin-top:4px}
+.hero-side{background:#f5f8ff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.hero-side .hs-row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;color:#1b2c50}
+.hero-side .hs-row b{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.pending{background:var(--warn-bg);color:var(--warn);border:1px solid #e7c57e}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.info{background:var(--chip);color:#1b3672}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13.8px}
+th,td{border-bottom:1px solid var(--line-soft);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:#f3f6fd;color:#10265c;font-size:12.6px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:800;border-top:2px solid var(--line);background:#f7f9ff}
+td code{font-size:11.6px;word-break:break-all}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) minmax(128px,auto);gap:10px;align-items:center;font-size:13px}
+.bar-row .bl{font-weight:700;color:#1b2c50}
+.bar-row .bv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#10265c;white-space:nowrap}
+.bar-track{height:18px;background:#e3e9f6;border-radius:6px;overflow:hidden;border:1px solid #d3dcf0}
+.bar-fill{height:100%;width:0;background:var(--brand);border-radius:5px 0 0 5px}
+.bar-fill.np{background:#1f4fd8}.bar-fill.hi{background:#1f7a9c}.bar-fill.ltc{background:#5a8f3a}.bar-fill.ei{background:#a3671d}.bar-fill.tax{background:#a3305a}.bar-fill.local{background:#7a4fa8}.bar-fill.total{background:#13213c}
+.mw-big{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 4px}
+.mw-big .mw-badge{display:inline-block;border-radius:10px;padding:8px 14px;font-weight:800;font-size:15px;background:var(--ok-bg);color:var(--ok);border:1px solid #96d3b0}
+.mw-big .mw-badge.below{background:var(--bad-bg);color:var(--bad);border-color:#d99a9a}
+.mw-big .mw-badge.off{background:var(--chip);color:#1b3672;border-color:#c3d0ea}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.kv div{background:#f3f6fd;border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px}
+.kv .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kv .v{font-size:17px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+pre.summary{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.4px;background:#f6f8fd;border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;overflow-x:auto;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.faq-list{display:grid;gap:8px;margin-top:8px}
+details.faq-item{border:1px solid var(--line-soft);border-radius:8px;background:#fbfcff;padding:0 12px}
+details.faq-item summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:14.5px;color:#10265c;min-height:44px}
+details.faq-item .faq-a{margin:0 0 12px;font-size:13.8px;color:#25365a}
+footer.site-foot{background:#173ea8;color:#d5e0ff;padding:18px 0;font-size:12.8px}
+footer.site-foot a{color:#fff}
+.print-sheet{display:none}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .field-grid{grid-template-columns:1fr}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar-row{grid-template-columns:minmax(84px,110px) minmax(0,1fr) minmax(104px,auto)}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .proto-banner,nav.toc,.site-head,main > section.card,footer.site-foot{display:none !important}
+  .print-sheet{display:block !important}
+  .print-sheet .ps-banner{background:#3a1400;color:#fff;font-weight:700;font-size:9.5pt;text-align:center;padding:4px 6px;border-radius:4px;margin-bottom:8px}
+  .print-sheet h1{font-size:17pt;margin:0 0 2px;color:#173ea8}
+  .print-sheet .ps-meta{font-size:9.5pt;color:#444;margin:0 0 8px}
+  .print-sheet table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  .print-sheet th,.print-sheet td{border:1px solid #9aa7c0;padding:5px 7px;text-align:left}
+  .print-sheet th{background:#eef2fb;font-weight:700;width:24%}
+  .print-sheet .ps-note{font-size:8.8pt;color:#333;margin-top:8px;line-height:1.45}
+  .print-sheet .ps-sign{font-size:8.8pt;color:#333;margin-top:4px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2027\ub144 \ucd5c\uc800\uc784\uae08\u00b74\ub300\ubcf4\ud5d8 \ubc18\uc601 \uc6d4\uae09 \uc2e4\uc218\ub839\uc561 \uac04\uc774 \uacc4\uc0b0\uae30","description":"2027\ub144 \ucd5c\uc800\uc784\uae08(10,700\uc6d0\u00b7\uc6d4 \ud658\uc0b0 2,236,300\uc6d0)\uacfc 2027\ub144 4\ub300\ubcf4\ud5d8 \ud655\uc815 \uc694\uc728(\uad6d\ubbfc\uc5f0\uae08 10.0%, \uac74\uac15\ubcf4\ud5d8 7.19%, \uc7a5\uae30\uc694\uc591 0.9994%, \uace0\uc6a9\ubcf4\ud5d8 \uc2e4\uc5c5\uae09\uc5ec 2.0%)\uc744 \ubc18\uc601\ud574 \uc6d4\uae09 \uc2e4\uc218\ub839\uc561\uc744 \uacc4\uc0b0\ud558\ub294 \ubb34\ub8cc \ube0c\ub77c\uc6b0\uc800 \ub3c4\uad6c. \ube44\uacfc\uc138 \uc2dd\ub300, \ubd80\uc591\uac00\uc871 \uc218, 20\uc138 \uc774\ud558 \uc790\ub140 \uc218, \ucd5c\uc800\uc784\uae08 \ube44\uad50, \uc0ac\uc5c5\uc8fc \ubd80\ub2f4\uae08 \ucc38\uace0\ud45c, CSV\uc640 A4 1\ucabd \uc778\uc1c4\ub97c \uc9c0\uc6d0\ud569\ub2c8\ub2e4.","applicationCategory":"FinanceApplication","operatingSystem":"\ubaa8\ub4e0 \ucd5c\uc2e0 \uc6f9 \ube0c\ub77c\uc6b0\uc800(PC\u00b7\ud0dc\ube14\ub9bf\u00b7\uc2a4\ub9c8\ud2b8\ud3f0)","browserRequirements":"JavaScript \uc9c0\uc6d0 \ube0c\ub77c\uc6b0\uc800 (\uc778\ud130\ub137 \uc5f0\uacb0 \uc5c6\uc774 \ub3d9\uc791)","softwareVersion":"1.0.0","datePublished":"2026-12-31","url":"https://ddaa2244-crypto.github.io/kr-tools-hub/net-pay-2027-calculator/","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["2027\ub144 \ucd5c\uc800\uc784\uae08 10,700\uc6d0\u00b7\uc6d4 \ud658\uc0b0 2,236,300\uc6d0 \ubc18\uc601","\uad6d\ubbfc\uc5f0\uae08 10.0%, \uac74\uac15\ubcf4\ud5d8 7.19%, \uc7a5\uae30\uc694\uc591 0.9994%, \uace0\uc6a9\ubcf4\ud5d8 \uc2e4\uc5c5\uae09\uc5ec 2.0% \ud655\uc815 \uc694\uc728 \uc801\uc6a9","\uc6d4\uae09\u00b7\uc5f0\ubd09 \uc785\ub825, \ube44\uacfc\uc138 \uc2dd\ub300 \uc6d4 20\ub9cc\uc6d0 \ud55c\ub3c4, \ubd80\uc591\uac00\uc871 1~11\uba85, 20\uc138 \uc774\ud558 \uc790\ub140 \uc218","2027 \ucd5c\uc800\uc784\uae08 \ube44\uad50 \ubaa8\ub4dc\uc640 \uc790\ub3d9 \ubc30\uc9c0","\uacf5\uc81c \ube44\uc728 \ub9c9\ub300(\uc21c\uc218 HTML/CSS)","\uc0ac\uc5c5\uc8fc \ubd80\ub2f4\uae08 \ucc38\uace0\ud45c\uc640 \uc0b0\uc7ac\ubcf4\ud5d8 28\uac1c \uc5c5\uc885 \uc120\ud0dd","\ud14d\uc2a4\ud2b8 \uc694\uc57d \ubcf5\uc0ac, CSV \ub2e4\uc6b4\ub85c\ub4dc, A4 1\ucabd \uc778\uc1c4","\ubbf8\ubc1c\ud45c \uc218\uce58\ub294 [\uacf5\uc2dd \ubc1c\ud45c \ub300\uae30]\ub85c \uc815\uc9c1 \ud45c\uae30"],"publisher":{"@type":"Organization","name":"\uc0dd\ud65c\ub3c4\uad6c\ud568","url":"https://ddaa2244-crypto.github.io/kr-tools-hub/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\uc0dd\ud65c\ub3c4\uad6c\ud568","item":"https://ddaa2244-crypto.github.io/kr-tools-hub/"},{"@type":"ListItem","position":2,"name":"2027\ub144 \uc6d4\uae09 \uc2e4\uc218\ub839\uc561 \uac04\uc774 \uacc4\uc0b0\uae30","item":"https://ddaa2244-crypto.github.io/kr-tools-hub/net-pay-2027-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"\uc774 \uacc4\uc0b0\uae30\ub294 2027\ub144 \uc694\uc728\uc774 \uc815\ub9d0 \ubc18\uc601\ub418\uc5b4 \uc788\ub098\uc694?","acceptedAnswer":{"@type":"Answer","text":"\ub124. 2026-12-31 \uae30\uc900 1\ucc28 \uacf5\uc2dd \ucd9c\ucc98 \uc6d0\ubb38\uc73c\ub85c \ud655\uc778\ud55c 2027\ub144 \uc694\uc728(\uad6d\ubbfc\uc5f0\uae08 10.0%, \uac74\uac15\ubcf4\ud5d8 7.19%, \uc7a5\uae30\uc694\uc591 0.9994%, \uace0\uc6a9\ubcf4\ud5d8 \uc2e4\uc5c5\uae09\uc5ec 2.0%)\uc744 \uc801\uc6a9\ud569\ub2c8\ub2e4. \ucd9c\ucc98\uc640 \ubb38\uc11c\ubc88\ud638\ub294 \uc694\uc728\ud45c\uc640 \ucd9c\ucc98 \uc139\uc158\uc5d0 \ud45c\uc2dc\ud588\uc2b5\ub2c8\ub2e4."}},{"@type":"Question","name":"2027\ub144 \uadfc\ub85c\uc18c\ub4dd \uac04\uc774\uc138\uc561\ud45c\uac00 \uc544\uc9c1 \uc5c6\ub2e4\uace0 \ud558\ub294\ub370 \uc18c\ub4dd\uc138\ub294 \uc5b4\ub5bb\uac8c \uacc4\uc0b0\ud558\ub098\uc694?","acceptedAnswer":{"@type":"Answer","text":"2027\ub144 \uac04\uc774\uc138\uc561\ud45c\ub294 2026-12-31 \uae30\uc900 \uacf5\ud45c\ub418\uc9c0 \uc54a\uc544 [\uacf5\uc2dd \ubc1c\ud45c \ub300\uae30]\ub85c \ud45c\uc2dc\ud569\ub2c8\ub2e4. \uacc4\uc0b0\uc5d0\ub294 2026-02-27 \uac1c\uc815 \ubcc4\ud45c 2\ub97c \uc7a0\uc815 \uc801\uc6a9\ud55c \ucd94\uc815\uce58\ub97c \uc4f0\uba70, \ud655\uc815\ud45c\uac00 \uacf5\ud45c\ub418\uba74 \uacb0\uacfc\uac00 \ub2ec\ub77c\uc9c8 \uc218 \uc788\uc2b5\ub2c8\ub2e4."}},{"@type":"Question","name":"\uc2dd\ub300 \ube44\uacfc\uc138 \ud55c\ub3c4\ub294 20\ub9cc\uc6d0\uc778\uac00\uc694, 25\ub9cc\uc6d0\uc778\uac00\uc694?","acceptedAnswer":{"@type":"Answer","text":"2027-01-01 \uc2dc\ud589 \uc18c\ub4dd\uc138\ubc95 \uc81c12\uc870\ub294 \uc6d4 20\ub9cc\uc6d0\uc785\ub2c8\ub2e4. \uc6d4 25\ub9cc\uc6d0 \uc0c1\ud5a5\uc740 2026-12-29 \uc815\ubd80 \ubc1c\ud45c \ucd94\uc9c4\uc548\uc73c\ub85c \uc544\uc9c1 \ubc95 \uac1c\uc815 \uc804\uc774\ub77c [\uacf5\uc2dd \ubc1c\ud45c \ub300\uae30]\ub85c \ud45c\uc2dc\ud569\ub2c8\ub2e4. \uc785\ub825\ud55c \ube44\uacfc\uc138 \uc2dd\ub300\uac00 20\ub9cc\uc6d0\uc744 \ub118\uc73c\uba74 \ucd08\uacfc\ubd84\uc740 \uacfc\uc138\ub300\uc0c1 \uae09\uc5ec\uc5d0 \ud3ec\ud568\ud569\ub2c8\ub2e4."}},{"@type":"Question","name":"\uc0b0\uc7ac\ubcf4\ud5d8\ub8cc\uc728\uc740 \ud655\uc815\ub41c \uac12\uc778\uac00\uc694?","acceptedAnswer":{"@type":"Answer","text":"\ub124. \uc624\ub298(2026-12-31) \uad00\ubcf4 \uc81c21394\ud638\uc5d0 \uac8c\uc7ac\ub41c \uace0\uc6a9\ub178\ub3d9\ubd80\uace0\uc2dc \uc81c2026-88\ud638(2027\ub144\ub3c4 \uc0ac\uc5c5\uc885\ub958\ubcc4 \uc0b0\uc7ac\ubcf4\ud5d8\ub8cc\uc728 \uace0\uc2dc) \uc6d0\ubb38\uc5d0\uc11c 28\uac1c \uc5c5\uc885 \uc694\uc728\uacfc \ucd9c\ud1f4\uadfc\uc7ac\ud574 0.6/1,000\uc744 \ud655\uc778\ud588\uc2b5\ub2c8\ub2e4. \uc0ac\uc5c5\uc8fc \ubd80\ub2f4 \ucc38\uace0\ud45c\uc758 \uc0b0\uc7ac\ubcf4\ud5d8\ub8cc\ub294 \uc120\ud0dd\ud55c \uc5c5\uc885 \uc694\uc728\uc5d0 \ucd9c\ud1f4\uadfc\uc7ac\ud574 0.6\u2030\ub97c \ub354\ud574 \uacc4\uc0b0\ud569\ub2c8\ub2e4."}},{"@type":"Question","name":"\uc65c \uad6d\ubbfc\uc5f0\uae08 \uc0c1\u00b7\ud558\ud55c\uc740 410,000\uc6d0\uacfc 6,590,000\uc6d0\uc778\uac00\uc694?","acceptedAnswer":{"@type":"Answer","text":"2027\ub144 1~6\uc6d4\uc5d0\ub294 \ubcf4\uac74\ubcf5\uc9c0\ubd80\uace0\uc2dc \uc81c2026-31\ud638\uc758 2026-07-01~2027-06-30 \uae30\uc900\uc18c\ub4dd\uc6d4\uc561 \ud558\ud55c 410,000\uc6d0\uacfc \uc0c1\ud55c 6,590,000\uc6d0\uc744 \uadf8\ub300\ub85c \uc801\uc6a9\ud569\ub2c8\ub2e4. 2027\ub144 7\uc6d4 \uc774\ud6c4 \uc0c1\u00b7\ud558\ud55c\uc740 \uc544\uc9c1 \uace0\uc2dc\ub418\uc9c0 \uc54a\uc544 [\uacf5\uc2dd \ubc1c\ud45c \ub300\uae30]\ub85c \ud45c\uc2dc\ud569\ub2c8\ub2e4."}},{"@type":"Question","name":"\uc608\uc220\uc778\uacfc \ub178\ubb34\uc81c\uacf5\uc790\uc758 \uace0\uc6a9\ubcf4\ud5d8\ub8cc\ub294 \uc5b4\ub5bb\uac8c \ub2e4\ub978\uac00\uc694?","acceptedAnswer":{"@type":"Answer","text":"\uc608\uc220\uc778\uacfc \ub178\ubb34\uc81c\uacf5\uc790\ub294 \uace0\uc6a9\ubcf4\ud5d8\ub8cc\uc728\uc774 1.6%(\uac01 0.8%)\ub85c \uadfc\ub85c\uc790(2.0%, \uac01 1.0%)\uc640 \ub2e4\ub985\ub2c8\ub2e4. \uc774 \uacc4\uc0b0\uae30\uc758 \uae09\uc5ec \uc2e4\uc218\ub839\uc561\uc740 \uc0ac\uc5c5\uc7a5 \uadfc\ub85c\uc790 \uae30\uc900\uc774\uba70, \uc608\uc220\uc778\u00b7\ub178\ubb34\uc81c\uacf5\uc790 \uc694\uc728\uc740 \uc694\uc728\ud45c\uc758 \uc548\ub0b4 \uce74\ub4dc\uc5d0\uc11c \ud655\uc778\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."}},{"@type":"Question","name":"\uc785\ub825\ud55c \uae09\uc5ec \uc815\ubcf4\uac00 \uc11c\ubc84\ub85c \uc804\uc1a1\ub418\ub098\uc694?","acceptedAnswer":{"@type":"Answer","text":"\uc544\ub2c8\uc694. \ubaa8\ub4e0 \uacc4\uc0b0\uc740 \ube0c\ub77c\uc6b0\uc800 \uc548\uc5d0\uc11c\ub9cc \uc774\ub8e8\uc5b4\uc9c0\uba70 \uc678\ubd80 \uc694\uccad\uc774 0\uac74\uc785\ub2c8\ub2e4. \uc785\ub825\uac12\uc740 \uc800\uc7a5\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."}}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="eyebrow">생활도구함 · 무료 웹도구 · 설치·로그인 없음 · 0원</div>
+    <h1>2027년 최저임금·4대보험 반영 월급 실수령액 간이 계산기</h1>
+    <p class="lead">2027년 최저임금(시급 10,700원 · 월 환산 2,236,300원)과 4대보험 확정 요율(국민연금 10.0%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 실업급여 2.0%)을 적용해 월급 실수령액을 계산합니다. 아직 발표되지 않은 수치는 추측하지 않고 <b>[공식 발표 대기]</b>로 표시합니다.</p>
+    <div class="head-chips">
+      <span class="chip">기준일 2026-12-31</span>
+      <span class="chip">시행일 2027-01-01</span>
+      <span class="chip">공식 1차 출처 23건 실측</span>
+      <span class="chip">외부 요청 0건</span>
+      <span class="chip">A4 1쪽 인쇄</span>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="이 페이지 목차">
+  <div class="wrap">
+    <ol>
+      <li><a href="#calc">1. 급여 정보 입력</a></li>
+      <li><a href="#result">2. 월 실수령액 결과</a></li>
+      <li><a href="#minwage">3. 2027 최저임금 비교</a></li>
+      <li><a href="#rates">4. 2027 적용 요율표</a></li>
+      <li><a href="#employer">5. 사업주 부담금 참고표</a></li>
+      <li><a href="#summary">6. 요약·CSV·A4 인쇄</a></li>
+      <li><a href="#pending">7. 공식 발표 대기 항목</a></li>
+      <li><a href="#sources">8. 출처</a></li>
+      <li><a href="#faq">9. 자주 묻는 질문</a></li>
+    </ol>
+  </div>
+</nav>
+<main class="wrap">
+
+<section class="card">
+  <h2 id="calc">1. 급여 정보 입력</h2>
+  <p class="sec-sub">월급(세전) 또는 연봉을 입력하면 2027년 확정 요율로 바로 계산합니다. 입력값은 이 브라우저 안에서만 사용되며 서버로 전송·저장되지 않습니다.</p>
+  <div class="pay-modes" role="radiogroup" aria-label="입력 방식">
+    <label class="pay-mode on" for="mode-monthly"><input type="radio" name="paymode" id="mode-monthly" value="monthly" checked> 월급 기준</label>
+    <label class="pay-mode" for="mode-annual"><input type="radio" name="paymode" id="mode-annual" value="annual"> 연봉 기준</label>
+  </div>
+  <div class="field-grid">
+    <div class="full">
+      <label for="pay-input" id="pay-label">월 급여(세전, 원)</label>
+      <input type="number" id="pay-input" inputmode="numeric" min="0" step="10000" value="3500000">
+      <p class="small">월 과세대상 급여가 1,000만원 이상이면 간이세액표 범위 밖으로 안내합니다.</p>
+    </div>
+    <div>
+      <label for="meal-input">비과세 식대 (월, 원)</label>
+      <input type="number" id="meal-input" inputmode="numeric" min="0" step="10000" value="200000">
+      <p class="small" id="meal-hint">2027-01-01 소득세법 제12조 현행 한도는 월 20만원입니다. 20만원을 넘겨 입력하면 초과분은 과세대상 급여에 포함합니다.</p>
+    </div>
+    <div>
+      <label for="family-select">부양가족 수 (본인 포함, 1~11명)</label>
+      <select id="family-select">
+        <option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option>
+        <option value="5">5명</option><option value="6">6명</option><option value="7">7명</option><option value="8">8명</option>
+        <option value="9">9명</option><option value="10">10명</option><option value="11">11명</option>
+      </select>
+    </div>
+    <div>
+      <label for="child-select">20세 이하 자녀 수</label>
+      <select id="child-select">
+        <option value="0" selected>0명</option><option value="1">1명</option><option value="2">2명</option>
+        <option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+      </select>
+    </div>
+    <div>
+      <label for="mw-compare">최저임금 비교 모드</label>
+      <label class="inline-check" for="mw-compare"><input type="checkbox" id="mw-compare" checked> 2027 최저임금 월 환산액(2,236,300원)과 비교</label>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn secondary" id="reset-btn">예시값(월 350만원)으로 되돌리기</button>
+  </div>
+  <p class="small" id="input-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2 id="result">2. 월 실수령액 결과</h2>
+  <p class="sec-sub">국민연금은 기준소득월액(하한 410,000원~상한 6,590,000원, 2026-07-01~2027-06-30 고시)에 5.0%를, 건강보험은 3.595%, 장기요양은 건강보험료의 13.90%, 고용보험은 1.0%를 적용합니다. 보험료·지방소득세는 10원 미만 절사입니다.</p>
+  <div class="hero">
+    <div class="hero-main">
+      <div class="hm-label">월 실수령액 (예상)</div>
+      <div class="hm-value" id="res-net">0원</div>
+      <div class="hm-sub">연 실수령액 <b id="res-net-annual">0원</b> · <span id="res-net-note">세전 월급 3,500,000원</span></div>
+    </div>
+    <div class="hero-side">
+      <div class="hs-row"><span>공제 합계(월)</span><b id="res-total">0원</b></div>
+      <div class="hs-row"><span>실수령 비율</span><b id="res-net-ratio">0%</b></div>
+      <div class="hs-row"><span>소득세(간이세액)</span><span><span class="badge pending">간이세액표 잠정 [공식 발표 대기]</span></span></div>
+    </div>
+  </div>
+  <div id="res-warn" class="notice warn" hidden></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th class="num">금액(원)</th><th>적용 요율·근거</th></tr></thead>
+      <tbody>
+        <tr><td>월 급여(세전)</td><td class="num" id="res-monthly">0</td><td>입력값</td></tr>
+        <tr><td>비과세 식대(반영)</td><td class="num" id="res-meal">0</td><td>월 20만원 한도 (초과 <span id="res-meal-excess">0</span>원은 과세)</td></tr>
+        <tr><td>과세대상 월급여</td><td class="num" id="res-taxable">0</td><td>월 급여 − 비과세 식대</td></tr>
+        <tr><td>국민연금 (근로자)</td><td class="num" id="res-np">0</td><td>기준소득월액 <span id="res-pension-base">0</span>원 × 5.0%</td></tr>
+        <tr><td>건강보험 (근로자)</td><td class="num" id="res-hi">0</td><td>과세대상 월급여 × 3.595% (총 7.19%)</td></tr>
+        <tr><td>장기요양보험 (근로자)</td><td class="num" id="res-ltc">0</td><td>건강보험료 × 13.90% (소득 대비 0.9994%)</td></tr>
+        <tr><td>고용보험 실업급여 (근로자)</td><td class="num" id="res-ei">0</td><td>과세대상 월급여 × 1.0% (총 2.0%)</td></tr>
+        <tr><td>소득세 (근로소득 간이세액)</td><td class="num" id="res-tax">0</td><td>부양가족·자녀 수 반영 · <span class="badge pending">[공식 발표 대기]</span> 2026-02-27 별표 2 잠정</td></tr>
+        <tr><td>지방소득세</td><td class="num" id="res-local">0</td><td>소득세 × 10%</td></tr>
+        <tr class="total"><td>공제 합계</td><td class="num" id="res-total-2">0</td><td>4대보험 + 소득세 + 지방소득세</td></tr>
+        <tr class="total"><td>월 실수령액</td><td class="num" id="res-net-2">0</td><td>월 급여 − 공제 합계</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>공제 비율 (세전 월급 대비)</h3>
+  <div class="bars" aria-hidden="true">
+    <div class="bar-row"><span class="bl">국민연금</span><span class="bar-track"><span class="bar-fill np" id="bar-np"></span></span><span class="bv" id="txt-np">-</span></div>
+    <div class="bar-row"><span class="bl">건강보험</span><span class="bar-track"><span class="bar-fill hi" id="bar-hi"></span></span><span class="bv" id="txt-hi">-</span></div>
+    <div class="bar-row"><span class="bl">장기요양</span><span class="bar-track"><span class="bar-fill ltc" id="bar-ltc"></span></span><span class="bv" id="txt-ltc">-</span></div>
+    <div class="bar-row"><span class="bl">고용보험</span><span class="bar-track"><span class="bar-fill ei" id="bar-ei"></span></span><span class="bv" id="txt-ei">-</span></div>
+    <div class="bar-row"><span class="bl">소득세</span><span class="bar-track"><span class="bar-fill tax" id="bar-tax"></span></span><span class="bv" id="txt-tax">-</span></div>
+    <div class="bar-row"><span class="bl">지방소득세</span><span class="bar-track"><span class="bar-fill local" id="bar-local"></span></span><span class="bv" id="txt-local">-</span></div>
+    <div class="bar-row"><span class="bl">공제 합계</span><span class="bar-track"><span class="bar-fill total" id="bar-total"></span></span><span class="bv" id="txt-total">-</span></div>
+  </div>
+  <p class="small">막대 너비는 세전 월급(100%) 대비 각 공제액 비율입니다(순수 HTML/CSS).</p>
+</section>
+
+<section class="card">
+  <h2 id="minwage">3. 2027 최저임금 비교</h2>
+  <p class="sec-sub">2027년 적용 최저임금은 시간급 10,700원, 일급(8시간) 85,600원, 월 환산액 2,236,300원(주 소정근로 40시간·월 209시간 기준)입니다. 근거: 고용노동부고시 제2026-60호(2026-08-05, 시행 2027-01-01).</p>
+  <div class="kv">
+    <div><div class="k">2027 최저시급</div><div class="v">10,700원</div></div>
+    <div><div class="k">일급(8시간)</div><div class="v">85,600원</div></div>
+    <div><div class="k">월 환산(209시간)</div><div class="v">2,236,300원</div></div>
+    <div><div class="k">2026년 대비</div><div class="v">+380원 (3.7%)</div></div>
+  </div>
+  <div class="mw-big">
+    <span class="mw-badge" id="mw-badge">최저임금 이상</span>
+    <span id="mw-detail">-</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>비교 항목</th><th class="num">2027 최저임금</th><th class="num">입력값 환산</th><th class="num">차이</th></tr></thead>
+      <tbody>
+        <tr><td>월 환산액 (209시간)</td><td class="num">2,236,300원</td><td class="num" id="mw-my-monthly">-</td><td class="num" id="mw-diff-monthly">-</td></tr>
+        <tr><td>시급 환산 (월급 ÷ 209시간)</td><td class="num">10,700원</td><td class="num" id="mw-my-hourly">-</td><td class="num" id="mw-diff-hourly">-</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">최저임금 비교는 세전 월 급여 기준입니다. 주 소정근로시간이 40시간이 아닌 경우 월 환산액이 달라질 수 있습니다.</p>
+</section>
+
+<section class="card">
+  <h2 id="rates">4. 2027 적용 요율표 (확정 vs 공식 발표 대기)</h2>
+  <p class="sec-sub">2026-12-31 기준 1차 공식 출처 원문으로 확인한 값입니다. <span class="badge ok">확정</span>은 문서번호·시행일까지 확인한 수치, <span class="badge pending">[공식 발표 대기]</span>는 아직 발표되지 않았거나 법 개정 전인 수치입니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>근로자</th><th>사업주</th><th>상태</th><th>근거(문서번호·출처)</th></tr></thead>
+      <tbody>
+        <tr><td>최저임금 (시간급)</td><td>10,320원</td><td><b>10,700원</b></td><td colspan="2">월 환산 2,236,300원 (209시간)</td><td><span class="badge ok">확정</span></td><td>고용노동부고시 제2026-60호 (2026-08-05)</td></tr>
+        <tr><td>국민연금</td><td>9.5%</td><td><b>10.0%</b></td><td>5.0%</td><td>5.0%</td><td><span class="badge ok">확정</span></td><td>국민연금법 [법률 제20903호] 제88조·부칙 제4조 (2027년 1만분의 500)</td></tr>
+        <tr><td>건강보험</td><td>7.19%</td><td><b>7.19% (동결)</b></td><td>3.595%</td><td>3.595%</td><td><span class="badge ok">확정</span></td><td>국민건강보험법 시행령 제44조 [대통령령 제36968호], 보건복지부 보도자료 2026-09-08(제15차 건정심)</td></tr>
+        <tr><td>장기요양보험</td><td>0.9448% (건강보험료의 13.14%)</td><td><b>0.9994% (건강보험료의 13.90%)</b></td><td>건강보험료의 6.95%</td><td>건강보험료의 6.95%</td><td><span class="badge ok">확정</span></td><td>노인장기요양보험법 시행령 제4조 [대통령령 제37003호, 2026-12-29, 시행 2027-01-01]</td></tr>
+        <tr><td>고용보험 (실업급여)</td><td>1.8%</td><td><b>2.0%</b></td><td>1.0%</td><td>1.0%</td><td><span class="badge ok">확정</span></td><td>같은 법 시행령 제12조 [대통령령 제37053호, 2026-12-31, 시행 2027-01-01] 1천분의 20 · 고용노동부 보도자료 2026-12-29</td></tr>
+        <tr><td>예술인·노무제공자 고용보험</td><td>1.6% (각 0.8%)</td><td><b>1.6% (각 0.8%)</b></td><td>0.8%</td><td>0.8%</td><td><span class="badge ok">확정</span></td><td>같은 법 시행령 제56조의5②(예술인)·제56조의6④(노무제공자) 1천분의 16</td></tr>
+        <tr><td>산재보험료율 (2027, 업종별 28개)</td><td>업종별</td><td><b>업종별 별지 참조</b> · 출퇴근재해 0.6‰</td><td>—</td><td>업종별 (예: 건설업 35‰, 금융·보험업 5‰)</td><td><span class="badge ok">확정</span></td><td>고용노동부고시 제2026-88호 (관보 제21394호, 2026-12-31) — 오늘 게재 원문 확인</td></tr>
+        <tr><td>국민연금 기준소득월액 상·하한 (2026.7~2027.6)</td><td colspan="2">하한 410,000원 · 상한 6,590,000원</td><td colspan="2">기준소득월액 범위</td><td><span class="badge ok">확정</span></td><td>보건복지부고시 제2026-31호 (적용 2026년 7월분~2027년 6월분)</td></tr>
+        <tr><td>국민연금 기준소득월액 상·하한 (2027.7~2028.6)</td><td>—</td><td>미고시</td><td colspan="2">다음 확인 2027-03-31</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>매년 3월 말까지 보건복지부 고시</td></tr>
+        <tr><td>2027년 근로소득 간이세액표</td><td>2026-02-27 별표 2</td><td>미공표 (별표 2 잠정 적용)</td><td colspan="2">소득세 추정치</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>다음 확인 2027-02-28 (국세청·법령정보센터 별표 2)</td></tr>
+        <tr><td>소득세 과표구간 상향 추진안</td><td>1,400만원·5,000만원</td><td>1,500만원·5,300만원 (추진안)</td><td colspan="2">—</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2026-12-29 정부 발표 · 소득세법 제55조 [시행 2027-01-01]은 종전 구간 유지</td></tr>
+        <tr><td>식대 비과세 상향 추진안</td><td>월 20만원</td><td>월 25만원 (추진안)</td><td colspan="2">—</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2026-12-29 정부 발표 · 소득세법 제12조 [시행 2027-01-01]은 월 20만원 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice" id="artist-card">
+    <b>예술인·노무제공자 고용보험 안내</b> — 예술인과 노무제공자의 고용보험료율은 2027년에도 <b>1.6%(각 0.8%)</b>로 확정되었습니다(시행령 제56조의5②·제56조의6④, 1천분의 16). 이 계산기의 급여 실수령액은 사업장 근로자(2.0%, 각 1.0%) 기준이며, 예술인·노무제공자는 월 보수 기준으로 별도 계산해야 합니다.
+  </div>
+</section>
+
+<section class="card">
+  <h2 id="employer">5. 사업주 부담금 참고표</h2>
+  <p class="sec-sub">같은 과세대상 월급여를 기준으로 사업주가 함께 부담하는 금액입니다. 산재보험료율은 2027-01-01 시행 고용노동부고시 제2026-88호(관보 제21394호)의 업종별 요율에 출퇴근재해 0.6‰를 더해 계산합니다.</p>
+  <div class="field-grid">
+    <div>
+      <label for="size-select">사업장 규모 (고용안정·직업능력개발사업 요율)</label>
+      <select id="size-select">
+        <option value="under150" selected>150명 미만 사업주 — 0.25% (1만분의 25)</option>
+        <option value="priority150">150명 이상 우선지원대상기업 — 0.45% (1만분의 45)</option>
+        <option value="from150to999">150명 이상 1천명 미만 — 0.65% (1만분의 65)</option>
+        <option value="from1000OrGov">1천명 이상·국가·지방자치단체 — 0.85% (1만분의 85)</option>
+      </select>
+    </div>
+    <div>
+      <label for="wci-select">사업종류 (2027년 산재보험료율, 28개 업종)</label>
+      <select id="wci-select"></select>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>사업주 부담 항목</th><th class="num">금액(원)</th><th>요율·근거</th></tr></thead>
+      <tbody>
+        <tr><td>국민연금 (사업주)</td><td class="num" id="emp-np">0</td><td>기준소득월액 × 5.0% · 국민연금법 부칙 제4조</td></tr>
+        <tr><td>건강보험 (사업주)</td><td class="num" id="emp-hi">0</td><td>과세대상 월급여 × 3.595% · 시행령 제44조</td></tr>
+        <tr><td>장기요양보험 (사업주)</td><td class="num" id="emp-ltc">0</td><td>사업주 건강보험료 × 13.90% · 시행령 제37003호</td></tr>
+        <tr><td>고용보험 실업급여 (사업주)</td><td class="num" id="emp-ei">0</td><td>과세대상 월급여 × 1.0% · 시행령 제37053호</td></tr>
+        <tr><td>고용안정·직업능력개발사업</td><td class="num" id="emp-es">0</td><td id="emp-es-label">0.25% (1만분의 25)</td></tr>
+        <tr><td>산재보험 (출퇴근재해 포함)</td><td class="num" id="emp-wci">0</td><td id="emp-wci-label">기타의 각종사업 8‰ + 출퇴근재해 0.6‰ = 8.6‰ (고시 제2026-88호, 확정)</td></tr>
+        <tr class="total"><td>사업주 부담 합계</td><td class="num" id="emp-total">0</td><td>위 6개 항목 합계</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">해외파견자는 14‰가 별도로 적용됩니다(고시 제2026-88호). 퇴직급여충당금·채용장려금 등은 이 참고표에 포함하지 않았습니다.</p>
+</section>
+
+<section class="card">
+  <h2 id="summary">6. 요약 복사 · CSV · A4 인쇄</h2>
+  <p class="sec-sub">계산 결과를 텍스트로 복사하거나 CSV로 내려받고, A4 한 장 요약본으로 인쇄할 수 있습니다. 인쇄는 브라우저 인쇄 대화상자(Ctrl+P / 페이지 인쇄)에서 용지를 A4로 두면 1쪽에 맞춰진 요약 시트가 출력됩니다.</p>
+  <pre class="summary" id="summary-text">-</pre>
+  <div class="btn-row">
+    <button type="button" class="btn" id="copy-summary" data-label="텍스트 요약 복사">텍스트 요약 복사</button>
+    <button type="button" class="btn secondary" id="dl-csv">CSV 다운로드</button>
+    <button type="button" class="btn secondary" id="print-btn">A4 1쪽 인쇄</button>
+  </div>
+  <p class="small" id="summary-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2 id="pending">7. [공식 발표 대기] 항목과 다음 확인 일정</h2>
+  <p class="sec-sub">2026-12-31 기준으로 아직 공식 발표가 없거나 법 개정 전인 수치입니다. 확정 전까지는 추측값을 확정처럼 표시하지 않으며, 아래 일정에 원문이 공표되면 요율 모듈(<code>rates-2027.js</code>)만 교체하면 됩니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>항목</th><th>현재 적용</th><th>상태</th><th>다음 확인일</th></tr></thead>
+      <tbody>
+        <tr><td>국민연금 기준소득월액 상·하한 (2027.7~2028.6)</td><td>2027년 1~6월은 하한 410,000원·상한 6,590,000원(고시 제2026-31호) 그대로 적용</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2027-03-31</td></tr>
+        <tr><td>2027년 근로소득 간이세액표</td><td>2026-02-27 개정 별표 2를 잠정 적용한 추정치</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2027-02-28</td></tr>
+        <tr><td>소득세 과표구간 상향 (1,400만→1,500만원, 5,000만→5,300만원)</td><td>소득세법 제55조 [시행 2027-01-01] 종전 구간 유지</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2027-01-15</td></tr>
+        <tr><td>식대 비과세 월 25만원 상향</td><td>소득세법 제12조 [시행 2027-01-01] 월 20만원 유지</td><td><span class="badge pending">[공식 발표 대기]</span></td><td>2027-01-15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice warn"><b>면책:</b> 이 계산기는 2026-12-31 기준 1차 공식 출처 원문으로 확인한 참고 자료이며 노무·세무·법률 자문이 아닙니다. 실제 급여명세서·보험료 고지서와 10원 단위 차이가 날 수 있고, 사업장 신고 내용·상한 적용·연말정산에 따라 달라질 수 있습니다.</div>
+</section>
+
+<section class="card">
+  <h2 id="sources">8. 출처 (2026-12-31 HTTP 200 실측)</h2>
+  <p class="sec-sub">인용한 공식 1차 출처를 2026-12-31(한국시간)에 직접 조회해 응답 코드와 본문 토큰을 기록했습니다. 전체 로그는 <code>sources/kr_official_http_log.json</code>에 있습니다. 관보 PDF 2건은 전자관보 항목 다운로드(POST)로 받아 본문을 추출해 토큰을 확인했습니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>기관</th><th>문서 · 문서번호</th><th>HTTP</th><th class="num">Bytes</th><th>본문 토큰</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000283564" target="_blank" rel="noopener noreferrer">2027년 적용 최저임금 고시 (고용노동부고시 제2026-60호, 2026-08-05)</a><br><code>고용노동부고시 제2026-60호</code></td><td><span class="badge ok">200</span></td><td class="num">3,878</td><td><code>OK</code></td></tr>
+<tr><td>2</td><td>고용노동부</td><td><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener noreferrer">보도자료: 2027년도 적용 최저임금 시간급 10,700원 (2026-08-05)</a><br><code>보도자료 2026-08-05</code></td><td><span class="badge ok">200</span></td><td class="num">248,272</td><td><code>OK</code></td></tr>
+<tr><td>3</td><td>최저임금위원회</td><td><a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener noreferrer">연도별 최저임금 결정현황 (2027년 10,700원 · 고시일 2026-08-05)</a><br><code>연도별 결정현황</code></td><td><span class="badge ok">200</span></td><td class="num">64,544</td><td><code>OK</code></td></tr>
+<tr><td>4</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=270511" target="_blank" rel="noopener noreferrer">국민연금법 일부개정법률 (법률 제20903호, 2025-04-02) 부칙 제4조 — 2027년 1만분의 500</a><br><code>법률 제20903호 부칙 제4조</code></td><td><span class="badge ok">200</span></td><td class="num">9,963</td><td><code>OK</code></td></tr>
+<tr><td>5</td><td>국민연금공단</td><td><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener noreferrer">보험료 금액 및 보험료율 — 기준소득월액 41만~659만원(2026.7.1~2027.6.30), 연도별 보험료율</a><br><code>NPS 안내</code></td><td><span class="badge ok">200</span></td><td class="num">711,862</td><td><code>OK</code></td></tr>
+<tr><td>6</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener noreferrer">국민연금 기준소득월액 하한액과 상한액 (보건복지부고시 제2026-31호, 시행 2026-07-01)</a><br><code>보건복지부고시 제2026-31호</code></td><td><span class="badge ok">200</span></td><td class="num">13,957</td><td><code>OK</code></td></tr>
+<tr><td>7</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=004400&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제44조 (대통령령 제36968호) — 보험료율 1만분의 719</a><br><code>대통령령 제36968호</code></td><td><span class="badge ok">200</span></td><td class="num">5,176</td><td><code>OK</code></td></tr>
+<tr><td>8</td><td>보건복지부</td><td><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380402&amp;mid=a10505000000" target="_blank" rel="noopener noreferrer">2026년 제15차 건강보험정책심의위원회 — 2027년도 건강보험료율 7.19% 동결 (2026-09-08)</a><br><code>보건복지부 보도자료 2026-09-08</code></td><td><span class="badge ok">200</span></td><td class="num">154,447</td><td><code>OK</code></td></tr>
+<tr><td>9</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000400&amp;lsNm=%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">노인장기요양보험법 시행령 제4조 (대통령령 제37003호, 2026-12-29, 시행 2027-01-01) — 100만분의 9,994</a><br><code>대통령령 제37003호</code></td><td><span class="badge ok">200</span></td><td class="num">4,879</td><td><code>OK</code></td></tr>
+<tr><td>10</td><td>고용노동부</td><td><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" target="_blank" rel="noopener noreferrer">보도자료: 「고용보험법 시행령」 등 고용노동부 소관 시행령안 6건 국무회의 심의·의결 — 실업급여 1.8%→2.0%(노사 각 1.0%) (2026-12-29)</a><br><code>보도자료 2026-12-29</code></td><td><span class="badge ok">200</span></td><td class="num">259,614</td><td><code>OK</code></td></tr>
+<tr><td>11</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=005605&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%20%EB%B0%8F%20%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98%20%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제56조의5② — 예술인 고용보험료율 1천분의 16</a><br><code>대통령령 제35935호 제56조의5②</code></td><td><span class="badge ok">200</span></td><td class="num">9,037</td><td><code>OK</code></td></tr>
+<tr><td>12</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=005606&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%20%EB%B0%8F%20%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98%20%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제56조의6④ — 노무제공자 고용보험료율 1천분의 16</a><br><code>대통령령 제35935호 제56조의6④</code></td><td><span class="badge ok">200</span></td><td class="num">9,695</td><td><code>OK</code></td></tr>
+<tr><td>13</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=001200&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%20%EB%B0%8F%20%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98%20%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조 [시행 2027-01-01] [대통령령 제37053호, 2026-12-31] — 실업급여 1천분의 20</a><br><code>대통령령 제37053호 제12조</code></td><td><span class="badge ok">200</span></td><td class="num">7,998</td><td><code>OK</code></td></tr>
+<tr><td>14</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=005500&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">소득세법 제55조(세율) [시행 2027-01-01] — 1,400만원 이하 6% · 5,000만원 이하 15%</a><br><code>소득세법 제55조</code></td><td><span class="badge ok">200</span></td><td class="num">5,452</td><td><code>OK</code></td></tr>
+<tr><td>15</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=001200&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">소득세법 제12조(비과세소득) [시행 2027-01-01] — 식사대 월 20만원 이하</a><br><code>소득세법 제12조</code></td><td><span class="badge ok">200</span></td><td class="num">20,418</td><td><code>OK</code></td></tr>
+<tr><td>16</td><td>대한민국 정책브리핑(재정경제부)</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978926" target="_blank" rel="noopener noreferrer">정책뉴스: 직장인 세부담 줄인다…소득세 과표구간 상향·식대 비과세 확대 (2026-12-29)</a><br><code>정책브리핑 2026-12-29</code></td><td><span class="badge ok">200</span></td><td class="num">170,817</td><td><code>OK</code></td></tr>
+<tr><td>17</td><td>대한민국 정책브리핑(청와대)</td><td><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795815" target="_blank" rel="noopener noreferrer">보도자료: 靑, 「월급방위대」 1호 과제로 「물가를 반영한 소득세 과표구간 합리적 개편 및 식대 비과세 상향」 발표 (2026-12-29)</a><br><code>정책브리핑 2026-12-29</code></td><td><span class="badge ok">200</span></td><td class="num">151,352</td><td><code>OK</code></td></tr>
+<tr><td>18</td><td>국가법령정보센터</td><td><a href="https://www.law.go.kr/flDownload.do?flSeq=123278409" target="_blank" rel="noopener noreferrer">소득세법 제55조 제1항 세율표 이미지 (flSeq=123278409) — 1,400만원 이하 6% · 5,000만원 이하 15%</a><br><code>소득세법 제55조 별첨</code></td><td><span class="badge ok">200</span></td><td class="num">20,841</td><td><code>OK</code></td></tr>
+<tr><td>19</td><td>국세청</td><td><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862" target="_blank" rel="noopener noreferrer">근로소득 원천징수방법(간이세액표) 안내</a><br><code>NTS 안내</code></td><td><span class="badge ok">200</span></td><td class="num">162,587</td><td><code>OK</code></td></tr>
+<tr><td>20</td><td>대한민국 전자관보</td><td><a href="https://gwanbo.go.kr/user/search/searchDaily.do" target="_blank" rel="noopener noreferrer">일자별 관보 목록 — 2026-12-31 제21394호 (고용노동부고시제2026-88호 · 대통령령제37053호 게재)</a><br><code>관보 제21394호 (2026-12-31)</code></td><td><span class="badge ok">200</span></td><td class="num">40,717</td><td><code>OK</code></td></tr>
+<tr><td>21</td><td>대한민국 전자관보(고용노동부)</td><td><a href="https://gwanbo.go.kr/front/ofctt/ofcttDownload.do" target="_blank" rel="noopener noreferrer">고용노동부고시 제2026-88호 (2027년도 사업종류별 산재보험료율 고시) — 관보 제21394호 PDF</a><br><code>고용노동부고시 제2026-88호</code></td><td><span class="badge ok">200</span></td><td class="num">108,753</td><td><code>OK</code></td></tr>
+<tr><td>22</td><td>대한민국 전자관보</td><td><a href="https://gwanbo.go.kr/front/ofctt/ofcttDownload.do" target="_blank" rel="noopener noreferrer">대통령령 제37053호 (고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 일부개정령) — 관보 제21394호 PDF</a><br><code>대통령령 제37053호</code></td><td><span class="badge ok">200</span></td><td class="num">176,180</td><td><code>OK</code></td></tr>
+<tr><td>23</td><td>대한민국 전자관보</td><td><a href="https://gwanbo.go.kr/SearchRestApi.jsp" target="_blank" rel="noopener noreferrer">관보 제21394호(2026-12-31) 목록 검색 API — 고용노동부고시제2026-88호 / 대통령령제37053호 포함 확인</a><br><code>관보 제21394호</code></td><td><span class="badge ok">200</span></td><td class="num">683,753</td><td><code>OK</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 id="faq">9. 자주 묻는 질문</h2>
+  <div class="faq-list">
+    <details class="faq-item"><summary>이 계산기는 2027년 요율이 정말 반영되어 있나요?</summary><p class="faq-a">네. 2026-12-31 기준 1차 공식 출처 원문으로 확인한 2027년 요율(국민연금 10.0%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 실업급여 2.0%)을 적용합니다. 출처와 문서번호는 요율표와 출처 섹션에 표시했습니다.</p></details>
+    <details class="faq-item"><summary>2027년 근로소득 간이세액표가 아직 없다고 하는데 소득세는 어떻게 계산하나요?</summary><p class="faq-a">2027년 간이세액표는 2026-12-31 기준 공표되지 않아 [공식 발표 대기]로 표시합니다. 계산에는 2026-02-27 개정 별표 2를 잠정 적용한 추정치를 쓰며, 확정표가 공표되면 결과가 달라질 수 있습니다.</p></details>
+    <details class="faq-item"><summary>식대 비과세 한도는 20만원인가요, 25만원인가요?</summary><p class="faq-a">2027-01-01 시행 소득세법 제12조는 월 20만원입니다. 월 25만원 상향은 2026-12-29 정부 발표 추진안으로 아직 법 개정 전이라 [공식 발표 대기]로 표시합니다. 입력한 비과세 식대가 20만원을 넘으면 초과분은 과세대상 급여에 포함합니다.</p></details>
+    <details class="faq-item"><summary>산재보험료율은 확정된 값인가요?</summary><p class="faq-a">네. 오늘(2026-12-31) 관보 제21394호에 게재된 고용노동부고시 제2026-88호(2027년도 사업종류별 산재보험료율 고시) 원문에서 28개 업종 요율과 출퇴근재해 0.6/1,000을 확인했습니다. 사업주 부담 참고표의 산재보험료는 선택한 업종 요율에 출퇴근재해 0.6‰를 더해 계산합니다.</p></details>
+    <details class="faq-item"><summary>왜 국민연금 상·하한은 410,000원과 6,590,000원인가요?</summary><p class="faq-a">2027년 1~6월에는 보건복지부고시 제2026-31호의 2026-07-01~2027-06-30 기준소득월액 하한 410,000원과 상한 6,590,000원을 그대로 적용합니다. 2027년 7월 이후 상·하한은 아직 고시되지 않아 [공식 발표 대기]로 표시합니다.</p></details>
+    <details class="faq-item"><summary>예술인과 노무제공자의 고용보험료는 어떻게 다른가요?</summary><p class="faq-a">예술인과 노무제공자는 고용보험료율이 1.6%(각 0.8%)로 근로자(2.0%, 각 1.0%)와 다릅니다. 이 계산기의 급여 실수령액은 사업장 근로자 기준이며, 예술인·노무제공자 요율은 요율표의 안내 카드에서 확인할 수 있습니다.</p></details>
+    <details class="faq-item"><summary>입력한 급여 정보가 서버로 전송되나요?</summary><p class="faq-a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 외부 요청이 0건입니다. 입력값은 저장되지 않습니다.</p></details>
+  </div>
+</section>
+
+<div class="print-sheet" id="print-sheet">
+  <h1>2027년 월급 실수령액 간이 계산 요약 — 생활도구함</h1>
+  <p class="ps-meta">기준일 2026-12-31 · 시행일 2027-01-01 · 생활도구함 2027 월급 실수령액 간이 계산기 v1.0.0 · 무료·오프라인 계산</p>
+  <table>
+    <tr><th>월 급여(세전)</th><td id="ps-monthly">-</td><th>비과세 식대(반영)</th><td id="ps-meal">-</td></tr>
+    <tr><th>국민연금 (5.0%)</th><td id="ps-np">-</td><th>건강보험 (3.595%)</th><td id="ps-hi">-</td></tr>
+    <tr><th>장기요양 (13.90%)</th><td id="ps-ltc">-</td><th>고용보험 (1.0%)</th><td id="ps-ei">-</td></tr>
+    <tr><th>소득세 (간이, 잠정)</th><td id="ps-tax">-</td><th>지방소득세</th><td id="ps-local">-</td></tr>
+    <tr><th>공제 합계</th><td id="ps-total">-</td><th>월 실수령액</th><td id="ps-net">-</td></tr>
+    <tr><th>연 실수령액</th><td id="ps-netannual" colspan="3">-</td></tr>
+    <tr><th>2027 최저임금 비교</th><td id="ps-mw" colspan="3">-</td></tr>
+    <tr><th>사업주 부담(참고)</th><td id="ps-emp" colspan="3">-</td></tr>
+  </table>
+  <p class="ps-note">※ 2027년 근로소득 간이세액표는 [공식 발표 대기]로 2026-02-27 개정 별표 2를 잠정 적용한 추정치입니다. 국민연금 2027.7~ 상·하한, 소득세 과표구간·식대 비과세 상향 추진안도 [공식 발표 대기]입니다.</p>
+  <p class="ps-sign">※ 이 계산기는 2026-12-31 기준 1차 공식 출처 원문으로 확인한 참고 자료이며 노무·세무·법률 자문이 아닙니다. 생활도구함 · 2027 월급 실수령액 간이 계산기.</p>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>생활도구함 · 2027년 최저임금·4대보험 반영 월급 실수령액 간이 계산기 v1.0.0</b> · 기준일 2026-12-31 · 시행일 2027-01-01 · 무료 · 외부 요청 0건.</p>
+    <p><a href="../">생활도구함 전체 도구</a> · <a href="../salary-after-tax-calculator/">연봉 실수령액 계산기 2026</a>. 이 도구는 참고용 정보이며 노무·세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<script src="rates-2027.js"></script>
+<script>
+(function () {
+  'use strict';
+  var R = window.KR_RATES_2027;
+  function el(id) { return document.getElementById(id); }
+  function won(n) { return n == null ? '—' : R.helpers.fmtKrw(n) + '원'; }
+  function num(n) { return n == null ? '—' : R.helpers.fmtKrw(n); }
+
+  var state = { mode: 'monthly', pay: 3500000, meal: 200000, family: 1, child: 0, compare: true, size: 'under150', wciKey: 'other_business' };
+
+  /* cheapest / default industry select */
+  (function fillWci() {
+    var sel = el('wci-select'), html = '';
+    R.WCI_2027.forEach(function (w) {
+      html += '<option value="' + w.key + '">' + w.name + ' — ' + w.perMille + '‰ (+출퇴근 0.6‰ = ' + (Math.round((w.perMille + R.RATES.wci.commutePerMille) * 10) / 10) + '‰)</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = state.wciKey;
+  })();
+
+  function readInputs() {
+    var modeEl = document.querySelector('input[name="paymode"]:checked');
+    state.mode = modeEl ? modeEl.value : 'monthly';
+    state.pay = Math.max(0, Number(el('pay-input').value) || 0);
+    state.meal = Math.max(0, Number(el('meal-input').value) || 0);
+    state.family = parseInt(el('family-select').value, 10) || 1;
+    state.child = parseInt(el('child-select').value, 10) || 0;
+    state.compare = el('mw-compare').checked;
+    state.size = el('size-select').value;
+    state.wciKey = el('wci-select').value;
+    document.querySelectorAll('.pay-mode').forEach(function (lab) {
+      var inp = lab.querySelector('input');
+      lab.classList.toggle('on', !!(inp && inp.checked));
+    });
+    el('pay-label').textContent = state.mode === 'annual' ? '연봉(세전, 원)' : '월 급여(세전, 원)';
+  }
+
+  function setBar(id, pct) {
+    var w = Math.max(0, Math.min(100, pct));
+    el('bar-' + id).style.width = w.toFixed(2) + '%';
+  }
+  function setBarText(id, amount, gross) {
+    var pct = gross > 0 ? amount / gross * 100 : 0;
+    el('txt-' + id).textContent = num(amount) + '원 (' + pct.toFixed(1) + '%)';
+    setBar(id, pct);
+  }
+
+  function recalc() {
+    readInputs();
+    var monthlyPay = state.mode === 'annual' ? Math.round(state.pay / 12) : state.pay;
+    var annualSalary = state.mode === 'annual' ? state.pay : state.pay * 12;
+    var r = R.calc.salaryNet({ monthlyPay: monthlyPay, annualSalary: annualSalary, nonTaxableMonthly: state.meal, familyCount: state.family, childCount: state.child, year: 2027 });
+    var mw = R.calc.minWageComparison(monthlyPay, { year: 2027 });
+    var wci = R.WCI_2027.filter(function (w) { return w.key === state.wciKey; })[0] || R.WCI_2027[22];
+    var permille = wci.perMille + R.RATES.wci.commutePerMille;
+    var emp = R.calc.employerInsurance(r.monthlyTaxable, 2027, { size: state.size, wciPermille: permille });
+
+    /* hero */
+    el('res-net').textContent = won(r.netMonthly);
+    el('res-net-annual').textContent = won(r.netAnnual);
+    el('res-net-note').textContent = '세전 월급 ' + num(r.monthlyPay) + '원' + (r.pensionCapped ? ' · 국민연금 기준소득월액 상한 적용' : '');
+    el('res-total').textContent = won(r.totalDeduction);
+    el('res-net-ratio').textContent = r.monthlyPay > 0 ? (Math.round(r.netMonthly / r.monthlyPay * 1000) / 10) + '%' : '—';
+
+    /* table */
+    el('res-monthly').textContent = num(r.monthlyPay);
+    el('res-meal').textContent = num(r.nonTaxableApplied);
+    el('res-meal-excess').textContent = num(r.nonTaxableExcess);
+    el('res-taxable').textContent = num(r.monthlyTaxable);
+    el('res-np').textContent = num(r.employeeInsurance.nationalPension);
+    el('res-pension-base').textContent = num(r.pensionBase);
+    el('res-hi').textContent = num(r.employeeInsurance.healthInsurance);
+    el('res-ltc').textContent = num(r.employeeInsurance.longTermCare);
+    el('res-ei').textContent = num(r.employeeInsurance.employmentInsurance);
+    el('res-tax').textContent = num(r.incomeTax);
+    el('res-local').textContent = num(r.localIncomeTax);
+    el('res-total-2').textContent = num(r.totalDeduction);
+    el('res-net-2').textContent = num(r.netMonthly);
+
+    /* bars */
+    setBarText('np', r.employeeInsurance.nationalPension, r.monthlyPay);
+    setBarText('hi', r.employeeInsurance.healthInsurance, r.monthlyPay);
+    setBarText('ltc', r.employeeInsurance.longTermCare, r.monthlyPay);
+    setBarText('ei', r.employeeInsurance.employmentInsurance, r.monthlyPay);
+    setBarText('tax', r.incomeTax || 0, r.monthlyPay);
+    setBarText('local', r.localIncomeTax || 0, r.monthlyPay);
+    setBarText('total', r.totalDeduction, r.monthlyPay);
+
+    /* warnings */
+    var warns = [];
+    if (!r.taxSupported) warns.push('월 과세대상 급여가 1,000만원 이상이라 2027 간이세액표(잠정) 범위 밖입니다. 소득세·지방소득세는 표시하지 않았고 공제 합계에는 4대보험만 반영했습니다.');
+    if (r.nonTaxableExcess > 0) warns.push('비과세 식대 한도(월 200,000원)를 넘은 ' + num(r.nonTaxableExcess) + '원은 과세대상 급여에 포함했습니다.');
+    if (r.pensionCapped) warns.push('국민연금 기준소득월액 상한(6,590,000원, 2026.7~2027.6 고시)이 적용되었습니다. 2027.7~ 상한은 [공식 발표 대기]입니다.');
+    var wEl = el('res-warn');
+    if (warns.length) { wEl.hidden = false; wEl.textContent = warns.join(' '); } else { wEl.hidden = true; wEl.textContent = ''; }
+
+    /* min wage */
+    var badge = el('mw-badge');
+    if (!state.compare) {
+      badge.textContent = '최저임금 비교 모드 꺼짐';
+      badge.className = 'mw-badge off';
+      el('mw-detail').textContent = '비교 모드를 켜면 2027 최저임금 월 환산액(2,236,300원)과 비교합니다.';
+      el('mw-my-monthly').textContent = '—';
+      el('mw-diff-monthly').textContent = '—';
+      el('mw-my-hourly').textContent = '—';
+      el('mw-diff-hourly').textContent = '—';
+    } else {
+      badge.textContent = mw.meetsMonthly ? '최저임금 이상 — 월 환산 대비 +' + num(mw.diff) + '원' : '최저임금 미만 — 월 환산 대비 −' + num(Math.abs(mw.diff)) + '원';
+      badge.className = 'mw-badge' + (mw.meetsMonthly ? '' : ' below');
+      el('mw-detail').textContent = '입력한 월 급여 ' + num(mw.monthlyPay) + '원 ÷ 209시간 = 시급 환산 ' + num(mw.hourlyEquivalent) + '원 (2027 최저시급 10,700원의 ' + mw.ratioPct + '%)';
+      el('mw-my-monthly').textContent = num(mw.monthlyPay) + '원';
+      el('mw-diff-monthly').textContent = (mw.diff >= 0 ? '+' : '−') + num(Math.abs(mw.diff)) + '원';
+      el('mw-my-hourly').textContent = num(mw.hourlyEquivalent) + '원';
+      el('mw-diff-hourly').textContent = (mw.hourlyEquivalent - mw.hourlyWage >= 0 ? '+' : '−') + num(Math.abs(mw.hourlyEquivalent - mw.hourlyWage)) + '원';
+    }
+
+    /* employer */
+    el('emp-np').textContent = num(emp.nationalPension);
+    el('emp-hi').textContent = num(emp.healthInsurance);
+    el('emp-ltc').textContent = num(emp.longTermCare);
+    el('emp-ei').textContent = num(emp.employmentUnemployment);
+    el('emp-es').textContent = num(emp.employmentStability);
+    el('emp-es-label').textContent = R.RATES.ei.stabilityLabels[emp.size] + ' — ' + (emp.stabilityRate * 100) + '%';
+    el('emp-wci').textContent = num(emp.industrialAccident);
+    el('emp-wci-label').textContent = wci.name + ' ' + wci.perMille + '‰ + 출퇴근재해 0.6‰ = ' + (Math.round(permille * 10) / 10) + '‰ (고용노동부고시 제2026-88호, 확정)';
+    el('emp-total').textContent = num(emp.total);
+
+    /* summary + csv */
+    var sumText = R.calc.buildSummaryText(r, state.compare ? mw : null, emp);
+    el('summary-text').textContent = sumText;
+
+    /* print sheet */
+    el('ps-monthly').textContent = won(r.monthlyPay);
+    el('ps-meal').textContent = won(r.nonTaxableApplied) + (r.nonTaxableExcess > 0 ? ' (초과 ' + won(r.nonTaxableExcess) + ' 과세)' : '');
+    el('ps-np').textContent = won(r.employeeInsurance.nationalPension);
+    el('ps-hi').textContent = won(r.employeeInsurance.healthInsurance);
+    el('ps-ltc').textContent = won(r.employeeInsurance.longTermCare);
+    el('ps-ei').textContent = won(r.employeeInsurance.employmentInsurance);
+    el('ps-tax').textContent = won(r.incomeTax) + (r.taxSupported ? ' (잠정)' : ' (표 범위 밖)');
+    el('ps-local').textContent = won(r.localIncomeTax);
+    el('ps-total').textContent = won(r.totalDeduction);
+    el('ps-net').textContent = won(r.netMonthly);
+    el('ps-netannual').textContent = won(r.netAnnual) + ' (부양가족 ' + state.family + '명 · 20세 이하 자녀 ' + state.child + '명 기준)';
+    el('ps-mw').textContent = state.compare
+      ? (mw.meetsMonthly ? '최저임금 이상 · 월 환산 2,236,300원 대비 +' + won(mw.diff) + ' · 시급 환산 ' + won(mw.hourlyEquivalent) : '최저임금 미만 · 월 환산 2,236,300원 대비 −' + won(Math.abs(mw.diff)) + ' · 시급 환산 ' + won(mw.hourlyEquivalent))
+      : '최저임금 비교 모드 꺼짐';
+    el('ps-emp').textContent = won(emp.total) + ' (국민연금 ' + won(emp.nationalPension) + ' · 건강 ' + won(emp.healthInsurance) + ' · 장기요양 ' + won(emp.longTermCare) + ' · 고용 ' + won(emp.employmentTotal) + ' · 산재 ' + won(emp.industrialAccident) + ' — ' + wci.name + ' ' + (Math.round(permille * 10) / 10) + '‰)';
+
+    /* status line */
+    el('input-msg').textContent = state.mode === 'annual'
+      ? '연봉 ' + num(state.pay) + '원 ÷ 12개월 = 월 ' + num(r.monthlyPay) + '원으로 계산했습니다.'
+      : '';
+    window.__krLast = { r: r, mw: state.compare ? mw : null, emp: emp, permille: permille, wci: wci };
+  }
+
+  ['pay-input', 'meal-input', 'family-select', 'child-select', 'mw-compare', 'size-select', 'wci-select'].forEach(function (id) {
+    el(id).addEventListener('input', recalc);
+    el(id).addEventListener('change', recalc);
+  });
+  document.querySelectorAll('input[name="paymode"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var modeEl = document.querySelector('input[name="paymode"]:checked');
+      var m = modeEl ? modeEl.value : 'monthly';
+      var cur = Math.max(0, Number(el('pay-input').value) || 0);
+      /* keep roughly the same salary when switching mode */
+      if (m === 'annual' && state.mode !== 'annual') el('pay-input').value = Math.round(cur * 12);
+      if (m === 'monthly' && state.mode === 'annual') el('pay-input').value = Math.round(cur / 12);
+      state.mode = m;
+      recalc();
+    });
+  });
+  el('reset-btn').addEventListener('click', function () {
+    var mr = document.getElementById('mode-monthly'); if (mr) mr.checked = true;
+    el('pay-input').value = 3500000; el('meal-input').value = 200000;
+    el('family-select').value = '1'; el('child-select').value = '0';
+    el('mw-compare').checked = true; el('size-select').value = 'under150'; el('wci-select').value = 'other_business';
+    recalc();
+  });
+
+  /* copy / csv / print */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  el('copy-summary').addEventListener('click', function () {
+    var btn = this, text = el('summary-text').textContent;
+    function done(ok) { btn.textContent = ok ? '복사됨!' : '복사 실패'; el('summary-msg').textContent = ok ? '텍스트 요약을 클립보드에 복사했습니다.' : '클립보드 복사에 실패했습니다. 요약을 직접 선택해 복사해 주세요.'; window.setTimeout(function () { btn.textContent = '텍스트 요약 복사'; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  });
+  el('dl-csv').addEventListener('click', function () {
+    var last = window.__krLast;
+    if (!last) return;
+    var csv = '\uFEFF' + R.calc.buildCsv(last.r, last.mw, last.emp);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = '2027-net-pay-summary.csv';
+    document.body.appendChild(a); a.click();
+    window.setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 600);
+    el('summary-msg').textContent = 'CSV를 내려받았습니다 (UTF-8 BOM, ' + csv.split('\n').length + '행).';
+  });
+  el('print-btn').addEventListener('click', function () {
+    el('summary-msg').textContent = '인쇄 대화상자를 엽니다. 용지를 A4로 두면 1쪽 요약 시트가 출력됩니다.';
+    window.print();
+  });
+
+  recalc();
+})();
+</script>
+</body>
+</html>
