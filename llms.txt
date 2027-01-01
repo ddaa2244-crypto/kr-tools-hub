@@ -34,7 +34,7 @@
 ### 변환·압축·정리
 
 - [이미지 용량 줄이기](https://ddaa2244-crypto.github.io/kr-tools-hub/image-compressor/) — JPG·PNG·WebP를 브라우저 안에서 목표 KB·목표 픽셀에 맞춰 압축
-- [CSV 한글 깨짐 인코딩 변환](https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/) — 엑셀에서 깨지는 CSV를 EUC-KR(CP949)↔UTF-8(BOM·무BOM)로 변환하고 20행 미리보기
+- [CSV 한글 깨짐 인코딩 변환](https://ddaa2244-crypto.github.io/kr-tools-hub/csv-encoding-converter/) — 윈도우 엑셀에서 깨지는 CSV를 EUC-KR(CP949)↔UTF-8(BOM·무BOM)로 변환하고 20행 미리보기
 - [HEIC → JPG 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/heic-to-jpg-converter/) — 아이폰 HEIC 사진을 브라우저 안에서 JPG·PNG로 일괄 변환, 품질·위치정보 제거 선택
 - [증명사진 규격·용량 변환기](https://ddaa2244-crypto.github.io/kr-tools-hub/id-photo-resizer/) — 여권·운전면허·수능·TOPIK 등 접수처별 픽셀·용량 상한에 맞춰 자동 크롭·압축
 - [평수 계산기](https://ddaa2244-crypto.github.io/kr-tools-hub/pyeong-calculator/) — 제곱미터(㎡)와 평을 양방향 변환하고 전용률·평당가까지 계산
