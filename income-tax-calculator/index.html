@@ -60,6 +60,11 @@
     },
     {
       "@type": "Question",
+      "name": "2027년부터 프리랜서 원천징수율이 바뀌나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 소득세법 제129조 제1항 제3호 개정(법률 제22151호, 2026년 12월 22일 공포, 2027년 1월 1일 시행)으로 2027년 1월 1일 이후 지급분부터 원천징수대상 사업소득(인적용역)의 원천징수세율이 3%에서 2%로 내려갑니다. 지방소득세 10%를 더하면 3.3%에서 2.2%입니다. 의료보건 용역, 보험모집인, 방문판매인, 계약배달 판매원은 3%가 유지됩니다."}
+    },
+    {
+      "@type": "Question",
       "name": "표준세액공제 7만원은 무엇인가요?",
       "acceptedAnswer": {"@type": "Answer", "text": "종합소득이 있는 거주자(근로소득이 있는 자 제외)가 특별세액공제 등을 신청하지 않은 경우 산출세액에서 연 7만원을 공제하는 제도입니다(성실사업자는 12만원). 이 계산기는 다른 세액공제를 입력하지 않았을 때 7만원을 적용하며, 근로소득만 있는 경우의 13만원 공제는 반영하지 않습니다."}
     }
@@ -70,7 +75,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="생활도구함 — 가입·설치 없이 바로 쓰는 무료 도구 34선">
+<meta property="og:image:alt" content="생활도구함 — 가입·설치 없이 바로 쓰는 무료 도구 35선">
 <meta name="twitter:title" content="종합소득세 계산기 — 단순경비율·기준경비율·장부 3방식 비교">
 <meta name="twitter:description" content="수입금액과 업종만 넣으면 단순경비율·기준경비율·장부 방식을 나란히 계산해 5월에 더 낼지 돌려받을지 보여 줍니다.">
 <meta name="twitter:image" content="https://ddaa2244-crypto.github.io/kr-tools-hub/og-cover.png">
@@ -94,7 +99,7 @@
     <span class="eyebrow">세금 · 프리랜서 3.3% 정산</span>
     <h1>종합소득세 계산기 (2026 귀속) — 3.3% 떼인 세금 얼마나 돌려받나</h1>
     <p class="lead">수입금액과 업종만 넣으면 단순경비율·기준경비율·장부 방식을 나란히 계산해 5월에 더 낼지 돌려받을지 보여 줍니다.</p>
-    <p class="meta-line">기준일 2026-12-23 · 세율: 2026년 귀속 소득세법 제55조 · 경비율: 국세청 고시 제2026-14호(2025년 귀속)</p>
+    <p class="meta-line">기준일 2027-01-02 · 세율: 2026년 귀속 소득세법 제55조 · 경비율: 국세청 고시 제2026-14호(2025년 귀속) · 2027-01-01 지급분부터 인적용역 원천징수 2%(지방세 포함 2.2%)</p>
   </section>
 
   <ol class="steps" aria-label="사용 방법 3단계">
@@ -180,12 +185,12 @@
           <span class="hint">기준경비율 소득이 단순경비율 소득의 2.8배(복식 3.4배)를 넘으면 그 배율로 상한을 둡니다.</span>
         </div>
         <div class="field span-2">
-          <label class="check" for="autoWithheld"><input type="checkbox" id="autoWithheld" checked><span>수입금액의 3.3%(소득세 3% + 지방소득세 0.3%)가 이미 원천징수됐어요</span></label>
+          <label class="check" for="autoWithheld"><input type="checkbox" id="autoWithheld" checked><span>2026년에 받은 수입금액의 3.3%(소득세 3% + 지방소득세 0.3%)가 이미 원천징수됐어요 <small style="color:var(--muted)">— 2027-01-01 지급분부터는 2.2%</small></span></label>
         </div>
         <div class="field span-2" id="withheld-field" hidden>
           <label for="withheld">이미 낸 세금 합계(기납부 세액)</label>
           <div class="input-unit"><input id="withheld" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
-          <span class="hint">원천징수 3.3% 합계 + 11월 중간예납 납부액. 아는 경우에만 직접 입력하세요.</span>
+          <span class="hint">원천징수 3.3%(2026년 지급분) 합계 + 11월 중간예납 납부액. 2027-01-01 이후 지급분은 2.2%(소득세 2% + 지방소득세 0.2%)입니다.</span>
         </div>
         <div class="field span-2">
           <label class="check" for="standardCredit"><input type="checkbox" id="standardCredit" checked><span>표준세액공제 7만원 적용 (다른 세액공제를 받지 않는 경우)</span></label>
@@ -334,6 +339,10 @@
       <div class="a"><p>합산할 다른 종합소득금액 칸에 근로소득금액(총급여에서 근로소득공제를 뺀 금액)을 넣으면 사업소득과 합산해 계산합니다. 자녀세액공제 등은 그 밖의 세액공제 칸에 직접 입력하고, 중간예납·기납부 세액은 자동 원천징수 3.3% 대신 직접 입력할 수 있습니다.</p></div>
     </details>
     <details>
+      <summary>2027년부터 프리랜서 원천징수율이 바뀌나요?</summary>
+      <div class="a"><p>네. 소득세법 제129조 제1항 제3호 개정(법률 제22151호, 2026년 12월 22일 공포, 2027년 1월 1일 시행)으로 2027년 1월 1일 이후 지급분부터 원천징수대상 사업소득(인적용역)의 원천징수세율이 3%에서 <b>2%</b>로 내려갑니다. 지방소득세 10%를 더하면 3.3% → <b>2.2%</b>입니다. 다만 의료보건 용역, 보험모집인, 방문판매인, 계약배달 판매원은 3%가 유지되고, 외국인 직업운동가는 20%입니다. 이 계산기의 자동 3.3%는 2026년에 지급받은 수입(2026년 귀속, 2027년 5월 신고) 기준이므로 그대로 두었습니다.</p></div>
+    </details>
+    <details>
       <summary>표준세액공제 7만원은 무엇인가요?</summary>
       <div class="a"><p>종합소득이 있는 거주자(근로소득이 있는 자 제외)가 특별세액공제 등을 신청하지 않은 경우 산출세액에서 연 7만원을 공제하는 제도입니다(성실사업자는 12만원). 이 계산기는 다른 세액공제를 입력하지 않았을 때 7만원을 적용하며, 근로소득만 있는 경우의 13만원 공제는 반영하지 않습니다.</p></div>
     </details>
@@ -343,7 +352,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-meta">
-      <span>기준일: 2026-12-23</span>
+      <span>기준일: 2027-01-02</span>
       <span>귀속연도: 2026년(2027년 5월 신고)</span>
       <span>비용: 무료 $0</span>
     </div>
@@ -353,7 +362,7 @@
         <li>국세청 — 종합소득세 세율 안내 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&amp;mi=2227" target="_blank" rel="noopener noreferrer">nts.go.kr 세율 안내</a></li>
         <li>국세청 — 2025년 귀속 경비율 고시(국세청 고시 제2026-14호, 2026.3.30.) <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024" target="_blank" rel="noopener noreferrer">nts.go.kr 경비율 고시</a></li>
         <li>국세청 — 기장의무와 추계신고 시 적용할 경비율 판단기준 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7669&amp;mi=2326" target="_blank" rel="noopener noreferrer">nts.go.kr 세액계산흐름도</a></li>
-        <li>국가법령정보센터 — 소득세법 제55조(세율), 제59조의4(표준세액공제), 제80조 <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">law.go.kr</a></li>
+        <li>국가법령정보센터 — 소득세법 제55조(세율), 제59조의4(표준세액공제), 제80조, 제129조(원천징수세율, 법률 제22151호·2027.1.1. 시행) <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">law.go.kr</a></li>
       </ul>
     </div>
     <div class="foot-block">

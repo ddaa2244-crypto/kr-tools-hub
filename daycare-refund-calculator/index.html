@@ -285,7 +285,7 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="생활도구함 — 가입·설치 없이 바로 쓰는 무료 도구 34선">
+<meta property="og:image:alt" content="생활도구함 — 가입·설치 없이 바로 쓰는 무료 도구 35선">
 <meta name="twitter:title" content="어린이집 환불 계산기 — 중도 퇴원·결석 시 돌려받는 보육료">
 <meta name="twitter:description" content="어린이집을 중간에 그만두거나 결석했을 때 영유아보육법 시행규칙 기준으로 돌려받을 보육료를 계산합니다.">
 <meta name="twitter:image" content="https://ddaa2244-crypto.github.io/kr-tools-hub/og-cover.png">
@@ -330,8 +330,8 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
       <div class="grid-2 stack-mobile">
         <div class="field">
           <label for="baseMonth">기준 월 (퇴원한 달)</label>
-          <input id="baseMonth" type="month" value="2026-12">
-          <span class="hint">2026년 공휴일은 자동 반영, 필요하면 아래 가능일수를 직접 고치세요</span>
+          <input id="baseMonth" type="month" value="2027-01">
+          <span class="hint">2026·2027년 공휴일은 자동 반영, 필요하면 아래 가능일수를 직접 고치세요</span>
         </div>
         <div class="field">
           <label for="ageGroup">아이 연령</label>
@@ -350,7 +350,7 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
         </div>
         <div class="field">
           <label for="exitDate">퇴원일</label>
-          <input id="exitDate" type="date" value="2026-12-15">
+          <input id="exitDate" type="date" value="2027-01-15">
         </div>
       </div>
       <div class="grid-2 stack-mobile">
@@ -362,7 +362,7 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
         <div class="field">
           <label for="possibleDays">보육 가능일수 (공휴일 제외)</label>
           <input id="possibleDays" type="number" inputmode="numeric" min="1" max="31" step="1" value="22">
-          <span class="hint">예: 2026년 12월은 월~금 23일 − 성탄절 1일 = 22일</span>
+          <span class="hint">예: 2027년 1월은 월~금 21일 − 신정 1일 = 20일</span>
         </div>
       </div>
 
@@ -475,11 +475,11 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 </main>
 <footer class="footer">
   <div class="footer-in">
-    <p><strong>기준일</strong> 2026-12-23 (대한민국 기준)</p>
+    <p><strong>기준일</strong> 2027-01-02 (대한민국 기준) · 공휴일표는 2027년까지 반영. [미확인] 교육부 「2027년도 보육사업안내」(2026-12-30 게시)의 일할계산·환불 기준 개정 여부는 확인하지 못해 2026년 기준을 유지했습니다.</p>
     <p><strong>공식 출처</strong> 「영유아보육법」 제38조, 같은 법 시행규칙 제23조·제30조의2, 교육부 「2026년도 보육사업안내」, 중앙육아종합지원센터 보육료 지원 개요, 지자체 보육료·필요경비 수납한도액 안내 — 2026-12-23 기준</p>
     <p class="disclaimer"><strong>면책</strong> 지자체 보육료 수납한도액, 시설 유형, 어린이집 운영위원회의 필요경비·반환 규정에 따라 실제 반환액이 달라질 수 있습니다. 최종 확인은 어린이집과 관할 지자체 보육 담당 부서에 문의하세요. 이 페이지의 계산 결과는 참고용 정보이며 법률·세무·행정상의 공식 판단이 아닙니다. 최종 확인은 접수 기관·회사 또는 전문가에게 문의하세요.</p>
     <p><strong>개인정보</strong> 입력한 값은 이 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 페이지 방문 통계는 Google Analytics(GA4)로만 익명 수집되며, 입력값은 분석 도구로 전송되지 않습니다.</p>
-    <p class="copy">© 2026 생활도구함 · 무료 웹도구</p>
+    <p class="copy">© 2027 생활도구함 · 무료 웹도구</p>
   </div>
 </footer>
 <script>
@@ -497,7 +497,21 @@ var HOLIDAYS_2026 = [
   '2026-10-03', '2026-10-05', '2026-10-09',
   '2026-12-25'
 ];
-var HOLIDAY_TABLE_YEAR = 2026;
+/* 2027년 관공서 공휴일(「관공서의 공휴일에 관한 규정」·2027년 월력요항) — 토·일 겹침 포함, 평일만 차감 */
+var HOLIDAYS_2027 = [
+  '2027-01-01',
+  '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+  '2027-03-01',
+  '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13',
+  '2027-06-06',
+  '2027-07-17', '2027-07-19',
+  '2027-08-15', '2027-08-16',
+  '2027-09-14', '2027-09-15', '2027-09-16',
+  '2027-10-03', '2027-10-04', '2027-10-09', '2027-10-11',
+  '2027-12-25', '2027-12-27'
+];
+var HOLIDAY_TABLES = { 2026: HOLIDAYS_2026, 2027: HOLIDAYS_2027 };
+var HOLIDAY_TABLE_YEAR = 2027;
 
 function isoToUTC(str) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return null;
@@ -522,7 +536,7 @@ function addMonthsClamped(dt, k) {
 }
 function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
 
-/* 해당 월의 보육 가능일수(월~금 − 2026년 평일 공휴일) */
+/* 해당 월의 보육 가능일수(월~금 − 2026·2027년 평일 공휴일) */
 function possibleDays(year, month) {
   var total = daysInMonth(year, month);
   var count = 0;
@@ -530,9 +544,10 @@ function possibleDays(year, month) {
     var dow = new Date(Date.UTC(year, month - 1, d)).getUTCDay();
     if (dow >= 1 && dow <= 5) count++;
   }
-  if (year === HOLIDAY_TABLE_YEAR) {
-    for (var i = 0; i < HOLIDAYS_2026.length; i++) {
-      var hp = HOLIDAYS_2026[i].split('-');
+  var htab = HOLIDAY_TABLES[year];
+  if (htab) {
+    for (var i = 0; i < htab.length; i++) {
+      var hp = htab[i].split('-');
       if (parseInt(hp[0], 10) === year && parseInt(hp[1], 10) === month) {
         var hd = parseInt(hp[2], 10);
         var hdow = new Date(Date.UTC(year, month - 1, hd)).getUTCDay();
@@ -611,7 +626,7 @@ function computeDaycare(input) {
 }
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    HOLIDAYS_2026: HOLIDAYS_2026, HOLIDAY_TABLE_YEAR: HOLIDAY_TABLE_YEAR,
+    HOLIDAYS_2026: HOLIDAYS_2026, HOLIDAYS_2027: HOLIDAYS_2027, HOLIDAY_TABLES: HOLIDAY_TABLES, HOLIDAY_TABLE_YEAR: HOLIDAY_TABLE_YEAR,
     isoToUTC: isoToUTC, ymd: ymd, addDays: addDays, addMonthsClamped: addMonthsClamped,
     diffDays: diffDays, possibleDays: possibleDays, parseMonth: parseMonth,
     computeDaycare: computeDaycare
